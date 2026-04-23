@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Map Context | Alicante Archive</title>
+    <meta name="description" content="Map context for Alicante, Colorado, Fremont Pass, Leadville, and nearby newspaper locations.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Alicante home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Alicante Archive</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="post-office.html">Post Office</a>
+        <a href="stories.html">Stories</a>
+        <a href="highlights.html">Highlights</a>
+        <a href="map.html">Map</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="indexes.html">Indexes</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="library.html">Library</a>
+        <a href="photos.html">Photos</a>
+        <a href="research.html">Research</a>
+        <a href="sources.html">Sources</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero compact">
+        <div class="section-inner">
+          <p class="eyebrow">Map context</p>
+          <h1>Alicante sits in a corridor of mines, passes, railroads, and winter routes.</h1>
+          <p class="lead">The newspapers repeatedly connect Alicante with Leadville, Kokomo, Robinson, Bird's Eye, Fremont Pass, Summit station, and routes toward Breckenridge.</p>
+        </div>
+      </section>
+
+      <section class="section-inner map-layout">
+        <div class="map-board" aria-label="Stylized map of Alicante context">
+          <img src="assets/alicante-context-map.png" alt="Generated antique-style terrain map background for Alicante and nearby Colorado mining routes.">
+          <div class="map-scrim"></div>
+          <div class="route-line rail"></div>
+          <div class="route-line mail"></div>
+          <button class="map-pin primary" style="left: 50%; top: 50%;" type="button" data-map-target="alicante"><span>Alicante</span></button>
+          <button class="map-pin" style="left: 70%; top: 70%;" type="button" data-map-target="leadville"><span>Leadville</span></button>
+          <button class="map-pin" style="left: 23%; top: 24%;" type="button" data-map-target="kokomo"><span>Kokomo</span></button>
+          <button class="map-pin" style="left: 36%; top: 32%;" type="button" data-map-target="robinson"><span>Robinson</span></button>
+          <button class="map-pin" style="left: 58%; top: 30%;" type="button" data-map-target="fremont"><span>Fremont Pass / Summit</span></button>
+          <button class="map-pin" style="left: 60%; top: 59%;" type="button" data-map-target="birdseye"><span>Bird's Eye</span></button>
+          <button class="map-pin" style="left: 13%; top: 43%;" type="button" data-map-target="breckenridge"><span>Breckenridge route</span></button>
+          <div class="map-label rail-label">railroad and winter travel corridor</div>
+          <div class="map-label mail-label">snowshoe mail route toward Summit County</div>
+        </div>
+
+        <aside class="map-details" id="mapDetails">
+          <h2>Alicante</h2>
+          <p>Mindat places Alicante at 39.36350, -106.17783. Modern summaries connect it with the Alicante Mine, Summit station, Fremont Pass, and the Leadville district.</p>
+          <a href="https://www.google.com/maps?q=39.36350,-106.17783" target="_blank" rel="noreferrer">Open Alicante coordinates</a>
+        </aside>
+      </section>
+
+      <section class="section-inner location-grid">
+        <article class="source-card">
+          <span class="fact-label">Alicante</span>
+          <h2>39.36350, -106.17783</h2>
+          <p>The locality at the center of the archive. Sources associate it with a post office, the Alicante Mine, Summit station, and later abandonment.</p>
+        </article>
+        <article class="source-card">
+          <span class="fact-label">Leadville</span>
+          <h2>Market and newspaper hub</h2>
+          <p>Leadville appears as the destination for trains, travelers, smelters, county offices, land-office notices, and newspaper reporting.</p>
+        </article>
+        <article class="source-card">
+          <span class="fact-label">Fremont Pass / Summit</span>
+          <h2>Place-name overlap</h2>
+          <p>USGS notes that Summit was the D. &amp; R.G. railroad station name near Fremont Pass. Some Alicante references use Summit as a related locality.</p>
+        </article>
+        <article class="source-card">
+          <span class="fact-label">Kokomo to Leadville</span>
+          <h2>Snowbound railroad stories</h2>
+          <p>March 1884 articles describe trains leaving Kokomo and reaching Alicante before being blocked by snow slides and winter conditions.</p>
+        </article>
+        <article class="source-card">
+          <span class="fact-label">Breckenridge route</span>
+          <h2>Mail by snowshoe</h2>
+          <p>A February 1885 notice puts Alicante on a tri-weekly winter mail route to Breckenridge through Robinson, Kokomo, Wheeler, Frisco, Dillon, and Braddock.</p>
+        </article>
+        <article class="source-card">
+          <span class="fact-label">Bird's Eye</span>
+          <h2>Snow-slide landmark</h2>
+          <p>Newspaper accounts use Bird's Eye as a landmark between Alicante and Leadville, especially when describing snow slides and blocked engines.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built as a family history site for Alicante, Colorado.</p>
+      <a href="timeline.html">View the timeline</a>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

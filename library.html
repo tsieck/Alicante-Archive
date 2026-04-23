@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Library | Alicante Archive</title>
+    <meta name="description" content="A searchable compendium of public references to Alicante, Colorado.">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Alicante home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>Alicante Archive</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="post-office.html">Post Office</a>
+        <a href="stories.html">Stories</a>
+        <a href="highlights.html">Highlights</a>
+        <a href="map.html">Map</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="indexes.html">Indexes</a>
+        <a href="glossary.html">Glossary</a>
+        <a href="library.html">Library</a>
+        <a href="photos.html">Photos</a>
+        <a href="research.html">Research</a>
+        <a href="sources.html">Sources</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <div class="section-inner">
+          <p class="eyebrow">Compendium</p>
+          <h1>Public references gathered for Alicante.</h1>
+          <p class="lead">This is a working library of sources found for the town, nearby mines, railroad geography, and visual leads. It is built to grow as more archival articles are discovered.</p>
+        </div>
+      </section>
+
+      <section class="section-inner library-tools" aria-label="Library filters">
+        <label class="search-box">
+          <span>Search library</span>
+          <input id="librarySearch" type="search" placeholder="Search Alicante, post office, rhodochrosite..." autocomplete="off">
+        </label>
+        <div class="filter-set" role="list" aria-label="Filter source type">
+          <button class="filter-button active" type="button" data-filter="all">All</button>
+          <button class="filter-button" type="button" data-filter="article">CHNC</button>
+          <button class="filter-button" type="button" data-filter="town">Town</button>
+          <button class="filter-button" type="button" data-filter="mining">Mining</button>
+          <button class="filter-button" type="button" data-filter="railroad">Railroad</button>
+          <button class="filter-button" type="button" data-filter="weather">Weather</button>
+          <button class="filter-button" type="button" data-filter="incident">Incidents</button>
+          <button class="filter-button" type="button" data-filter="legal">Legal</button>
+          <button class="filter-button" type="button" data-filter="mail">Mail</button>
+          <button class="filter-button" type="button" data-filter="photo">Photos</button>
+          <button class="filter-button" type="button" data-filter="context">Context</button>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite">Showing all library entries.</p>
+      </section>
+
+      <section class="section-inner article-archive" aria-label="Colorado Historic Newspapers article archive">
+        <div class="archive-header">
+          <div>
+            <p class="eyebrow dark">Colorado Historic Newspapers</p>
+            <h2>72 Alicante article entries, 1880-1885.</h2>
+          </div>
+          <p>The imported OCR has been lightly cleaned for readability while preserving the original OCR under each entry. The persistent CHNC links remain the citation of record.</p>
+        </div>
+        <div class="archive-stats" aria-label="Newspaper archive summary">
+          <span><strong>72</strong> article entries</span>
+          <span><strong>12</strong> newspaper titles</span>
+          <span><strong>1880-1885</strong> date range</span>
+          <span><strong>Clean + raw</strong> OCR views</span>
+        </div>
+        <div class="article-grid" id="articleGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="section-inner source-grid" id="sourceGrid" aria-label="Core public sources">
+        <div class="grid-heading">
+          <p class="eyebrow dark">Core references</p>
+          <h2>Modern source notes and visual leads.</h2>
+        </div>
+        <article class="source-card" data-tags="town post office ghost town leadville abandonment population water">
+          <div class="source-meta"><span>Town</span><span class="badge modern">Modern locality source</span></div>
+          <h2>Alicante - Colorado Ghost Town</h2>
+          <p>Provides the compact town narrative: Lake County, near Leadville, named for the Alicante Mine, post office in 1881, about one hundred residents, water scarcity, and abandonment by 1888.</p>
+          <a href="https://www.ghosttowns.com/states/co/alicante.htm" target="_blank" rel="noreferrer">Open source</a>
+        </article>
+
+        <article class="source-card" data-tags="town mining post office rhodochrosite coordinates summit stamp mill tramway minerals">
+          <div class="source-meta"><span>Town</span><span class="badge mineral">Mineral locality source</span></div>
+          <h2>Mindat: Alicante, Lake County, Colorado, USA</h2>
+          <p>Lists Alicante as an abandoned town at 39.36350, -106.17783. Notes the 1881 post office, Summit association, John Reed Mine rhodochrosite, a tramway, stamp mill, and abandonment by 1888.</p>
+          <a href="https://www.mindat.org/loc-3587.html" target="_blank" rel="noreferrer">Open source</a>
+        </article>
+
+        <article class="source-card" data-tags="mining john reed mine rhodochrosite calcite pyrite quartz leadville">
+          <div class="source-meta"><span>Mining</span><span class="badge mineral">Mineral locality source</span></div>
+          <h2>Mindat: John Reed Mine</h2>
+          <p>Identifies the John Reed Mine at Alicante near Leadville and connects the site with mineral records for calcite, pyrite, quartz, rhodochrosite, and other minerals.</p>
+          <a href="https://www.mindat.org/loc-12115.html" target="_blank" rel="noreferrer">Open source</a>
+        </article>
+
+        <article class="source-card" data-tags="railroad place names summit fremont pass denver rio grande stamp mill tramway">
+          <div class="source-meta"><span>Railroad</span><span class="badge modern">USGS place-name notes</span></div>
+          <h2>USGS Historic Trail Map of the Leadville Quadrangle</h2>
+          <p>Places Alicante in the Leadville quadrangle, gives the P.O. year as 1881, ties Summit to the D. &amp; R.G. railroad station, and records the 2,000-foot tramway and 20-foot stamp mill.</p>
+          <a href="https://pubs.usgs.gov/sim/2004/2820/sim2820.html" target="_blank" rel="noreferrer">Open source</a>
+        </article>
+
+        <article class="source-card" data-tags="context leadville mines minerals district silver lead zinc colorado school mines">
+          <div class="source-meta"><span>Context</span><span class="badge modern">Mining history article</span></div>
+          <h2>The Mines and Minerals of Leadville</h2>
+          <p>A broader Leadville mining-district article originally published in The Mineralogical Record. Useful background for the mineral culture and mining intensity around Alicante.</p>
+          <a href="https://westernmininghistory.com/9612/" target="_blank" rel="noreferrer">Open source</a>
+        </article>
+
+        <article class="source-card" data-tags="photo mining mineral auction rhodochrosite john reed specimen alicante abandoned">
+          <div class="source-meta"><span>Photos</span><span class="badge mineral">Specimen image source</span></div>
+          <h2>Mineral Auctions: Rhodochrosite from John Reed Mine</h2>
+          <p>Shows modern photographs of a rare Alicante-area rhodochrosite specimen and notes the village's abandonment by 1888. Useful as related visual evidence, not a townsite photograph.</p>
+          <a href="https://www.mineralauctions.com/items/rhodochrosite-rare-co-seaman-museum-logan-coll" target="_blank" rel="noreferrer">Open source</a>
+        </article>
+
+        <article class="source-card" data-tags="photo mining mineral auction rhodochrosite pyrite quartz john reed late 1800s">
+          <div class="source-meta"><span>Photos</span><span class="badge mineral">Specimen image source</span></div>
+          <h2>Mineral Auctions: Rhodochrosite, Pyrite &amp; Quartz</h2>
+          <p>Another specimen-photo record from the John Reed Mine, described as late-1800s material from Alicante. Helpful for the material culture of the camp's mines.</p>
+          <a href="https://www.mineralauctions.com/items/rhodochrosite-pyrite-quartz-rare-late-1800-s-specimen-38597" target="_blank" rel="noreferrer">Open source</a>
+        </article>
+      </section>
+
+      <p class="empty-state" id="emptyState" hidden>No matching sources found.</p>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built as a family history site for Alicante, Colorado.</p>
+      <a href="sources.html">View source notes</a>
+    </footer>
+
+    <script src="assets/articles.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
