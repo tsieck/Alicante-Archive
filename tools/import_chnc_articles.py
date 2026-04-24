@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 import json
 import re
+import sys
 from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = Path("/Users/travissieck/Downloads/Alicante Doc.md")
+SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "research" / "Alicante Doc.md"
 OUTPUT = ROOT / "assets" / "articles.js"
 
 MONTHS = (
