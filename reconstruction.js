@@ -12,9 +12,19 @@
     buildings: { eye: [-3.5,7.3,26], centre: [7,3,-1], span: 34 },
     grades:    { eye: [6,368,65], centre: [6,0,-4], span: 505 },
     bend:      { eye: [35,50,94], centre: [29,2.65,5], span: 114 },
+    mine:      { eye: [14,23,50], centre: [0,3.4,0], span: 67 },
+    shaft:     { eye: [8.4,9.4,25], centre: [-12,5.6,-1], span: 43 },
+    boarding:  { eye: [-3,6.2,11], centre: [5.6,3.2,-8.4], span: 28 },
+    bunk:      { eye: [1,4.8,20.4], centre: [15.6,1.85,7.9], span: 19.6 },
+    plan:      { eye: [0,61,4], centre: [0,0,0], span: 73 },
     jackson:   { eye: [-13.3,46.1,137], centre: [-13.3,10.7,0] }
   };
-  const pins = {shed:[-24,5,19], buildings:[1,7,0], grades:[-15,3.1,-61], ride:[17,3.1,11]};
+  const pins = {shed:[-24,5,19], buildings:[1,7,0], grades:[-15,3.1,-61], ride:[17,3.1,11],
+    shaft:[-13,9,0], boarding:[7.8,6,-7], bunk:[16,4,8]};
+  const compact = matchMedia('(max-width:620px)');
+  const mineViews = new Set(all('.mine-stops [data-view]').map(b=>b.dataset.view));
+  const atMine = () => mode==='model' && mineViews.has(current);
+  let townState, mineState;
   let mode='model', current='overlook', active=false, tracesOn=false;
   let renderer, scene, camera, orbit, valley, motion, raf;
   let width, height, photoWidth, savedModel;
@@ -60,6 +70,11 @@
   const selected = () => mode==='model' ? current : 'jackson';
   const descriptions={
     overlook:still.alt,
+    mine:'The shaft house stands to the left, with the two-story boarding house behind and a smaller bunkhouse to the right.',
+    shaft:'A timber shaft house with a stack and a track leading from the large doors.',
+    boarding:'Two rows of windows face the yard above a wooden porch.',
+    bunk:'A narrow bunkhouse with a low roof, small windows and a stove pipe.',
+    plan:'Overhead study of three building footprints around an imagined mine yard.',
     shed:'A timber portal with angled braces stands over the narrow-gauge line.',
     buildings:'The tall false front has three upstairs windows and a central doorway. Smaller buildings stand to the right.',
     bend:'The Rio Grande winds past the row of buildings and back across the river.',
@@ -69,6 +84,10 @@
   const requested=params.get('view') || (winter ? 'bend' : 'overlook');
   if (all('.view-modes button[data-mode]').some(b=>b.dataset.mode===requested)) mode=requested;
   if (all('[data-view]').some(b=>b.dataset.view===requested)) current=requested;
+  if (atMine() && winter) {
+    winter=false;
+    rememberView();
+  }
   function rememberView() {
     if (location.protocol==='file:') return;
     const url=new URL(location.href);
@@ -107,12 +126,13 @@
     orbit.addEventListener('start', stopFlight);
     orbit.addEventListener('change', requestDraw);
     canvas.addEventListener('webglcontextlost', e => {e.preventDefault(); fallback();});
-    loadWorld();
     return true;
   }
-  // Build the second season only on first use. Both scenes share a camera.
+  // Lazy scenes share one camera. Jackson comparisons always use the earlier town.
   function loadWorld() {
-    if (!worlds.has(winter)) {
+    const mine=atMine();
+    const key=mine ? 'mine' : winter ? 'winter' : 'town';
+    if (!worlds.has(key)) {
       const T=THREE;
       const world=new T.Scene();
       world.background=new T.Color(winter?0x637a96:0xd4d8cb);
@@ -123,15 +143,16 @@
         : new T.DirectionalLight(0xffefd3,2.54);
       sun.position.set(-86,99,47);
       sun.castShadow=true;
-      sun.shadow.mapSize.setScalar(width<640 || winter ? 2048 : 4096);
+      sun.shadow.mapSize.setScalar(width<640 || winter || mine ? 2048 : 4096);
       Object.assign(sun.shadow.camera,{left:-121,right:121,top:111,bottom:-111,near:1,far:356});
+      if (mine) Object.assign(sun.shadow.camera,{left:-58,right:58,top:58,bottom:-58});
       sun.shadow.normalBias=.035;
       sun.shadow.bias=-.00013;
       world.add(sun);
-      worlds.set(winter,{scene:world,valley:window.buildValley(world,winter)});
+      worlds.set(key,{scene:world,valley:window.buildValley(world,winter,mine)});
       renderer.shadowMap.needsUpdate=true;
     }
-    ({scene,valley}=worlds.get(winter));
+    ({scene,valley}=worlds.get(key));
   }
   function measure() {
     width=frame.clientWidth;
@@ -154,10 +175,11 @@
     let span;
     if (key==='jackson') span=219.4*width/photoWidth;
     else {
-      const minWidth = {overlook:.6,shed:.78,buildings:.73,grades:.92,bend:.96}[key];
+      const minWidth = {overlook:.6,shed:.78,buildings:.73,grades:.92,bend:.96,
+        mine:.79,shaft:.63,boarding:.81,bunk:.75,plan:.72}[key];
       span = preset.span * Math.max(minWidth,Math.min(1,width/height/1.79));
       // Keep the roof and railbed together in a very wide window.
-      span = Math.max(span,preset.span*width/height/(key==='grades'?2.05:2.8));
+      span = Math.max(span,preset.span*width/height/(key==='grades'||mineViews.has(key)?2.1:2.8));
     }
     const distance=eye.distanceTo(centre);
     const fov=360/Math.PI*Math.atan((span*height/width)/(distance*2));
@@ -268,22 +290,36 @@
     }
     valley.traces.forEach(trace => {trace.visible=tracesOn && mode==='model';});
     renderer.render(scene,camera);
-    const showPins=!motion && current==='overlook' && mode==='model' && !tracesOn;
+    const showPins=!motion && (current==='overlook' || current==='mine' || current==='plan') && mode==='model' && !tracesOn;
     $('.pins').hidden=!showPins;
     if (!showPins) return;
+    // Lay out the projected labels together. Reserve room for the toolbar and
+    // for any previous pin, including the bunkhouse label below its roof on phones.
+    const plan=current==='plan', smallMine=compact.matches && atMine();
     const occupied=[];
-    for (const btn of all('[data-jump]')) {
-      if ((btn.dataset.jump==='ride' && !winter) || (btn.dataset.jump==='grades' && winter)) {
-        btn.hidden=true;
-        continue;
-      }
+    const buttons=all('[data-jump]');
+    for (const btn of buttons) {
+      const key=btn.dataset.jump;
+      btn.hidden=mineViews.has(key)!==atMine() || (key==='ride' && !winter) || (key==='grades' && winter);
+    }
+    const positions=buttons.filter(btn=>!btn.hidden).map(btn=>{
       const point=new THREE.Vector3(...pins[btn.dataset.jump]).project(camera);
       const x=(point.x+1)*.5*width, y=(1-point.y)*.5*height;
-      btn.hidden=point.z>1 || y<85 || y>height-12 || x<54 || x>width-55 ||
-        (x>width-113 && y<218) || (x<218 && y<173) ||
-        occupied.some(p => Math.abs(p.x-x)<110 && Math.abs(p.y-y)<71);
-      if (!btn.hidden) {
-        occupied.push({x,y});
+      const below=smallMine && !plan && btn.dataset.jump==='bunk';
+      const top=plan ? y-btn.offsetHeight/2 : below ? y : y-btn.offsetHeight-34;
+      const bottom=plan ? y+btn.offsetHeight/2 : below ? y+24+btn.offsetHeight : y;
+      const left=x-btn.offsetWidth/2, right=x+btn.offsetWidth/2;
+      const hidden=point.z>1 || point.z< -1 || top<4 || bottom>height-7 || left<2 || right>width-2 ||
+        (right>width-(smallMine?151:66) && top<(smallMine?60:159)) ||
+        (left<(atMine()?161:345) && top<(atMine()?60:109)) ||
+        (right>width-68 && bottom>height-62) ||
+        occupied.some(p=>left<p.right+6 && right>p.left-6 && top<p.bottom+4 && bottom>p.top-4);
+      if (!hidden) occupied.push({left,right,top,bottom});
+      return {btn,x,y,hidden};
+    });
+    for (const {btn,x,y,hidden} of positions) {
+      btn.hidden=hidden;
+      if (!hidden) {
         btn.style.left=x+'px';
         btn.style.top=y+'px';
       }
@@ -303,8 +339,14 @@
     weatherButton.title=label;
     weatherButton.querySelector('path').setAttribute('d',moving?'M8 5v14M16 5v14':'M6 5v14l12-7Z');
     const showWinter=winter && mode!=='photo';
-    $('.exhibit-head .eyebrow').textContent=showWinter?'Snowbound · 5 a.m.':'Interactive reconstruction';
-    $('#town').textContent=showWinter?'Alicante, March 1884':'Alicante in the 1880s';
+    const mine=atMine();
+    $('#winter').hidden=$('#trace').hidden=mine;
+    $('#mine-toggle span').textContent=mine ? 'Town · 1880s' : 'Mine · 1897';
+    $('#mine-toggle').title=mine ? 'Return to Alicante in the 1880s' : 'Explore the John Reed mine in 1897';
+    stage.classList.toggle('mine',mine);
+    stage.classList.toggle('plan',mine && current==='plan');
+    $('.exhibit-head .eyebrow').textContent=mine?'Surface buildings · June 1897':showWinter?'Snowbound · 5 a.m.':'Interactive reconstruction';
+    $('#town').textContent=mine?'The John Reed mine':showWinter?'Alicante, March 1884':'Alicante in the 1880s';
     stage.classList.toggle('winter',winter);
     $('.conditions').hidden=mode!=='model';
     $('#winter').setAttribute('aria-checked',String(winter));
@@ -317,15 +359,26 @@
     for (const note of all('[data-note]')) note.hidden=note.dataset.note!==noteKey;
   }
   function update(animate=false) {
+    if (active) {
+      try { loadWorld(); }
+      catch(error) {
+        console.warn('Using still views.',error);
+        return fallback();
+      }
+    }
     stage.dataset.mode=mode;
     const onRail=selected()==='ride';
     if (!onRail) playback(false);
     $('.viewer-tools').hidden=!active || mode!=='model' || onRail;
     $('.ride').hidden=!onRail;
-    $('[data-view=ride]').hidden=!active;
+    $('[data-view=ride]').hidden=!active || atMine();
     $('.plate-mask').hidden=mode==='model';
     $('.curtain').hidden=mode!=='compare';
-    $('.stops').hidden=mode!=='model';
+    $('.stops').hidden=mode!=='model' || atMine();
+    $('.mine-stops').hidden=!atMine();
+    canvas.setAttribute('aria-label','3D model of '+(atMine()?'the John Reed mine':'Alicante')+
+      '. Drag or use the arrow keys to orbit, plus and minus to zoom, Home to reset.');
+    $('#model-label').textContent=mineViews.has(current) ? (active?'3D mine':'Mine views') : (active?'3D model':'Model views');
     $('#expand').hidden=mode!=='model';
     canvas.hidden=!active || mode==='photo';
     canvas.tabIndex=mode==='model' && !onRail ? 0 : -1;
@@ -375,6 +428,39 @@
     $('#model-label').textContent='Model views';
     update();
   }
+  function savePose() {
+    if (!active || current==='ride') return;
+    stopFlight();
+    return {eye:camera.position.clone(),centre:orbit.target.clone(),
+      min:orbit.minDistance,max:orbit.maxDistance};
+  }
+  function switchPeriod() {
+    const leaving=atMine();
+    const state={current,winter,tracesOn,progress,pose:mode==='model' ? savePose() : savedModel};
+    if (mineViews.has(current)) mineState=state;
+    else townState=state;
+    const next=leaving ? townState : mineState;
+    mode='model';
+    current=next?.current || (leaving?'overlook':'mine');
+    if (!active && current==='ride') current='overlook';
+    savedModel=next?.pose;
+    winter=!!next?.winter;
+    windTick=null;
+    progress=next?.progress || 0;
+    scrub.value=String(Math.round(progress*1000));
+    playback(false);
+    setTrace(!!next?.tracesOn);
+    update();
+    rememberView();
+  }
+  $('#mine-toggle').onclick=switchPeriod;
+  $('#visit-mine').onclick=e=>{
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (!atMine()) switchPeriod();
+    $('.exhibit').scrollIntoView();
+    $('#mine-toggle').focus({preventScroll:true});
+  };
   $('#winter').onclick=() => {
     winter=!winter;
     windTick=null;
@@ -408,11 +494,7 @@
   }).observe(frame);
   for (const b of all('.view-modes button[data-mode]')) b.onclick = () => {
     if (mode===b.dataset.mode) return;
-    if (active && mode==='model' && current!=='ride') {
-      stopFlight();
-      savedModel={eye:camera.position.clone(),centre:orbit.target.clone(),
-        min:orbit.minDistance,max:orbit.maxDistance};
-    }
+    if (mode==='model') savedModel=savePose();
     mode=b.dataset.mode;
     update();
     rememberView();

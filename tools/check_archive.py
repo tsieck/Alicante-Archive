@@ -3,7 +3,7 @@ import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 from generate_highlights import HIGHLIGHTS, ROOT, load_articles, page
@@ -16,6 +16,8 @@ class Document(HTMLParser):
         self.path = path
         self.ids = set()
         self.links = []
+        self.views = set()
+        self.notes = set()
         self.headings = 0
         self.footers = 0
         self.canonical = []
@@ -35,6 +37,10 @@ class Document(HTMLParser):
             self.footers += 1
         if tag == "h1":
             self.headings += 1
+        if tag == "button" and "data-view" in attrs:
+            self.views.add(attrs["data-view"])
+        if "data-note" in attrs:
+            self.notes.add(attrs["data-note"])
         if "id" in attrs:
             assert attrs["id"] not in self.ids, f"{self.path} repeats {attrs['id']}"
             self.ids.add(attrs["id"])
@@ -43,6 +49,25 @@ class Document(HTMLParser):
                 self.links.append(urlsplit(attrs[attr]))
         if tag == "img":
             assert "alt" in attrs, f"Missing alt text in {self.path}"
+
+
+def check_reconstruction(documents):
+    model = documents[ROOT / "reconstruction.html"]
+    chapter = documents[ROOT / "buffehr.html"]
+    assert any(u.path == "reconstruction.html" and parse_qs(u.query).get("view") == ["mine"]
+               for u in chapter.links), "Buffehr chapter needs a link to the 1897 mine"
+    assert {"jacob", "george", "campbird", "minturn", "sheet-view"} <= chapter.ids, "Missing family records"
+    assert "john-reed" in model.ids and "mine-toggle" in model.ids, "Missing 1897 evidence or switch"
+    town = {"overlook", "buildings", "shed", "grades", "bend"}
+    mine = {"mine", "shaft", "boarding", "bunk", "plan"}
+    expected = town | mine | {"ride"}
+    assert expected <= model.views, f"Missing viewpoints {expected - model.views}"
+    assert expected <= model.notes, f"Missing viewpoint notes {expected - model.notes}"
+    # Only the Jackson-era scenes have a winter version.
+    for prefix, views in (("", town | mine | {"jackson"}), ("winter-", town | {"jackson"})):
+        for name in views:
+            still = ROOT / "assets" / "model" / f"{prefix}{name}.webp"
+            assert still.read_bytes()[8:12] == b"WEBP", f"Invalid fallback image {still.name}"
 
 
 def main():
@@ -64,10 +89,7 @@ def main():
     locations = [node.text for node in ElementTree.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")]
     assert sorted(locations) == sorted(public_url(path.relative_to(ROOT).as_posix())
                                        for path in paths if path.name != "404.html"), "Regenerate sitemap"
-    for season in ("", "winter-"):
-        for name in ("overlook", "buildings", "shed", "grades", "bend", "jackson"):
-            still = ROOT / "assets" / "model" / f"{season}{name}.webp"
-            assert still.read_bytes()[8:12] == b"WEBP", f"Invalid fallback image {still.name}"
+    check_reconstruction(documents)
     for path, doc in documents.items():
         address = public_url(path.relative_to(ROOT).as_posix())
         assert doc.canonical == [address] and doc.preview["og:url"] == address, path

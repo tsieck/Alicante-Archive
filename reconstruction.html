@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Alicante in the 1880s · Interactive reconstruction · Alicante Archive</title>
-    <meta name="description" content="Explore Alicante in 3D, compare the buildings with William Henry Jackson’s photograph and trace two narrow-gauge railways across a USGS map of Fremont Pass.">
+    <title>Alicante in the 1880s and the John Reed mine in 1897 · 3D · Alicante Archive</title>
+    <meta name="description" content="Explore Alicante in 3D, compare the town with Jackson’s photograph, see the 1884 storm and step into the John Reed mine yard as it might have looked in 1897.">
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#f7f3e9">
@@ -12,19 +12,20 @@
     <meta property="og:site_name" content="Alicante Archive">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alicantearchive.com/reconstruction.html">
-    <meta property="og:title" content="Alicante in the 1880s · Interactive reconstruction · Alicante Archive">
-    <meta property="og:description" content="Explore Alicante in 3D, compare the buildings with William Henry Jackson’s photograph and trace two narrow-gauge railways across a USGS map of Fremont Pass.">
+    <meta property="og:title" content="Alicante in the 1880s and the John Reed mine in 1897 · 3D · Alicante Archive">
+    <meta property="og:description" content="Explore Alicante in 3D, compare the town with Jackson’s photograph, see the 1884 storm and step into the John Reed mine yard as it might have looked in 1897.">
     <meta property="og:image" content="https://alicantearchive.com/assets/model/winter-bend.webp">
     <meta property="og:image:alt" content="3D reconstruction of seven engines stalled at Alicante.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="reconstruction.css">
+    <link rel="stylesheet" href="reconstruction.css?v=1897">
     <script defer src="script.js"></script>
     <script defer src="assets/model/three.min.js"></script>
-    <script defer src="assets/model/valley.js"></script>
+    <script defer src="assets/model/mine.js"></script>
+    <script defer src="assets/model/valley.js?v=1897"></script>
     <script defer src="assets/model/train.js"></script>
     <script defer src="assets/model/storm.js"></script>
-    <script defer src="reconstruction.js"></script>
+    <script defer src="reconstruction.js?v=1897"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -51,6 +52,7 @@
           <a href="library.html">Newspaper library</a>
           <a href="highlights.html">Article highlights</a>
           <a href="post-office.html">Post office</a>
+          <a href="buffehr.html">Buffehr family</a>
           <a href="indexes.html">People &amp; mines</a>
           <a href="glossary.html">Glossary</a>
           <a href="research.html">Research notes</a>
@@ -103,6 +105,9 @@
               <input type="range" min="0" max="100" value="50" aria-label="Percentage of Jackson’s photograph over the reconstruction">
             </div>
             <div class="pins" hidden>
+              <button data-jump="shaft">Shaft house<span>60 × 30 ft</span></button>
+              <button data-jump="boarding">Boarding house<span>48 × 20 ft</span></button>
+              <button data-jump="bunk">Bunkhouse<span>36 × 16 ft</span></button>
               <button data-jump="shed">Snowshed</button>
               <button data-jump="buildings">Buildings</button>
               <button data-jump="grades">Two grades</button>
@@ -115,6 +120,10 @@
               </button>
               <button id="weather-motion" aria-label="Pause weather" title="Pause weather" hidden>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+              </button>
+              <button id="mine-toggle">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h19l-4-4m5 12H3l4 4"/></svg>
+                <span>Mine · 1897</span>
               </button>
             </div>
             <div class="viewer-tools" hidden>
@@ -147,10 +156,37 @@
             <button data-view="bend" aria-pressed="false"><span>05</span><b>River bend</b></button>
             <button data-view="ride" aria-pressed="false" hidden><span>06</span><b>Ride the curve</b></button>
           </div>
+          <div class="stops mine-stops" role="group" aria-label="Choose a mine viewpoint" hidden>
+            <button data-view="mine" aria-pressed="false"><span>01</span>Mine yard</button>
+            <button data-view="shaft" aria-pressed="false"><span>02</span>Shaft house</button>
+            <button data-view="boarding" aria-pressed="false"><span>03</span>Boarding house</button>
+            <button data-view="bunk" aria-pressed="false"><span>04</span>Bunkhouse</button>
+            <button data-view="plan" aria-pressed="false"><span>05</span>From above</button>
+          </div>
         </div>
         <p class="offline" role="status" hidden>Showing still views because the 3D renderer is unavailable. The photograph, comparison and survey remain interactive.</p>
         <noscript>Enable JavaScript to explore the model. The <a href="photos.html#collection">photograph</a> and the survey below are available without it.</noscript>
         <div class="reading" aria-live="polite" aria-atomic="true">
+          <div data-note="mine" hidden>
+            <h2>Three buildings at Wortman Siding</h2>
+            <p>In June 1897, mining engineer Theodore E. Schwarz recorded the sizes of three buildings at the John Reed. Here they face a shared yard, one possible arrangement. Compare returns to Jackson’s earlier view of the town. <a href="#john-reed">Read the evidence</a></p>
+          </div>
+          <div data-note="shaft" hidden>
+            <h2>The hoist and boiler</h2>
+            <p>The shaft house measured 60 by 30 feet. Inside, a 60-horsepower boiler supplied steam to a double Lidgerwood hoist. The stack, high roof and little track running out into the yard are imagined. <a href="#john-reed">See the report</a></p>
+          </div>
+          <div data-note="boarding" hidden>
+            <h2>Two stories above ground</h2>
+            <p>At 48 by 20 feet, the boarding house had a smaller footprint than the shaft house. A second floor gave it more floor space overall. Schwarz mentions both stories but leaves us to picture the porch, doors and windows. <a href="#john-reed">See the report</a></p>
+          </div>
+          <div data-note="bunk" hidden>
+            <h2>Sixteen feet across</h2>
+            <p>The bunkhouse measured just 36 by 16 feet. The report gives no bed count or list of men who slept here. Even the direction of the doorway is a guess. <a href="#john-reed">See the report</a></p>
+          </div>
+          <div data-note="plan" hidden>
+            <h2>Reading the footprints</h2>
+            <p>The 60 × 30 ft shaft house covered more ground than the 48 × 20 ft boarding house and 36 × 16 ft bunkhouse combined. The footprints are to scale. The paths, gaps and angles between them are conjectural. <a href="#john-reed">Locate the mine</a></p>
+          </div>
           <div data-note="winter" hidden>
             <h2>Seven engines, two coaches</h2>
             <p>The Denver &amp; Rio Grande train left Kokomo at 10:30 on Sunday night. By five on Monday morning it had reached Alicante. Seven engines together could take it no farther. The <a href="library.html#id=LDH18840312.2.29">March 12, 1884 report</a> gives the count and the hour. We’ve imagined the storm, the equipment and where it stopped.</p>
@@ -192,6 +228,20 @@
             <p>William Henry Jackson, 1882–1890. Detail from the family book reproduction. The caption identifies Alicante and the two grades. Denver Public Library Special Collections holds the original photograph. <a href="https://digital.denverlibrary.org/nodes/view/1046160">View WHJ-757</a></p>
           </div>
         </div>
+      </section>
+      <section class="section-inner survey" id="john-reed" aria-labelledby="reed-title">
+        <div>
+          <p class="eyebrow">Wortman Siding · June 15, 1897</p>
+          <h2 id="reed-title">The John Reed mine</h2>
+          <p>Schwarz placed the John Reed shaft 354 feet south of the boundary with the Alicante claim. Both mines lay within 1,000 feet of the Denver, Leadville &amp; Gunnison tracks at Wortman Siding.</p>
+          <p>His <a href="https://repository.mines.edu/server/api/core/bitstreams/39b21fb4-dd87-4225-9162-89f0bbed1cec/content#page=7">list of surface improvements</a> gives us the three buildings’ dimensions. Their positions, rooflines, colors, machinery, landscape and track layout are an interpretation. This later yard belongs to a different moment from the town in Jackson’s photograph.</p>
+          <a class="source-slip" href="assets/model/surface.webp"><img src="assets/model/surface.webp" width="1490" height="565" loading="lazy" alt="Schwarz, page 6. A 60 by 30 foot shaft house, a two-story 48 by 20 foot boarding house and a 36 by 16 foot bunkhouse."></a>
+          <a id="visit-mine" class="text-link arrow" href="reconstruction.html?view=mine">Explore the 1897 mine</a>
+        </div>
+        <figure>
+          <a href="https://pubs.usgs.gov/bul/0846c/plate-23.pdf"><img src="assets/model/wortmans.webp" width="1800" height="828" loading="lazy" alt="Geologic map showing the rail curve at Wortmans to the west of the John Reed Mine."></a>
+          <figcaption>Detail from a later USGS map of the Climax district, <a href="https://pubs.usgs.gov/bul/0846c/plate-23.pdf">Bulletin 846-C, plate 23</a>. The <a href="buffehr.html#campbird">Buffehr family’s mining story</a> concerns another property, the Campbird.</figcaption>
+        </figure>
       </section>
       <section class="section-inner survey" id="survey" aria-labelledby="railways">
         <div>
@@ -236,7 +286,7 @@
           <p>The <a href="https://pubs.usgs.gov/mono/0012/atlas.pdf#page=11">1883 USGS atlas, sheet VI</a> shows a single line bending across the river and back. The later survey shows both curves. The <a href="https://pubs.usgs.gov/sim/2004/2820/pdf/LeadvilleMapScreen.pdf#page=1">USGS railway history</a> dates the South Park’s arrival in Leadville to 1884. This model imagines the years when both lines were in place.</p>
           <h3>The March 1884 storm</h3>
           <p>The <a href="articles/beautiful-snow-1884.html">Leadville Daily Herald</a> describes a train at a standstill. The <a href="library.html#id=CCL18840315-01.2.142">Carbonate Chronicle</a> follows passengers who left on foot. Jackson’s photograph gives us the setting. It does not show that storm. The train’s position, vehicle order, lights and snow cover are conjectural.</p>
-          <h3>Our interpretation</h3>
+          <h3>Interpreting the 1880s town</h3>
           <p>One view cannot give us a floor plan. The <a href="https://coloradorailroadmuseum.org/wp-content/uploads/2020/07/data-sheet-15-smaller-photo-files-web-optimized.pdf#page=1">South Park’s three-foot gauge</a> gives us a starting scale. Building dimensions, colors, hidden walls, trees, grades and bridge details are estimates. The model shortens the curves and simplifies the rails beyond the shed. The later mileage tables measure travel along each line. Neither table locates a depot, a post office or a particular doorway.</p>
         </div>
       </section>
@@ -264,6 +314,7 @@
           <a href="library.html">Newspaper library</a>
           <a href="highlights.html">Article highlights</a>
           <a href="post-office.html">Post office</a>
+          <a href="buffehr.html">Buffehr family</a>
           <a href="indexes.html">People &amp; mines</a>
           <a href="glossary.html">Glossary</a>
           <a href="research.html">Research notes</a>

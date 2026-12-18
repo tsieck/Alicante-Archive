@@ -6,7 +6,7 @@ A family history of a Colorado mining camp near Leadville and Fremont Pass. The 
 python3 -m http.server 8746 --bind 127.0.0.1
 ```
 
-[Home](http://127.0.0.1:8746/) · [Family collection](http://127.0.0.1:8746/photos.html) · [Newspaper library](http://127.0.0.1:8746/library.html) · [Print handout](http://127.0.0.1:8746/print.html)
+[Home](http://127.0.0.1:8746/) · [The Buffehr family](http://127.0.0.1:8746/buffehr.html) · [Family collection](http://127.0.0.1:8746/photos.html) · [Newspaper library](http://127.0.0.1:8746/library.html) · [Print handout](http://127.0.0.1:8746/print.html)
 
 ## Working with the archive
 
@@ -31,24 +31,28 @@ GitHub Pages serves the repository root from `main`. A root `CNAME` file selects
 
 [Source notes](sources.html) distinguish the photograph of Alicante from later views, maps, and [modern illustrations](docs/illustrations.md). The family book page reproduces William Henry Jackson’s [Opposition Curves, Fremont Pass](https://digital.denverlibrary.org/nodes/view/1046160), Denver Public Library Special Collections, WHJ-757. The original book citation and some photographers are still unknown. The web copies omit embedded metadata. Only the book page from the first photo appears, excluding surrounding family paperwork.
 
+The [Buffehr chapter](buffehr.html) follows postmaster Jacob Buffehr and mail messenger George Buffehr. The [postal records](sources.html#buffehr) confirm both names and jobs. Identifying the messenger as Jacob’s sixteen-year-old son remains an inference from family, census and directory records. The interactive strip on the [1910 census](buffehr.html#minturn) uses the original lines 19 and 22. If the crop changes, realign the highlights in `buffehr.css` and the three column centers in `buffehr.html`.
+
 Newsreader and Source Sans 3 are served locally with their SIL Open Font Licenses in [assets/fonts](assets/fonts).
 
 ## Interactive reconstruction
 
 [Explore the model](http://127.0.0.1:8746/reconstruction.html) · [Winter 1884](http://127.0.0.1:8746/reconstruction.html?season=winter) · [Follow the stranded train](http://127.0.0.1:8746/reconstruction.html?season=winter&view=ride) · [Compare with Jackson](http://127.0.0.1:8746/reconstruction.html?view=compare) · [Ride the curve](http://127.0.0.1:8746/reconstruction.html?view=ride) · [Read the survey](http://127.0.0.1:8746/reconstruction.html#survey)
 
-The model runs locally in WebGL 2. Drag or use the arrow keys to orbit, use the wheel, pinch or +/− to zoom, and use Home to reset. Escape exits the expanded view. The rail ride starts only when the visitor presses Play. The slider can be used independently. Browsers without WebGL 2 get five still views per season, a sliding comparison and the survey tracings.
+The model runs locally in WebGL 2. Drag or use the arrow keys to orbit, use the wheel, pinch or +/− to zoom, and use Home to reset. Escape exits the expanded view. The rail ride starts only when the visitor presses Play. The slider can be used independently. Browsers without WebGL 2 get five still views per season, five mine views, a sliding comparison and the survey tracings.
 
 The **Winter 1884** switch keeps the free camera in place. Selecting **All seven** frames the entire train. **Along the train** moves the camera beside the stationary engines and coaches instead of down the occupied track. The small play/pause button beside the season switch controls snowfall and steam independently. Weather starts paused when reduced motion is requested.
+
+The [John Reed Mine in 1897](http://127.0.0.1:8746/reconstruction.html?view=mine) is a separate scene. `assets/model/mine.js` uses the dimensions on [page 6 of Theodore E. Schwarz’s report](https://repository.mines.edu/server/api/core/bitstreams/39b21fb4-dd87-4225-9162-89f0bbed1cec/content#page=7) for the shaft house, two-story boarding house and bunkhouse. The layout and architectural details are interpretive. The excerpt in `assets/model/wortmans.webp` comes from [USGS Bulletin 846-C, plate 23](https://pubs.usgs.gov/bul/0846c/plate-23.pdf), a later map showing the rail curve west of the mine.
 
 - The March 12 [Leadville Daily Herald](articles/beautiful-snow-1884.html) supplies the vehicle counts, route and arrival hour. `assets/model/train.js` places a conjectural train along the inner curve. `assets/model/storm.js` adds the close-up camera path, atmospheric effects and lantern lighting.
 - `assets/model/valley.js` builds both railways, the river, buildings and terrain in local model metres. The scene uses a fixed random seed. Neither a cadastral map nor a measured track plan was available. See [the evidence notes](reconstruction.html#evidence) for the interpretation and direct sources.
 - `reconstruction.js` defines the cameras, accessibility controls, comparison and playback. The comparison uses the existing book page centered on x 48.0%, y 41.6%. The two reference points for future revisions are the three upper windows and the portal at the right end of the shed.
 - [USGS Leadville sheet, October 1891, reprinted September 1901](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CO/125000/CO_Leadville_233581_1891_125000_geo.pdf) supplies the 1600 × 1000 survey extract. Render with `pdftoppm -singlefile -scale-to 14000 -x 6200 -y 3700 -W 1600 -H 1000 -png leadville.pdf detail` then `cwebp -q 93 -m 6 -sharp_yuv detail.png -o assets/model/leadville-1891.webp`. The two SVG paths in the page are hand tracings.
 - `assets/model/three.min.js` is an offline bundle of Three.js r180 and OrbitControls, distributed with the [MIT license](assets/model/three-LICENSE.txt). Run `sh tools/build_renderer.sh` with npm available to rebuild it. No build step is required to serve the site.
-- After changing the geometry or cameras, refresh the WebP stills from the rendered canvas at 1672 × 800 with the controls hidden. Use the five static presets in each season and the unobscured comparison camera for `jackson.webp`. Prefix the winter files with `winter-`. Both Jackson stills are model renders. The historical image lives separately in `assets/collection/alicante.webp`.
+- After changing the geometry or cameras, refresh the WebP stills from the rendered canvas at 1672 × 800 with the controls hidden. Use the five static presets in each season and the unobscured comparison camera for `jackson.webp`. Prefix the winter files with `winter-`. The five mine presets use `mine`, `shaft`, `boarding`, `bunk` and `plan`. Both Jackson stills are model renders. The historical image lives separately in `assets/collection/alicante.webp`.
 
-To check the camera and winter tour in a browser with WebGL 2, run the following commands from the project root with the local server running and Playwright CLI installed.
+To check the camera, winter tour, mine and mobile census reader in a browser with WebGL 2, run the following commands from the project root with the local server running and Playwright CLI installed.
 
 ```sh
 playwright-cli open http://127.0.0.1:8746/reconstruction.html --browser=chrome

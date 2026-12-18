@@ -10,21 +10,30 @@ async page => {
   const canvas = page.locator('canvas');
   await canvas.waitFor({state:'visible', timeout:5000});
 
-  // The building pin is a projection of a fixed point in the scene. Its screen
+  // Each pin is a projection of a fixed point in the scene. Its screen
   // coordinates let us detect a camera reset without exposing renderer internals.
-  const position = () => page.locator('[data-jump="buildings"]').evaluate(async pin => {
+  const position = (key='buildings') => page.locator('[data-jump='+key+']').evaluate(async pin => {
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     return [parseFloat(pin.style.left),parseFloat(pin.style.top)];
   });
   const distance = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
-  const same = async (expected,step) => {
+  const same = async (expected,step,key='buildings') => {
     // Resizing can cross a layout, ResizeObserver and render frame boundary.
-    await page.waitForFunction(([x,y])=>{
-      const pin=document.querySelector('[data-jump="buildings"]');
+    await page.waitForFunction(([x,y,name])=>{
+      const pin=document.querySelector('[data-jump='+name+']');
       return Math.hypot(parseFloat(pin.style.left)-x,parseFloat(pin.style.top)-y)<.1;
-    },expected,{timeout:2000});
-    const actual = await position();
+    },[...expected,key],{timeout:2000});
+    const actual = await position(key);
     if (!(distance(expected,actual)<.1)) throw Error('Camera moved during ' + step);
+  };
+  const mineView = async name => {
+    await page.locator('[data-view='+name+'][aria-pressed=true]').waitFor({state:'visible',timeout:4000});
+    await page.locator('[data-note='+name+']').waitFor({state:'visible',timeout:2000});
+    const query = new URL(page.url()).searchParams;
+    if (url.protocol!=='file:' && (query.get('view')!==name || query.get('season')==='winter'))
+      throw Error('Incorrect 1897 link for '+name);
+    if (await page.locator('#winter:visible, #weather-motion:visible, #trace:visible, .ride:visible, [data-view=ride]:visible, [data-view=overlook]:visible').count())
+      throw Error('Town controls visible in the 1897 '+name+' view');
   };
 
   const home = await position();
@@ -50,6 +59,11 @@ async page => {
   await same(zoomed,'resize');
   for (const mode of ['compare','photo','model']) await click('button[data-mode='+mode+']');
   await same(zoomed,'photograph and return');
+  await click('#mine-toggle');
+  await mineView('mine');
+  await click('#mine-toggle');
+  await page.locator('#winter[aria-checked=true]').waitFor({state:'visible',timeout:2000});
+  await same(zoomed,'return from 1897');
   await click('#reset');
   await same(home,'reset');
   await click('[data-view=ride]');
@@ -62,5 +76,61 @@ async page => {
     await page.waitForFunction(name=>document.querySelector('.ride span').textContent===name,
       label,{timeout:2500});
   }
-  return 'Orbit, zoom, seasons, expansion, resize, comparison, reset and nine vehicles passed.';
+
+  // A direct link should start in 1897 even when the previous tour was snowbound.
+  url.search = '?view=mine';
+  await page.goto(url.href);
+  await canvas.waitFor({state:'visible',timeout:5000});
+  await mineView('mine');
+  const yard = await position('shaft');
+  await canvas.press('ArrowRight');
+  const rotated = await position('shaft');
+  if (!(distance(rotated,yard)>1)) throw Error('Mine orbit did not move the shaft pin');
+  for (const mode of ['compare','photo','model']) await click('button[data-mode='+mode+']');
+  await mineView('mine');
+  await same(rotated,'mine comparison and return','shaft');
+  await canvas.press('Home');
+  await same(yard,'mine reset','shaft');
+  const stops = ['shaft','boarding','bunk','plan','mine'];
+  for (const name of stops) {
+    await click('[data-view='+name+']');
+    await mineView(name);
+    if (!await canvas.isVisible()) throw Error('Lost the 3D model at '+name);
+  }
+
+  // Exercise the same five stops after the browser loses its WebGL context.
+  await canvas.dispatchEvent('webglcontextlost', {cancelable:true});
+  for (const name of stops) {
+    await click('[data-view='+name+']');
+    await mineView(name);
+    const still = page.locator('.still');
+    await still.waitFor({state:'visible',timeout:2000});
+    await still.evaluate(img => img.decode());
+    if ((await still.getAttribute('src'))!=='assets/model/'+name+'.webp')
+      throw Error('Wrong fallback for '+name);
+  }
+  // Read the census and take the chapter link back to a live mine on a small phone.
+  await page.setViewportSize({width:320,height:700});
+  await page.goto(new URL('buffehr.html#minturn',url).href);
+  for (const title of ['Birthplaces','Occupations','Names']) {
+    const button=page.getByRole('button',{name:title,exact:true});
+    await button.click({timeout:3000});
+    await page.waitForFunction(name=>document.querySelector('.reader-bar [aria-pressed=true]').textContent===name,
+      title,{timeout:2000});
+  }
+  if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))
+    throw Error('Family chapter exceeds the phone width');
+  await click('.next-yard .text-link');
+  await canvas.waitFor({state:'visible',timeout:5000});
+  await mineView('mine');
+  for (const view of ['mine','plan']) {
+    await click('[data-view='+view+']');
+    for (const pin of ['shaft','boarding','bunk'])
+      await page.locator('[data-jump='+pin+']').waitFor({state:'visible',timeout:2000});
+  }
+  await click('[data-jump=boarding]');
+  await mineView('boarding');
+  await page.setViewportSize({width:1300,height:900});
+  await page.goto(url.href);
+  return 'Camera, seasons, comparison, nine vehicles, all 1897 views in 3D and stills, census controls and mobile mine pins passed.';
 }

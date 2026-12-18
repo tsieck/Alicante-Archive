@@ -12,7 +12,8 @@ PRIMARY = (
 )
 SECONDARY = (
     ("library", "Newspaper library"), ("highlights", "Article highlights"),
-    ("post-office", "Post office"), ("indexes", "People &amp; mines"),
+    ("post-office", "Post office"), ("buffehr", "Buffehr family"),
+    ("indexes", "People &amp; mines"),
     ("glossary", "Glossary"), ("research", "Research notes"),
     ("sources", "Sources"), ("print", "Print handout"),
 )
@@ -41,10 +42,12 @@ def head_links(page, title, description, path=None):
     """Reuse the HTML-escaped title and description from each page."""
     root = prefix(page)
     url = public_url(path or f"{page}.html")
-    kind = "article" if page == "articles" else "website"
+    kind = "article" if page in ("articles", "buffehr") else "website"
     image, alt = "camp.webp", "Illustration of a mining settlement in the Colorado Rockies."
     if page == "reconstruction":
         image, alt = "model/winter-bend.webp", "3D reconstruction of seven engines stalled at Alicante."
+    elif page == "buffehr":
+        image, alt = "buffehr/minturn-page.webp", "The Buffehr households on the 1910 census sheet for Minturn, Colorado."
     elif page == "stories" or path in ("articles/beautiful-snow-1884.html",
                                        "articles/tough-on-travelers-1884.html",
                                        "articles/tough-trip-1884.html"):

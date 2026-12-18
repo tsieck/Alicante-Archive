@@ -1,7 +1,7 @@
 /* A study after WHJ-757. Coordinates are local model metres, not survey coordinates.
    +X runs right across the photograph, +Z toward the photographer, Y up.
    Curves preserve the nesting and crossings, but distances are compressed. */
-window.buildValley = function buildValley(scene, winter=false) {
+window.buildValley = function buildValley(scene, winter=false, mine=false) {
   const T = THREE;
   const v = (x, y, z) => new T.Vector3(x, y, z);
   const { sin, cos, hypot, abs, max, min, PI } = Math;
@@ -137,10 +137,14 @@ window.buildValley = function buildValley(scene, winter=false) {
     [109,16,61],[143,17,12],[145,18,-39],[114,19,-85],[65,20,-102],
     [-25,21,-101],[-110,22,-102],[-185,23,-120],[-350,25,-183]
   ]);
+  // The mine is a separate study looking north. One line curves west of
+  // the yard, as on USGS plate 23. The route and river spacing are illustrative.
+  const siding = mine && route([[-193,5,-360],[-89,2,-152],[-69,1,-75],[-66,.35,-5],
+    [-80,0,39],[-137,-1,59],[-340,-3,74]]);
   // Sample both roadbeds into a small spatial index for terrain cuts.
   const near = new Map();
   const key = (x,z) => Math.floor(x/12) * 512 + Math.floor(z/12);
-  for (const path of [grande,park]) {
+  for (const path of mine ? [siding] : [grande,park]) {
     path.forEach((p,i) => {
       if (i%3) return;
       for (let j=-1; j<=1; j++) for(let k=-1; k<=1; k++) {
@@ -159,9 +163,11 @@ window.buildValley = function buildValley(scene, winter=false) {
     }
     return [Math.sqrt(d), elevation];
   }
-  const stream = x => -27 + sin(x*.049)*4 + sin(x*.128)*1.7 + sin(x*.22)*.54;
+  const stream = mine ? x => 43 + 6*sin(x*.047) + 1.2*sin(x*.16) : x => -27 + sin(x*.049)*4 + sin(x*.128)*1.7 + sin(x*.22)*.54;
   const water = x => -2.68 + .011*x;
-  const clearing = (x,z) => ramp(0, 13, max(-11-x,x-34,z-5,-16-z));
+  const clearing = mine
+    ? (x,z) => ramp(0,12,max(abs(x+1)-23,abs(z)-15)+noise(x*.2,z*.2)*3)
+    : (x,z) => ramp(0, 13, max(-11-x,x-34,z-5,-16-z));
   function height(x,z,bed=roadbed(x,z)) {
     const [dist,level] = bed;
     const creek = abs(z-stream(x));
@@ -172,6 +178,12 @@ window.buildValley = function buildValley(scene, winter=false) {
     let y = rough + ramp(-45,-116,z)*23 + ramp(23,110,z)*17 + ramp(84,164,x)*13;
     y += max(0,ridge)*(.52 + .23*noise(x/135,z/68)) + slope*knolls*2.3;
     y += max(-5, min(x, 0)*.024);
+    if (mine) {
+      y += ramp(23,108,x)*30 + ramp(-22,-88,z)*14;
+      // A worn approach joins the yard to the railway cut.
+      const path = Math.abs(z - 4 - Math.sin(x*.122)*1.7);
+      if (x > -66 && x < 0) y *= .16 + .84*ramp(1,4,path);
+    }
     y = mix(-.12 + .05*rough, y, clearing(x,z));
     y = mix(level-.21, y, ramp(2.2,10.8,dist));
     return mix(water(x)-.58,y,ramp(1.15,6.7 + max(0,x-120)*.6,creek));
@@ -195,7 +207,17 @@ window.buildValley = function buildValley(scene, winter=false) {
       tint.lerp(color(0xdab786), ramp(1,0,clearing(x,z))*.96);
       tint.lerp(color(0x77755f), ramp(5,1,abs(z-stream(x))));
       tint.lerp(color(0xd4b78d), ramp(4.4,2,bed[0])*.93);
-      const occlusion = ramp(0,1.5,max(-4-x,x-4,z-.5,-10-z));
+      if (mine) {
+        // Wear fans out from the approach, around the shaft and up to each porch.
+        const wear = abs(z-4-sin(x*.122)*1.7) + noise(x*.65,z*.65)*.58;
+        const road = abs(z-5-7*ramp(-27,-12,x)*ramp(7,-12,x));
+        const fork = min(abs(x-5.7+sin(z*.47)*.42),abs(z-5-.28*x)+max(0,-x));
+        tint.lerp(color(0x847154),ramp(4,1,wear)*ramp(-16,-24,x)*ramp(-66,-57,x));
+        tint.lerp(color(0x95724d),ramp(3,.1,road)*ramp(12,-5,x)*ramp(-42,-24,x));
+        tint.lerp(color(0x9e815d),ramp(2.3,.1,fork)*ramp(13,8,z)*ramp(-9,-3,z)*ramp(17,11,x));
+        tint.lerp(color(0x82774a),ramp(0,.66,mottling)*ramp(13,22,hypot(x,z))*.8);
+      }
+      const occlusion = mine ? 1 : ramp(0,1.5,max(-4-x,x-4,z-.5,-10-z));
       tint.multiplyScalar((.68+occlusion*.32)*range(.87,1.11)*(1+noise(x/56,z/52)*.24));
       let depth = 0;
       if (winter) {
@@ -336,95 +358,104 @@ window.buildValley = function buildValley(scene, winter=false) {
       beam(b(-2.54,4.26),b(2.54,4.26),.35,.37,0x896243);
     }
   }
-  railway(grande,0xff8341,true);
-  railway(park,0x72dfed,false);
+  if (mine) {
+    railway(siding,0x72dfed,false);
+    window.buildReedMine({v, block, timber, shingle, beam, batch, stone, range, pick});
+  } else {
+    railway(grande,0xff8341,true);
+    railway(park,0x72dfed,false);
+    town();
+  }
+  function town() {
 
-  // Only the front elevations can be read from Jackson. Roof pitches, returns,
-  // framing and the colours of the cladding are interpretive.
-  function building(x,z,w,d,h,paint,roof,front=0,turn=0) {
-    const y = height(x,z)+.11;
-    const trim = color(paint).multiplyScalar(1.19);
-    const foundation = 0x514032;
-    const P = (a,b,c) => v(x+a*cos(turn)+c*sin(turn),y+b,z-a*sin(turn)+c*cos(turn));
-    function part(a,b,c,s,t,u,shade,make=block,roll=0) {
-      const p = P(a,b,c);
-      make(p.x,p.y,p.z,s,t,u,shade,turn,0,roll);
-    }
-    part(0,-.1,-d/2,w-.2,1.15,d-.15,foundation);
-    part(0,h/2+.12,-d/2,w,h,d,paint,timber);
-    const rise = w*.255;
-    for (let j=0;j<19;j++) {
-      const t = j/19;
-      part(0,h+.1+rise*t,-d/2,w*(1-t),rise/19+.04,d,color(paint).multiplyScalar(.68));
-    }
-    for (const side of [-1,1]) {
-      const reach = w/2+.35;
-      part(side*reach/2,h+rise+.17-reach*.255,-d/2,reach*1.13,.17,d+.64,roof,shingle,-side*.473);
-      if (winter) part(side*reach/2,h+rise+.39-reach*.255,-d/2,reach*1.15,.32,d+.78,snow,block,-side*.473);
-      part(side*reach/2,h+rise+.1-reach*.255,-d-.33,reach*1.13,.19,.14,trim,block,-side*.473);
-      part(side*reach/2,h+rise+.1-reach*.255,.33,reach*1.13,.19,.14,trim,block,-side*.473);
-      part(side*(w/2-.055),h/2,-.005,.13,h+.15,.16,trim);
-      for (let f=2; f<d-1; f+=3.35) {
-        for (let a=1.75; a<h; a+=2.8) {
-          part(side*(w/2+.02),a,-f,.09,1.38,.94,trim);
-          part(side*(w/2+.07),a,-f,.035,1.2,.78,winter?0xf2b56c:0x2a3130,light);
-          part(side*(w/2+.1),a,-f,.04,.065,.86,trim);
+    // Only the front elevations can be read from Jackson. Roof pitches, returns,
+    // framing and the colours of the cladding are interpretive.
+    function building(x,z,w,d,h,paint,roof,front=0,turn=0) {
+      const y = height(x,z)+.11;
+      const trim = color(paint).multiplyScalar(1.19);
+      const foundation = 0x514032;
+      const P = (a,b,c) => v(x+a*cos(turn)+c*sin(turn),y+b,z-a*sin(turn)+c*cos(turn));
+      function part(a,b,c,s,t,u,shade,make=block,roll=0) {
+        const p = P(a,b,c);
+        make(p.x,p.y,p.z,s,t,u,shade,turn,0,roll);
+      }
+      part(0,-.1,-d/2,w-.2,1.15,d-.15,foundation);
+      part(0,h/2+.12,-d/2,w,h,d,paint,timber);
+      const rise = w*.255;
+      for (let j=0;j<19;j++) {
+        const t = j/19;
+        part(0,h+.1+rise*t,-d/2,w*(1-t),rise/19+.04,d,color(paint).multiplyScalar(.68));
+      }
+      for (const side of [-1,1]) {
+        const reach = w/2+.35;
+        part(side*reach/2,h+rise+.17-reach*.255,-d/2,reach*1.13,.17,d+.64,roof,shingle,-side*.473);
+        if (winter) part(side*reach/2,h+rise+.39-reach*.255,-d/2,reach*1.15,.32,d+.78,snow,block,-side*.473);
+        part(side*reach/2,h+rise+.1-reach*.255,-d-.33,reach*1.13,.19,.14,trim,block,-side*.473);
+        part(side*reach/2,h+rise+.1-reach*.255,.33,reach*1.13,.19,.14,trim,block,-side*.473);
+        part(side*(w/2-.055),h/2,-.005,.13,h+.15,.16,trim);
+        for (let f=2; f<d-1; f+=3.35) {
+          for (let a=1.75; a<h; a+=2.8) {
+            part(side*(w/2+.02),a,-f,.09,1.38,.94,trim);
+            part(side*(w/2+.07),a,-f,.035,1.2,.78,winter?0xf2b56c:0x2a3130,light);
+            part(side*(w/2+.1),a,-f,.04,.065,.86,trim);
+          }
         }
       }
-    }
-    part(0,h+rise+.2,-d/2,.21,.17,d+.8,foundation);
-    if (front) {
-      part(0,front/2+.07,.32,w,front,.2,paint,timber);
-      for (const s of [-1,1]) part(s*(w/2-.11),front/2,.45,.17,front,.14,trim);
-      part(0,front-.23,.45,w+.25,.18,.27,trim);
-      part(0,front,.39,w+.38,.12,.51,foundation);
-      if (winter) part(0,front+.15,.39,w+.48,.19,.61,snow);
-      part(0,front-.13,.43,w+.32,.09,.42,trim);
-      part(0,.12,1.12,w+.1,.24,1.46,0x9d7d5c,timber);
-      part(0,.02,1.94,1.72,.14,.36,0x856649);
-      for(let i=0;i<4;i++) part(0,.26,1.79-i*.35,w,.018,.018,0x624e39);
-    }
-    function opening(a,b,width,t,door=false) {
-      const face = front ? .45 : .03;
-      part(a,b,face,width+.24,t+.21,.135,trim);
-      const lit = winter && !door && (b<3 || a<=0);
-      part(a,b,face+.074,width,t,.035,lit ? (a<0 ? 0xffca80 : 0xf4a55b) : (door ? 0x493120 : 0x252b2a),lit ? light : block);
-      part(a,b+t/2+.105,face+.055,width+.37,.095,.22,trim);
-      part(a,b-t/2-.08,face+.045,width+.35,.09,.24,foundation);
-      if (door) {
-        part(a,b+.3,face+.115,width*.77,t*.49,.05,winter?0xef9950:0x232922,light);
-        part(a,b-.57,face+.115,width*.74,t*.26,.04,0x624631);
-        part(a+.39,b-.25,face+.16,.068,.068,.1,0xcc9862);
-      } else {
-        part(a,b,face+.107,width,.06,.04,trim);
-        part(a,b,face+.107,.046,t,.04,trim);
+      part(0,h+rise+.2,-d/2,.21,.17,d+.8,foundation);
+      if (front) {
+        part(0,front/2+.07,.32,w,front,.2,paint,timber);
+        for (const s of [-1,1]) part(s*(w/2-.11),front/2,.45,.17,front,.14,trim);
+        part(0,front-.23,.45,w+.25,.18,.27,trim);
+        part(0,front,.39,w+.38,.12,.51,foundation);
+        if (winter) part(0,front+.15,.39,w+.48,.19,.61,snow);
+        part(0,front-.13,.43,w+.32,.09,.42,trim);
+        part(0,.12,1.12,w+.1,.24,1.46,0x9d7d5c,timber);
+        part(0,.02,1.94,1.72,.14,.36,0x856649);
+        for(let i=0;i<4;i++) part(0,.26,1.79-i*.35,w,.018,.018,0x624e39);
       }
+      function opening(a,b,width,t,door=false) {
+        const face = front ? .45 : .03;
+        part(a,b,face,width+.24,t+.21,.135,trim);
+        const lit = winter && !door && (b<3 || a<=0);
+        part(a,b,face+.074,width,t,.035,lit ? (a<0 ? 0xffca80 : 0xf4a55b) : (door ? 0x493120 : 0x252b2a),lit ? light : block);
+        part(a,b+t/2+.105,face+.055,width+.37,.095,.22,trim);
+        part(a,b-t/2-.08,face+.045,width+.35,.09,.24,foundation);
+        if (door) {
+          part(a,b+.3,face+.115,width*.77,t*.49,.05,winter?0xef9950:0x232922,light);
+          part(a,b-.57,face+.115,width*.74,t*.26,.04,0x624631);
+          part(a+.39,b-.25,face+.16,.068,.068,.1,0xcc9862);
+        } else {
+          part(a,b,face+.107,width,.06,.04,trim);
+          part(a,b,face+.107,.046,t,.04,trim);
+        }
+      }
+      opening(0,1.31,1.03,2.12,true);
+      if (w>=4.2) for (const s of [-1,1]) opening(s*w*.29,1.67,w*.151,front?1.62:1.1);
+      if (h>4) {
+        part(0,3.08,.52,w+.14,.125,.28,trim);
+        for (const s of [-1,0,1]) opening(s*w*.28,4.69,.82,1.83);
+      }
+      part(-w*.2,h+rise-.1,-d*.73,.4,2.35,.43,0x764432);
+      part(-w*.2,h+rise+1.04,-d*.73,.53,.2,.57,0x593929);
     }
-    opening(0,1.31,1.03,2.12,true);
-    if (w>=4.2) for (const s of [-1,1]) opening(s*w*.29,1.67,w*.151,front?1.62:1.1);
-    if (h>4) {
-      part(0,3.08,.52,w+.14,.125,.28,trim);
-      for (const s of [-1,0,1]) opening(s*w*.28,4.69,.82,1.83);
+    building(0,0,6.7,10,5.74,0xf2e2b9,0xa0866d,7.37,-.09);
+    building(5.51,-.61,4.1,6.8,2.8,0x856047,0x8e7760,0,-.08);
+    building(10.81,-3.7,5.15,7.7,3.05,0xe2d7b8,0xaf8f77,4.82,-.08);
+    building(15.52,-4.4,4.12,6,2.79,0xc29368,0x816653,4.32,-.09);
+    building(19.35,-5.4,3.21,4.95,2.43,0x866245,0x8c7662,0,-.14);
+    building(27.95,-9.2,4.9,7.3,2.66,0x815b40,0xcfba98,0,-.85);
+    // Open framing seen just to the left of the tallest facade.
+    for (const x of [-7.15,-3.97]) {
+      for (const z of [-5.4,-2.7,.3]) block(x,2.04,z,.13,4.85,.13,0x876747);
+      for (const y of [1.9,4.13]) block(x,y,-2.55,.14,.15,6.26,0x8e6549);
     }
-    part(-w*.2,h+rise-.1,-d*.73,.4,2.35,.43,0x764432);
-    part(-w*.2,h+rise+1.04,-d*.73,.53,.2,.57,0x593929);
+    for (const z of [-5.4,-2.7,.3]) {
+      for (const y of [1.9,4.13]) block(-5.58,y,z,3.56,.15,.13,0x8f6a46);
+      beam(v(-7.15,.08,z),v(-3.97,4.12,z),.13,.11,0x917054);
+    }
+    for (let i=0;i<14;i++) block(-6.8, .2+i*.086, 1.48, 4.72,.08,.44,0x957047,range(-.055,.055));
+
   }
-  building(0,0,6.7,10,5.74,0xf2e2b9,0xa0866d,7.37,-.09);
-  building(5.51,-.61,4.1,6.8,2.8,0x856047,0x8e7760,0,-.08);
-  building(10.81,-3.7,5.15,7.7,3.05,0xe2d7b8,0xaf8f77,4.82,-.08);
-  building(15.52,-4.4,4.12,6,2.79,0xc29368,0x816653,4.32,-.09);
-  building(19.35,-5.4,3.21,4.95,2.43,0x866245,0x8c7662,0,-.14);
-  building(27.95,-9.2,4.9,7.3,2.66,0x815b40,0xcfba98,0,-.85);
-  // Open framing seen just to the left of the tallest facade.
-  for (const x of [-7.15,-3.97]) {
-    for (const z of [-5.4,-2.7,.3]) block(x,2.04,z,.13,4.85,.13,0x876747);
-    for (const y of [1.9,4.13]) block(x,y,-2.55,.14,.15,6.26,0x8e6549);
-  }
-  for (const z of [-5.4,-2.7,.3]) {
-    for (const y of [1.9,4.13]) block(-5.58,y,z,3.56,.15,.13,0x8f6a46);
-    beam(v(-7.15,.08,z),v(-3.97,4.12,z),.13,.11,0x917054);
-  }
-  for (let i=0;i<14;i++) block(-6.8, .2+i*.086, 1.48, 4.72,.08,.44,0x957047,range(-.055,.055));
 
   // A fir crown is made of irregular sprays, with a darker underside and exposed trunk.
   function growth(kind, layers, sprays) {
@@ -475,6 +506,8 @@ window.buildValley = function buildValley(scene, winter=false) {
   const branch = growth('fir',10,8), distant = growth('fir',6,5), tuft = growth('grass',1,10);
   const greens = [0x304936,0x32473b,0x4d6141,0x30443b,0x556037,0x344c35];
   function fir(x,z,h) {
+    if (mine && (clearing(x,z)<.86 || (x<0 && abs(z-4)<6.5) ||
+        roadbed(x,z)[0]<4.5 || abs(z-stream(x))<4 || (z>0 && abs(x)<36 && z<65))) return;
     const y=height(x,z);
     const width=h*range(.71,1.15);
     const tree=hypot(x,z)<100?branch:distant;
@@ -506,9 +539,25 @@ window.buildValley = function buildValley(scene, winter=false) {
     }
   }
   for (const [x,z,h] of [[19,32,13],[-31,34,10],[-30,37,7],[24,32,10],[-33,41,9]]) fir(x,z,h);
+  if (mine) {
+    for (const [x,z] of [[-26,-29],[-14,-36],[9,-31],[24,-32],[37,-11],[-39,-9]]) {
+      for (let i=0;i<15;i++) fir(x+range(-8,8),z+range(-6,6),range(3,10));
+    }
+    for (let i=0;i<980;i++) {
+      const x=range(-28,27), z=range(-20,20);
+      const size=range(.04,.16);
+      if (abs(z-5)<1 && x < -18) continue;
+      if (max(abs(x)-20,abs(z)-14)>0 && noise(x/4,z/4)>.07) {
+        tuft(x,height(x,z)-.03,z,size*4,size*2,size*3,0x91844a,range(0,6));
+      } else if (rand()<.42) {
+        stone(x,height(x,z)-.02,z,size*1.36,size*.75,size,0x8f7755,range(0,6));
+      }
+    }
+  }
   for(let j=0;j<20500;j++) {
     const x=range(-153,157),z=range(-145,106);
     const d=roadbed(x,z)[0], streamDist=abs(z-stream(x));
+    if (mine && (clearing(x,z)<.13 || (x<0 && abs(z-4-sin(x*.122)*1.7)<2))) continue;
     if (d<1.43 || (clearing(x,z)<.05 && z<2)) continue;
     const y=height(x,z);
     const rubble=streamDist<4 || d<2.45 || y>20 || rand()<.21;
@@ -528,6 +577,7 @@ window.buildValley = function buildValley(scene, winter=false) {
     }
   }
   for (const finish of batches) finish();
+  if (mine) return { traces, height };
   // Samples are equally spaced along the same curve used to lay the rails.
   const ride = grande.filter(p => p.x > -124 && (p.z > -50 || p.x > -42));
   function railView(position) {
