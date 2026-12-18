@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alicante in the 1880s · Interactive reconstruction · Alicante Archive</title>
+    <meta name="description" content="Explore Alicante in 3D, compare the buildings with William Henry Jackson’s photograph and trace two narrow-gauge railways across a USGS map of Fremont Pass.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="reconstruction.css">
+    <script defer src="script.js"></script>
+    <script defer src="assets/model/three.min.js"></script>
+    <script defer src="assets/model/valley.js"></script>
+    <script defer src="reconstruction.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <a href="reconstruction.html" aria-current="page">3D town</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="section-inner exhibit" aria-labelledby="town">
+        <div class="exhibit-head">
+          <div>
+            <p class="eyebrow">Interactive reconstruction</p>
+            <h1 id="town">Alicante in the 1880s</h1>
+          </div>
+          <div class="view-modes" role="group" aria-label="Display" hidden>
+            <button data-mode="model" aria-pressed="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2.8 7.1v9.8L12 22l9.2-5.1V7.1L12 2Zm0 20V12L2.8 7.1M12 12l9.2-4.9"/></svg>
+              <span id="model-label">3D model</span>
+            </button>
+            <button data-mode="compare" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H3v16h6m6-16h6v16h-6M12 1v22M3 17l4-5 2 2m6 0 3-3 3 4"/></svg>
+              Compare
+            </button>
+            <button data-mode="photo" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zM2 17l6-6 5 5 4-4 5 5"/><circle cx="15" cy="9" r="1.5"/></svg>
+              Photograph
+            </button>
+          </div>
+        </div>
+        <div class="stage" id="landscape" data-mode="model">
+          <div class="frame">
+            <img class="still" src="assets/model/overlook.webp" alt="Reconstruction of the timber snowshed at left, a row of false fronts on the right and a pair of railway grades on the far hillside.">
+            <canvas tabindex="0" hidden aria-label="3D model of Alicante. Drag or use the arrow keys to orbit, plus and minus to zoom, Home to reset."></canvas>
+            <div class="plate-mask" hidden>
+              <img class="jackson" src="assets/collection/alicante.webp" width="3024" height="2232" alt="Jackson’s view from above the long snowshed, looking toward the buildings below the far hillside.">
+            </div>
+            <div class="curtain" hidden>
+              <span class="key old">W. H. Jackson</span>
+              <span class="key new">Reconstruction</span>
+              <div class="handle" aria-hidden="true"><span>‹&nbsp; ›</span></div>
+              <input type="range" min="0" max="100" value="50" aria-label="Percentage of Jackson’s photograph over the reconstruction">
+            </div>
+            <div class="pins" hidden>
+              <button data-jump="shed">Snowshed</button>
+              <button data-jump="buildings">Buildings</button>
+              <button data-jump="grades">Two grades</button>
+            </div>
+            <div class="viewer-tools" hidden>
+              <button id="trace" aria-pressed="false" title="Highlight both railway routes">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 22 5-20m11 20L15 2M3 18h18M5 13h14M7 9h10M8 5h8"/></svg>
+                Trace rails
+              </button>
+              <div class="trace-key" hidden><span>Rio Grande</span><span>South Park</span></div>
+              <div class="zoom">
+                <button aria-label="Zoom in" title="Zoom in (+)" data-zoom="0.79"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button>
+                <button aria-label="Zoom out" title="Zoom out (−)" data-zoom="1.26"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/></svg></button>
+                <button id="reset" aria-label="Reset viewpoint" title="Reset viewpoint (Home)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .6 6"/></svg></button>
+              </div>
+              <span class="hint">Drag to orbit · Pinch or scroll to zoom</span>
+            </div>
+            <div class="ride" hidden>
+              <button id="play">Play</button>
+              <input type="range" aria-label="Position along the Rio Grande" min="0" max="1000" value="0">
+              <span>First crossing</span>
+            </div>
+            <button id="expand" title="Expand view" aria-label="Expand view" aria-pressed="false" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+            </button>
+          </div>
+          <div class="stops" role="group" aria-label="Choose a viewpoint" hidden>
+            <button data-view="overlook" aria-pressed="true"><span>01</span>Overlook</button>
+            <button data-view="shed" aria-pressed="false"><span>02</span>Snowshed</button>
+            <button data-view="buildings" aria-pressed="false"><span>03</span>Buildings</button>
+            <button data-view="grades" aria-pressed="false"><span>04</span>Both railroads</button>
+            <button data-view="ride" aria-pressed="false" hidden><span>05</span>Ride the curve</button>
+          </div>
+        </div>
+        <p class="offline" role="status" hidden>Showing still views because the 3D renderer is unavailable. The photograph, comparison and survey remain interactive.</p>
+        <noscript>Enable JavaScript to explore the model. The <a href="photos.html#collection">photograph</a> and the survey below are available without it.</noscript>
+        <div class="reading" aria-live="polite" aria-atomic="true">
+          <div data-note="overlook">
+            <h2>From the South Park grade</h2>
+            <p>Look just beyond the end of the snowshed. That little row of buildings is Alicante. A caption in a book from my grandfather’s collection places William Henry Jackson on the higher railway, looking down across the valley. <a href="#evidence">How we placed the town</a></p>
+          </div>
+          <div data-note="shed" hidden>
+            <h2>Under the timber roof</h2>
+            <p>Follow the rails into the dark opening. The roof kept snow off this stretch of track. In March 1884, even seven locomotives together couldn’t take a train on from Alicante to Leadville. <a href="library.html#id=LDH18840312.2.29">Read the passengers’ story</a></p>
+          </div>
+          <div data-note="buildings" hidden>
+            <h2>Three windows upstairs</h2>
+            <p>Find the tall, pale front with three upstairs windows. Open framing stands just to its left. To the right, the roofs step down toward a detached cabin. We can count windows more confidently than we can name the occupants. <a href="photos.html#collection">Inspect the book page</a></p>
+          </div>
+          <div data-note="grades" hidden>
+            <h2>One bend inside another</h2>
+            <p>The inner Denver &amp; Rio Grande route crosses the East Fork of the Arkansas twice. The Denver, South Park &amp; Pacific takes a wider turn. The model compresses the distance between grades. <a href="#survey">Trace both on the survey</a></p>
+          </div>
+          <div data-note="ride" hidden>
+            <h2>From the rails</h2>
+            <p>Press play or move the slider to follow the Rio Grande across the river, through the shed and past the buildings. Watch for the second crossing as the line swings back toward the pass. The speed and the view from track level are imagined. <a href="#survey">Find the bend on the survey</a></p>
+          </div>
+          <div data-note="compare" hidden>
+            <h2>Line up the false front</h2>
+            <p>Slide the divider across the tallest building and the end of the shed. The model returns to an estimated viewpoint for this comparison. The printed page tilts and the perspective differs, especially at the edges. <a href="photos.html#collection">See the uncropped page</a></p>
+          </div>
+          <div data-note="photo" hidden>
+            <h2>Opposition Curves, Fremont Pass</h2>
+            <p>William Henry Jackson, 1882–1890. Detail from the family book reproduction. The caption identifies Alicante and the two grades. Denver Public Library Special Collections holds the original photograph. <a href="https://digital.denverlibrary.org/nodes/view/1046160">View WHJ-757</a></p>
+          </div>
+        </div>
+      </section>
+      <section class="section-inner survey" id="survey" aria-labelledby="railways">
+        <div>
+          <p class="eyebrow">The railroad records</p>
+          <h2 id="railways">Two ways up the pass</h2>
+          <p>On the 1891 Leadville sheet, follow the tracks up from the bottom of the map. Near the right edge they double back on themselves. Both head for Fremont Pass.</p>
+          <div class="routes" hidden role="group" aria-label="Highlight routes on the survey">
+            <button aria-pressed="true" data-line="inner">Rio Grande</button>
+            <button aria-pressed="true" data-line="outer">South Park</button>
+          </div>
+          <div class="records">
+            <h3>Denver &amp; Rio Grande</h3>
+            <p>The <a href="https://utahrails.net/pdf/D%26RGW-Official-Roster_1923.pdf#page=28">1923 Rio Grande Western roster</a> lists Alicante at mile 11.78 from Leadville and Fremont Pass at 13.00, a difference of <strong>1.22 miles</strong>. By then the Alicante entry reads “No Track.”</p>
+            <h3>Denver, South Park &amp; Pacific</h3>
+            <p>The <a href="https://www.govinfo.gov/content/pkg/GOVPUB-A13-PURL-gpo109897/pdf/GOVPUB-A13-PURL-gpo109897.pdf#page=227">High Line table</a> in the Forest Service’s <cite>Historic Avalanches</cite> puts Alicante at milepost 138.96 and Climax at 137.46, a difference of <strong>1.50 miles</strong>. The table lists Worthman’s in between.</p>
+          </div>
+        </div>
+        <figure>
+          <div class="sheet">
+            <img src="assets/model/leadville-1891.webp" width="1600" height="1000" loading="lazy" alt="USGS contour map with two nested railroad bends southeast of Fremont Pass. The lower line approaches from the left and the higher line curls around it from the south.">
+            <svg viewBox="0 0 1600 1000" aria-hidden="true">
+              <path id="inner" d="M221 1000 C218 941 206 903 217 839 S218 751 230 739 C250 719 269 708 287 660 S315 613 359 590 C430 559 460 500 522 477 C567 455 598 459 657 425 L790 373 C836 357 858 330 887 339 S918 355 971 362 C1002 366 1042 368 1067 383 C1105 405 1139 450 1147 492 Q1153 531 1174 530 C1197 530 1208 506 1184 466 L1145 400 Q1123 349 1081 326 L992 282 Q942 251 910 204 L818 74 Q790 36 783 0"/>
+              <path id="outer" d="M417 1000 C410 954 420 936 421 894 S405 813 428 744 C443 700 476 695 490 667 S512 610 526 598 C552 575 570 580 597 563 Q657 529 725 502 C781 474 794 491 876 486 C909 483 938 459 976 472 S1030 486 1071 487 Q1117 482 1126 503 C1138 518 1137 543 1170 556 Q1186 562 1203 581 C1221 603 1253 590 1237 547 C1219 493 1186 429 1145 373 C1116 334 1082 318 1031 279 Q995 249 944 160 L834 0"/>
+            </svg>
+          </div>
+          <figcaption><a href="https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CO/125000/CO_Leadville_233581_1891_125000_geo.pdf">USGS, Leadville sheet</a> · October 1891 edition, reprinted September 1901. Detail at Fremont Pass, north up. Colored lines are our tracings. The map labels the outer line Denver, Leadville &amp; Gunnison, a later name for the South Park route.</figcaption>
+        </figure>
+      </section>
+      <section class="section-inner evidence" id="evidence" aria-labelledby="limits">
+        <div>
+          <h2 id="limits">What can we place?</h2>
+          <figure class="dispatch" id="dispatch">
+            <p class="eyebrow">On the line</p>
+            <blockquote>“At 8:30 o’clock last night the snow fighters reached a point within half a mile of Alicante, and had to stop work until daylight.”</blockquote>
+            <figcaption><cite>Leadville Herald Democrat</cite> · April 23, 1886<br><a href="https://www.govinfo.gov/content/pkg/GOVPUB-A13-PURL-gpo109897/pdf/GOVPUB-A13-PURL-gpo109897.pdf#page=148">Reprinted by the U.S. Forest Service</a>, p. 138</figcaption>
+          </figure>
+        </div>
+        <div>
+          <h3>In the photograph</h3>
+          <p>The long braced wall, the taller false front, neighboring roofs and the open ground between them come from <a href="https://digital.denverlibrary.org/nodes/view/1046160">Jackson’s photograph</a>. The <a href="photos.html#collection">book caption</a> assigns the shed to the Rio Grande. The library leaves the railroad identification open.</p>
+          <h3>On the maps</h3>
+          <p>The <a href="https://pubs.usgs.gov/mono/0012/atlas.pdf#page=11">1883 USGS atlas, sheet VI</a> shows a single line bending across the river and back. The later survey shows both curves. The <a href="https://pubs.usgs.gov/sim/2004/2820/pdf/LeadvilleMapScreen.pdf#page=1">USGS railway history</a> dates the South Park’s arrival in Leadville to 1884. This model imagines the years when both lines were in place.</p>
+          <h3>Our interpretation</h3>
+          <p>One view cannot give us a floor plan. The <a href="https://coloradorailroadmuseum.org/wp-content/uploads/2020/07/data-sheet-15-smaller-photo-files-web-optimized.pdf#page=1">South Park’s three-foot gauge</a> gives us a starting scale. Building dimensions, colors, hidden walls, trees, grades and bridge details are estimates. The model shortens the curves and simplifies the rails beyond the shed. The later mileage tables measure travel along each line. Neither table locates a depot, a post office or a particular doorway.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <a href="reconstruction.html" aria-current="page">3D town</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

@@ -5,7 +5,7 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 PRIMARY = (
     ("index", "Home"), ("about", "History"), ("timeline", "Timeline"),
-    ("stories", "Stories"), ("map", "Map"), ("photos", "Gallery"),
+    ("stories", "Stories"), ("map", "Map"), ("photos", "Gallery"), ("reconstruction", "3D town"),
 )
 SECONDARY = (
     ("library", "Newspaper library"), ("highlights", "Article highlights"),
@@ -96,7 +96,7 @@ def refresh(path):
                   head_links(page), text, count=1, flags=re.S)
     text = re.sub(r'    (?:<a class="skip-link".*?)?<header class="site-header.*?</header>',
                   header(page), text, count=1, flags=re.S)
-    text = re.sub(r'    <footer class="site-footer".*?</footer>\n\n', '', text, count=1, flags=re.S)
+    text = re.sub(r'\n\n    <footer class="site-footer".*?</footer>', '', text, flags=re.S)
     text = text.replace('    </main>', '    </main>\n\n' + footer(page), 1)
     text = re.sub(r'<main(?! id=)', '<main id="main"', text, count=1)
     path.write_text(text)

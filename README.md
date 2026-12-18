@@ -28,3 +28,15 @@ python3 tools/check_archive.py
 [Source notes](sources.html) distinguish the photograph of Alicante from later views, maps, and [modern illustrations](docs/illustrations.md). The family book page reproduces William Henry Jackson’s [Opposition Curves, Fremont Pass](https://digital.denverlibrary.org/nodes/view/1046160), Denver Public Library Special Collections, WHJ-757. The original book citation and some photographers are still unknown. The web copies omit embedded metadata. Only the book page from the first photo appears, excluding surrounding family paperwork.
 
 Newsreader and Source Sans 3 are served locally with their SIL Open Font Licenses in [assets/fonts](assets/fonts).
+
+## Interactive reconstruction
+
+[Explore the model](http://127.0.0.1:8746/reconstruction.html) · [Compare with Jackson](http://127.0.0.1:8746/reconstruction.html?view=compare) · [Ride the curve](http://127.0.0.1:8746/reconstruction.html?view=ride) · [Read the survey](http://127.0.0.1:8746/reconstruction.html#survey)
+
+The model runs locally in WebGL 2. Drag or use the arrow keys to orbit, use the wheel, pinch or +/− to zoom, and use Home to reset. Escape exits the expanded view. The rail ride starts only when the visitor presses Play. The slider can be used independently. Browsers without WebGL 2 get four still views, a sliding comparison and the survey tracings.
+
+- `assets/model/valley.js` builds both railways, the river, buildings and terrain in local model metres. The scene uses a fixed random seed. Neither a cadastral map nor a measured track plan was available. See [the evidence notes](reconstruction.html#evidence) for the interpretation and direct sources.
+- `reconstruction.js` defines the cameras, accessibility controls, comparison and playback. The comparison uses the existing book page centered on x 48.0%, y 41.6%. The two reference points for future revisions are the three upper windows and the portal at the right end of the shed.
+- [USGS Leadville sheet, October 1891, reprinted September 1901](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CO/125000/CO_Leadville_233581_1891_125000_geo.pdf) supplies the 1600 × 1000 survey extract. Render with `pdftoppm -singlefile -scale-to 14000 -x 6200 -y 3700 -W 1600 -H 1000 -png leadville.pdf detail` then `cwebp -q 93 -m 6 -sharp_yuv detail.png -o assets/model/leadville-1891.webp`. The two SVG paths in the page are hand tracings.
+- `assets/model/three.min.js` is an offline bundle of Three.js r180 and OrbitControls, distributed with the [MIT license](assets/model/three-LICENSE.txt). Run `sh tools/build_renderer.sh` with npm available to rebuild it. No build step is required to serve the site.
+- After changing the geometry or cameras, refresh the WebP stills from the rendered canvas at 1672 × 800 with the controls hidden. Use the four preset views and the unobscured comparison camera for `jackson.webp`. The latter is a model render. The historical image lives separately in `assets/collection/alicante.webp`.

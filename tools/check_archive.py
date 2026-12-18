@@ -15,12 +15,16 @@ class Document(HTMLParser):
         self.ids = set()
         self.links = []
         self.headings = 0
+        self.footers = 0
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
+        assert self.footers == 1, f"{path} has {self.footers} site footers"
         assert self.headings == 1, f"{path} has {self.headings} page titles"
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "footer" and attrs.get("class") == "site-footer":
+            self.footers += 1
         if tag == "h1":
             self.headings += 1
         if "id" in attrs:
@@ -49,6 +53,9 @@ def main():
 
     paths = [*ROOT.glob("*.html"), *ROOT.glob("articles/*.html")]
     documents = {path: Document(path) for path in paths}
+    for name in ("overlook", "buildings", "shed", "grades", "jackson"):
+        still = ROOT / "assets" / "model" / f"{name}.webp"
+        assert still.read_bytes()[8:12] == b"WEBP", f"Invalid fallback image {name}"
     for path, doc in documents.items():
         for url in doc.links:
             if url.scheme or url.netloc:
