@@ -5,65 +5,99 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Map Context | Alicante Archive</title>
     <meta name="description" content="Map context for Alicante, Colorado, Fremont Pass, Leadville, and nearby newspaper locations.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html" aria-current="page">Map</a>
+          <a href="photos.html">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero compact">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
-          <p class="eyebrow">Map context</p>
-          <h1>Alicante sits in a corridor of mines, passes, railroads, and winter routes.</h1>
-          <p class="lead">The newspapers repeatedly connect Alicante with Leadville, Kokomo, Robinson, Bird's Eye, Fremont Pass, Summit station, and routes toward Breckenridge.</p>
+          <p class="eyebrow">Regional map</p>
+          <h1>Around Fremont Pass</h1>
+          <p class="lead">Alicante lay between Leadville and the pass. Choose a stop to trace the places passengers and mail carriers knew along the way.</p>
         </div>
       </section>
 
       <section class="section-inner map-layout">
-        <div class="map-board" aria-label="Stylized map of Alicante context">
-          <img src="assets/alicante-context-map.png" alt="Generated antique-style terrain map background for Alicante and nearby Colorado mining routes.">
-          <div class="map-scrim"></div>
-          <div class="route-line rail"></div>
-          <div class="route-line mail"></div>
-          <button class="map-pin primary" style="left: 50%; top: 50%;" type="button" data-map-target="alicante"><span>Alicante</span></button>
-          <button class="map-pin" style="left: 70%; top: 70%;" type="button" data-map-target="leadville"><span>Leadville</span></button>
-          <button class="map-pin" style="left: 23%; top: 24%;" type="button" data-map-target="kokomo"><span>Kokomo</span></button>
-          <button class="map-pin" style="left: 36%; top: 32%;" type="button" data-map-target="robinson"><span>Robinson</span></button>
-          <button class="map-pin" style="left: 58%; top: 30%;" type="button" data-map-target="fremont"><span>Fremont Pass / Summit</span></button>
-          <button class="map-pin" style="left: 60%; top: 59%;" type="button" data-map-target="birdseye"><span>Bird's Eye</span></button>
-          <button class="map-pin" style="left: 13%; top: 43%;" type="button" data-map-target="breckenridge"><span>Breckenridge route</span></button>
-          <div class="map-label rail-label">railroad and winter travel corridor</div>
-          <div class="map-label mail-label">snowshoe mail route toward Summit County</div>
-        </div>
-
-        <aside class="map-details" id="mapDetails">
+        <figure>
+          <div class="map-board" role="group" aria-label="Places on a diagram of the rail and winter mail routes">
+            <svg class="map-lines" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+              <path d="M17 85Q24 70 32 68T49 52Q60 44 65 40C56 34 34 38 26 15"/>
+              <path d="M17 85Q24 70 32 68T49 52Q55 44 48 34T32 28L26 15C43 1 71 12 77 25"/>
+            </svg>
+            <button type="button" data-map-target="leadville" aria-pressed="false">Leadville</button>
+            <button type="button" data-map-target="birdseye" aria-pressed="false">Bird’s Eye</button>
+            <button type="button" data-map-target="alicante" aria-pressed="true">Alicante</button>
+            <button type="button" data-map-target="fremont" aria-pressed="false">Fremont Pass</button>
+            <button type="button" data-map-target="robinson" aria-pressed="false">Robinson</button>
+            <button type="button" data-map-target="kokomo" aria-pressed="false">Kokomo</button>
+            <button type="button" data-map-target="breckenridge" aria-pressed="false">Breckenridge</button>
+          </div>
+          <figcaption><span>Rail travel</span><span>Winter mail</span>Illustrated routes, not to scale</figcaption>
+        </figure>
+        <aside id="mapDetails" aria-live="polite">
+          <span class="cut atlas"></span>
           <h2>Alicante</h2>
-          <p>Mindat places Alicante at 39.36350, -106.17783. Modern summaries connect it with the Alicante Mine, Summit station, Fremont Pass, and the Leadville district.</p>
-          <a href="https://www.google.com/maps?q=39.36350,-106.17783" target="_blank" rel="noreferrer">Open Alicante coordinates</a>
+          <p>Mindat places Alicante at 39.36350° N, 106.17783° W. The camp near the mine had its own post office by 1881.</p>
+          <a class="text-link arrow" href="https://www.google.com/maps?q=39.36350,-106.17783" target="_blank" rel="noreferrer">Open Alicante coordinates</a>
         </aside>
+      </section>
+      <section class="section-inner spread">
+        <figure>
+          <a href="photos.html#map-copy"><img src="assets/collection/map.webp" width="1636" height="1414" alt="Alicante and Wortman marked by adjacent red dots southeast of Climax." loading="lazy"></a>
+          <figcaption>Annotated map from the family collection · Date unknown</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">The family collection</p>
+          <h2>Two dots below Climax</h2>
+          <p>Look just southeast of Climax. The markers for Wortman and Alicante nearly overlap beside the railway curve. A book photograph shows how tightly the tracks turned below the mountainside.</p>
+          <p>The <a href="photos.html#curve">road at Storke Curve</a> offers a later view of the pass. The photographs were taken from different viewpoints.</p>
+          <a class="text-link arrow" href="photos.html#collection">Examine the railway photograph</a>
+        </div>
       </section>
 
       <section class="section-inner location-grid">
@@ -101,10 +135,36 @@
     </main>
 
     <footer class="site-footer">
-      <p>Built as a family history site for Alicante, Colorado.</p>
-      <a href="timeline.html">View the timeline</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html" aria-current="page">Map</a>
+          <a href="photos.html">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="script.js"></script>
+    <script src="map.js"></script>
   </body>
 </html>

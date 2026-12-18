@@ -5,63 +5,84 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Research Notes | Alicante Archive</title>
     <meta name="description" content="Research caveats, open questions, and desired materials for Alicante, Colorado.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html" aria-current="page">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero compact">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
           <p class="eyebrow">Research desk</p>
-          <h1>What would make the archive stronger.</h1>
-          <p class="lead">Alicante is a small locality with overlapping names, messy OCR, and sparse surviving images. This page keeps the uncertainties visible and points to the next materials worth finding.</p>
+          <h1>Open questions</h1>
+          <p class="lead">The photograph gives us a view of the town. A map, a postal appointment, or the title page of a book could tell us more about what we’re looking at.</p>
+          <span class="cut lamp"></span>
         </div>
       </section>
 
       <section class="section-inner research-grid">
         <article class="research-panel">
-          <span class="fact-label">Caveat</span>
-          <h2>Alicante, Summit, and Fremont Pass overlap.</h2>
-          <p>Some references speak of Alicante as a town, others as a mining district, and others link it with Summit station or Fremont Pass. The safest reading is that Alicante was a mining locality/camp with a post office, railroad context, and district identity rather than a large town with a single stable footprint.</p>
+          <span class="fact-label">01 · The book</span>
+          <h2>Which book printed Jackson’s view?</h2>
+          <p>The photograph matches <a href="https://digital.denverlibrary.org/nodes/view/1046160">WHJ-757</a>. The photographed page calls the lower track the Rio Grande. The facing page, title page, and publication date could help trace that caption to its author.</p>
         </article>
         <article class="research-panel">
-          <span class="fact-label">Caveat</span>
-          <h2>The OCR is not a transcript.</h2>
-          <p>The cleaned OCR is useful for reading and searching, but damaged scans and 1800s type create false names and broken words. For important claims, compare the cleaned text against the CHNC article image.</p>
+          <span class="fact-label">02 · The station</span>
+          <h2>Where was Summit?</h2>
+          <p>Some accounts pair Alicante with Summit, the railroad station near Fremont Pass. A survey or track plan could put the station, camp, and post office on one map. The <a href="photos.html#map-copy">marked family map</a> gives us a starting point.</p>
         </article>
         <article class="research-panel">
-          <span class="fact-label">Wanted</span>
-          <h2>Photos, maps, and claim records.</h2>
-          <p>The highest-value additions would be a verified townsite photograph, railroad map showing Summit/Alicante context, Lake County claim records, post office documentation, Sanborn-style maps if any exist, and family letters mentioning the camp.</p>
+          <span class="fact-label">03 · The postmaster</span>
+          <h2>When did Jacob Buffehr take office?</h2>
+          <p>That is the likely spelling in <a href="articles/scarff-correspondence-1881.html">Scarff’s letter</a>. A postal appointment record could confirm the name, give dates, and identify any successors.</p>
         </article>
         <article class="research-panel">
-          <span class="fact-label">Wanted</span>
-          <h2>Field notes from the coordinates.</h2>
-          <p>A modern field visit, if legal and safe, could document whether any foundations, tailings, roadbeds, mine dumps, or railroad traces remain near the mapped locality. Any such work should respect land ownership and mine hazards.</p>
+          <span class="fact-label">04 · The townsite</span>
+          <h2>What remains on the ground?</h2>
+          <p>Later accounts say the town disappeared. A field survey could document surviving grades or foundations. The archive has no such survey. Its map provides historical context only.</p>
         </article>
       </section>
 
@@ -69,10 +90,10 @@
         <div class="section-inner checklist-layout">
           <div>
             <p class="eyebrow dark">Collection checklist</p>
-            <h2>Materials to add later</h2>
+            <h2>What to look for</h2>
           </div>
           <ul class="checklist">
-            <li>Verified photos of the Alicante townsite, Summit station, nearby mine structures, or railroad features.</li>
+            <li>Additional captioned photographs of Alicante, Summit station, mine structures, and railroad features.</li>
             <li>Lake County mining claim files for Alicante Mine, Tip Top, Oriole, Trinne, Upper Arkansas, and related claims.</li>
             <li>Postal-history references beyond the current 1881-1887 listing: postmaster names, route registers, compensation records, and postal maps.</li>
             <li>Railroad employee timetables or maps showing Summit station, Bird's Eye, and the route toward Kokomo.</li>
@@ -84,63 +105,41 @@
       </section>
 
       <section class="section-inner feature-row">
-        <a class="feature-link" href="glossary.html">
-          <span>Reader help</span>
-          <strong>Mining and newspaper glossary</strong>
-          <p>Definitions for galena, lode, placer, patent, contact, smelter, tramway, giant powder, and more.</p>
-        </a>
-        <a class="feature-link" href="print.html">
-          <span>Print packet</span>
-          <strong>A compact handout for offline reading</strong>
-          <p>A printable short history, timeline, article list, people/mines index, and reliability notes.</p>
-        </a>
-        <a class="feature-link" href="photos.html">
-          <span>Visual gap</span>
-          <strong>Photo search remains open</strong>
-          <p>The site currently has generated interpretive art and related mineral specimen leads, but no verified townsite photo.</p>
-        </a>
-        <a class="feature-link" href="sources.html">
-          <span>Source trail</span>
-          <strong>See what is already cited</strong>
-          <p>The source page records the public sources used and the CHNC document import.</p>
-        </a>
-      </section>
-
-      <section class="section-inner not-section">
-        <div class="grid-heading">
-          <p class="eyebrow dark">What Alicante was not</p>
-          <h2>Useful limits that keep the history honest.</h2>
-        </div>
-        <article class="research-panel">
-          <h2>Not a large city</h2>
-          <p>The strongest descriptions point to a small mining camp or locality, not a major permanent city.</p>
-        </article>
-        <article class="research-panel">
-          <h2>Not fully photographed so far</h2>
-          <p>No verified townsite photograph has surfaced in the current public search. Related mineral specimen images are not town photographs.</p>
-        </article>
-        <article class="research-panel">
-          <h2>Not automatically identical with Summit</h2>
-          <p>Summit station and Alicante overlap in sources, but they should be treated as related locality names until a precise map proves the relationship.</p>
-        </article>
-        <article class="research-panel">
-          <h2>Not field-verified today</h2>
-          <p>Modern listings say nothing remains, but this site has not performed a field survey of the coordinates.</p>
-        </article>
-        <article class="research-panel">
-          <h2>Not OCR-perfect</h2>
-          <p>Names and wording in the cleaned text can still be wrong. The original CHNC scan remains the authority.</p>
-        </article>
-        <article class="research-panel">
-          <h2>Not a single-source story</h2>
-          <p>The best reading comes from comparing newspapers, locality records, mineral sources, railroad geography, and postal clues.</p>
-        </article>
+        <a class="feature-link" href="library.html"><span>Newspapers</span><strong>Look up a name or claim</strong></a>
+        <a class="feature-link" href="sources.html"><span>Evidence</span><strong>Check sources and reading notes</strong></a>
+        <a class="feature-link" href="print.html"><span>Family handout</span><strong>Print the short history</strong></a>
+        <a class="feature-link" href="glossary.html"><span>Glossary</span><strong>Look up the mining terms</strong></a>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Built as a family history site for Alicante, Colorado.</p>
-      <a href="sources.html">View source notes</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html" aria-current="page">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="script.js"></script>

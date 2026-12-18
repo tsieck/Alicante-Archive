@@ -5,55 +5,105 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Article Highlights | Alicante Archive</title>
     <meta name="description" content="Curated Colorado Historic Newspapers article highlights for Alicante, Colorado.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html" aria-current="page">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero compact">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
-          <p class="eyebrow">Start here</p>
-          <h1>The strongest newspaper articles in the Alicante archive.</h1>
-          <p class="lead">These selected articles are the best first reads before diving into all 71 unique CHNC entries. Each highlight has its own detail page with cleaned text, raw OCR, and original links.</p>
+          <p class="eyebrow">Selected articles</p>
+          <h1>Newspaper highlights</h1>
+          <p class="lead">Fifteen reports from the Colorado Historic Newspapers Collection. Read the restored text, compare the machine transcription, or open the newspaper scan.</p>
+          <span class="cut paper"></span>
         </div>
       </section>
 
-      <section class="section-inner reliability-strip" aria-label="Reliability legend">
-        <span><strong>Newspaper OCR</strong> cleaned but imperfect</span>
-        <span><strong>Persistent link</strong> opens CHNC original</span>
-        <span><strong>Detail page</strong> includes raw OCR</span>
+      <section class="section-inner highlight-grid" id="highlightGrid" aria-label="Selected newspaper articles">
+        <noscript><a href="articles/alicante-mining-district-1881.html">Start with the first article</a></noscript>
       </section>
-
-      <section class="section-inner highlight-grid" id="highlightGrid" aria-live="polite"></section>
+      <template id="highlight-row">
+        <a class="highlight-entry">
+          <span class="folio"></span>
+          <div><time></time><cite></cite></div>
+          <div><h2></h2><p></p></div>
+          <span class="arrow"></span>
+        </a>
+      </template>
     </main>
 
     <footer class="site-footer">
-      <p>Curated article entry points for Alicante, Colorado.</p>
-      <a href="library.html">Open the complete archive</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html" aria-current="page">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="assets/highlights.js"></script>

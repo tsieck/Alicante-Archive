@@ -5,142 +5,140 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Post Office Deep Dive | Alicante Archive</title>
     <meta name="description" content="A deep dive on the Alicante, Colorado post office and mail-route evidence.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html" aria-current="page">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero compact">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
-          <p class="eyebrow">Post office deep dive</p>
-          <h1>The Alicante post office is one of the strongest clues that this was a real settlement.</h1>
-          <p class="lead">The record is thin, but the post office gives Alicante a formal civic footprint: a named mail stop, a community node, and a point on winter routes through the high country.</p>
+          <p class="eyebrow">Lake County · 1881–1887</p>
+          <h1>The post office</h1>
+          <p class="lead">People came here to pick up letters, collect newspapers, and even cast their votes. A few lines in the local papers tell us who may have stood behind the counter.</p>
+          <span class="cut mail"></span>
         </div>
-      </section>
-
-      <section class="section-inner post-office-grid">
-        <article class="fact-card">
-          <span class="fact-label">Listed name</span>
-          <strong>Alicante</strong>
-          <p>Ghost-town sources say the town and post office were officially named Alicante, after the nearby Alicante Mine.</p>
-        </article>
-        <article class="fact-card">
-          <span class="fact-label">Postal listing</span>
-          <strong>1881-1887</strong>
-          <p>Mindat and USGS locality notes list Alicante (Summit), P.O., 1881; PostalHistory.com lists the Lake County post office as 1881-1887.</p>
-        </article>
-        <article class="fact-card">
-          <span class="fact-label">Location clue</span>
-          <strong>SE 1/4 sec. 11</strong>
-          <p>Mindat records the P.O. in T. 8 S., R. 79 W., connecting the postal identity to the mapped locality.</p>
-        </article>
-        <article class="fact-card">
-          <span class="fact-label">Open question</span>
-          <strong>Postmaster list</strong>
-          <p>The operating years are now cited, but postmaster names, route registers, and the exact building location still need deeper records.</p>
-        </article>
       </section>
 
       <section class="section-inner article-layout">
         <aside class="sidebar">
           <div class="sidebar-block">
-            <span class="fact-label">Best source anchor</span>
-            <p>Mindat records "Alicante (Summit), P.O., 1881" and ties the locality to Summit, Fremont Pass, and the John Reed Mine. PostalHistory.com adds an 1881-1887 operating range.</p>
-            <a href="sources.html">Open source notes</a>
+            <span class="fact-label">Postal listing</span>
+            <p>Alicante, Lake County<br>1881–1887</p>
+            <a href="https://www.postalhistory.com/postoffices.asp?county=Lake&amp;state=CO&amp;task=display">PostalHistory.com</a>
           </div>
           <div class="sidebar-block">
-            <span class="fact-label">Best newspaper anchor</span>
-            <p>The February 28, 1885 Carbonate Chronicle mail-route notice places Alicante on a snowshoe mail route to Breckenridge.</p>
-            <a href="articles/mail-by-snowshoe-1885.html">Open mail-route article</a>
+            <span class="fact-label">Locality</span>
+            <p>SE ¼ of section 11, township 8 south, range 79 west. Mindat records “Alicante (Summit), P.O., 1881.”</p>
+            <a href="map.html">Explore the map</a>
           </div>
           <div class="sidebar-block">
-            <span class="fact-label">Library search</span>
-            <p>Search the full CHNC archive for mail, postmaster, post office, Breckenridge, and Red Cliff.</p>
-            <a href="library.html?filter=mail&q=mail">Search mail records</a>
+            <span class="fact-label">Correspondence</span>
+            <a href="library.html?filter=mail">Find mail records</a>
+            <a href="library.html?q=postmaster">Search for postmasters</a>
           </div>
         </aside>
-
         <article class="prose">
-          <h2>Why the post office matters</h2>
-          <p>For a small mining camp, a post office is more than an administrative detail. It means the place had enough activity to require a formal mail identity. It also helps separate Alicante from being only the name of a mine or district: people were receiving papers, letters, and official notices there.</p>
+          <h2>Wanted, a shopkeeper</h2>
+          <p>In March 1881 a correspondent from the mining district had a proposal. A merchant could set up shop in Alicante and take on the work of postmaster. By July 15, the <em>Rocky Mountain News</em> was reporting that Lake County had two new post offices, Alicante and Cooper.</p>
+          <p><a href="articles/alicante-mining-district-1881.html">March proposal</a> · <a href="library.html#id=RMD18810715-01.2.99">July announcement</a></p>
 
-          <p>The strongest short locality citation is the note repeated in modern sources: "Alicante (Summit), P.O., 1881." PostalHistory.com adds a working range of 1881-1887. Together, those references preserve both the Alicante name and the Summit association. Summit was the railroad-station name near Fremont Pass, so the post office sits in the middle of the site's biggest geographic puzzle.</p>
+          <h2>A postmaster who built houses</h2>
+          <p>That November, E. N. Scarff introduced his readers to the postmaster. He described an industrious mechanic whom people sought out whenever they needed a new building. By Scarff’s count, the man had built nearly a dozen houses for residents and mining companies.</p>
+          <p>The name appears to read <strong>Jacob Buffehr</strong>. The machine text breaks the surname in several ways, and another passage in the same letter gives the spelling Buffehr. An appointment register could confirm his name and dates of service.</p>
+          <p><a href="articles/scarff-correspondence-1881.html">Read Scarff’s November letter</a></p>
 
-          <h2>The Scarff clue</h2>
-          <p>The E. N. Scarff articles make the post office feel human. They describe Scarff appearing at the post office in an anxious state, receiving papers and letters, and then leaving without explanation. Later articles frame that visit as the last time he was seen alive.</p>
+          <h2>A last visit</h2>
+          <p>The following year, reports of Scarff’s disappearance circled back to the post office. Witnesses recalled him collecting letters and papers in an anxious state. It was one of the last places anyone reported seeing him alive.</p>
+          <p><a href="stories.html#scarff">Follow the Scarff case</a></p>
 
-          <p>That does not prove where the building stood, who the postmaster was, or how formal the structure looked. But it does show the post office functioning as a daily community point: a place where a resident or correspondent could collect mail and be noticed by others.</p>
+          <h2>A place to vote</h2>
+          <p>In September 1882 the <em>Leadville Daily Herald</em> named Alicante as the polling place for the ninth precinct. An April 1884 notice for the Republican primaries narrowed that down to a particular building. The ninth precinct was to vote at the post office.</p>
+          <p><a href="library.html#id=LDH18820906.2.29">County precincts</a> · <a href="library.html#id=LDH18840424.2.21">Polling places</a></p>
 
           <h2>Mail by snowshoe</h2>
-          <p>The clearest route evidence comes from the Carbonate Chronicle on February 28, 1885. The article says a tri-weekly mail would start that morning on snowshoes to Breckenridge, taking in Alicante, Robinson, Kokomo, Wheeler, Frisco, Dillon, Braddock, and Breckenridge. It also mentions mail sent on the Eagle River extension of the Denver and Rio Grande road to Red Cliff and intervening post offices.</p>
-
-          <p>This article is valuable because it places Alicante inside a working winter communication network. It was not just a point on a map. It was a stop in a mail chain serving mountain settlements when snow made ordinary travel difficult.</p>
-
-          <h2>What we still need</h2>
-          <p>The next research target should be deeper postal-history documentation: postmaster names, route registers, compensation records, official discontinuance paperwork, and any Lake County or federal postal maps. Those records could answer whether the Alicante post office moved and whether it overlapped physically with Summit station.</p>
+          <p>On February 28, 1885, the <em>Carbonate Chronicle</em> announced a mail service three times a week on snowshoes. The list ran from Alicante through Robinson, Kokomo, Wheeler, Frisco, Dillon, and Braddock to Breckenridge. The same notice sent other mail by rail to Red Cliff.</p>
+          <p><a href="articles/mail-by-snowshoe-1885.html">Read the winter mail notice</a></p>
 
           <div class="note-panel">
-            <h3>Careful reading</h3>
-            <p>This page treats the post office as documented, but not fully reconstructed. The 1881-1887 operating range is sourced; the exact building location, postmaster list, and relationship to Summit station remain open questions.</p>
+            <h3>Where did the post office stand?</h3>
+            <p>The postal listing ends in 1887. Appointment files, route maps, and discontinuance records could tell us whether the office moved, who else ran it, and how close it was to Summit station. The <a href="photos.html#collection">Jackson photograph</a> alone cannot identify the building.</p>
           </div>
-        </article>
-      </section>
-
-      <section class="section-inner long-timeline post-timeline">
-        <article>
-          <time>1881</time>
-          <h2>Alicante appears as a post office</h2>
-          <p>Modern locality records list Alicante (Summit), P.O., 1881, giving the camp a formal mail identity.</p>
-          <a href="sources.html">Source notes</a>
-        </article>
-        <article>
-          <time>1881-1882</time>
-          <h2>Mail as community evidence</h2>
-          <p>Scarff-related reporting makes the post office part of the lived record: papers, letters, a postmaster, and local observation.</p>
-          <a href="library.html?q=postmaster">Search postmaster mentions</a>
-        </article>
-        <article>
-          <time>1885</time>
-          <h2>Winter mail route</h2>
-          <p>A Carbonate Chronicle notice places Alicante on a tri-weekly snowshoe mail route to Breckenridge.</p>
-          <a href="articles/mail-by-snowshoe-1885.html">Read article</a>
-        </article>
-        <article>
-          <time>1887</time>
-          <h2>Postal listing ends</h2>
-          <p>PostalHistory.com lists Alicante's Lake County post office as 1881-1887, narrowing the end of formal mail service before the modern abandoned-by-1888 summary.</p>
-          <a href="sources.html">Source notes</a>
         </article>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Post office deep dive for the Alicante Archive.</p>
-      <a href="library.html?filter=mail&q=mail">Search mail records</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html" aria-current="page">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="script.js"></script>

@@ -5,94 +5,136 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>About Alicante | Alicante Archive</title>
     <meta name="description" content="History of Alicante, Colorado, including its mining origins and post office.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html" aria-current="page">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero compact">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
-          <p class="eyebrow">About the town</p>
-          <h1>Alicante was a brief mining settlement on the high road between Leadville and Fremont Pass.</h1>
-          <p class="lead">The surviving public record is scattered, but it consistently points to a camp tied to the Alicante Mine, the Summit railroad locality, winter routes, and the Leadville mining boom of the early 1880s.</p>
+          <p class="eyebrow">Town history</p>
+          <h1>The story of Alicante</h1>
+          <p class="lead">Around 1880, a handful of mines drew people to the high country between Leadville and Fremont Pass. Within a decade the camp stood abandoned.</p>
+          <span class="cut picks"></span>
         </div>
       </section>
 
       <section class="section-inner article-layout">
         <aside class="sidebar">
           <div class="sidebar-block">
-            <span class="fact-label">Location</span>
-            <p>39.36350, -106.17783</p>
-            <a href="https://www.google.com/maps?q=39.36350,-106.17783" target="_blank" rel="noreferrer">Open map</a>
+            <span class="fact-label">Lake County, Colorado</span>
+            <p>39.36350° N, 106.17783° W</p>
+            <a href="map.html">Explore the area</a>
+            <a href="https://www.google.com/maps?q=39.36350,-106.17783">Open coordinates ↗</a>
           </div>
-          <div class="sidebar-block">
-            <span class="fact-label">Other locality names</span>
-            <p>Summit appears in connection with the nearby D. &amp; R.G. railroad station.</p>
-          </div>
-          <div class="sidebar-block">
-            <span class="fact-label">Mining district context</span>
-            <p>Leadville district, Lake County, Colorado.</p>
-          </div>
+          <div class="sidebar-block"><span class="fact-label">Population</span><p>About 100 in the early 1880s, according to a later account.</p></div>
+          <div class="sidebar-block"><span class="fact-label">Post office</span><p>Listed from 1881 to 1887.</p><a href="post-office.html">Read its history</a></div>
+          <div class="sidebar-block"><span class="fact-label">Further reading</span><a href="timeline.html">Timeline</a><a href="sources.html">Sources and notes</a><a href="print.html">Print the family handout</a></div>
         </aside>
 
         <article class="prose">
-          <h2>A small camp in Leadville's orbit</h2>
-          <p>Alicante belonged to the wider Leadville mining world, not to a large independent city system. Ghost-town and mineral locality references place it near Leadville and Fremont Pass in Lake County, Colorado. It is described as a town that grew around several promising but under-developed mines around 1880.</p>
+          <h2>A name carried from Spain</h2>
+          <p>The camp took its name from the Alicante Mine, and the mine from the Spanish port of Alicante. In June 1880, <em>The Fremont County Record</em> carried a brief item about a vein of galena twelve feet thick. It was one of many discoveries competing for a few lines in the Colorado papers that week.</p>
+          <p>Miners followed the ore into the mountains above Leadville. The papers printed their <a href="library.html?filter=legal">claims and disagreements</a>, sometimes at greater length than their discoveries. A year later, a correspondent was already explaining what the district needed to become a town.</p>
 
-          <p>The name came from the Alicante Mine. The mine, in turn, was named for Alicante, Spain. That detail survives in multiple modern summaries and gives the camp a distinctive thread: a Spanish place-name carried into the high Colorado mining country during the silver-boom years.</p>
+          <figure>
+            <a href="photos.html#collection"><img src="assets/collection/alicante-small.webp" width="1024" height="756" alt="A small group of buildings at the end of a snowshed in a book photograph of Alicante."></a>
+            <figcaption><a href="photos.html#collection">Alicante in the family collection</a>. W. H. Jackson, Denver Public Library Special Collections, WHJ-757.</figcaption>
+          </figure>
 
-          <h2>The post office</h2>
-          <p>The post office is one of the clearest anchors in Alicante's story. Modern locality references list "Alicante (Summit), P.O., 1881" in the southeast quarter of section 11, township 8 south, range 79 west. Ghosttowns.com also states that the town and post office were officially named Alicante and that the post office arrived in 1881.</p>
+          <h2>A town with an address</h2>
+          <p>In March 1881, a <a href="articles/alicante-mining-district-1881.html">letter from the district</a> called for a shopkeeper who could also handle the mail. The <em>Rocky Mountain News</em> announced a post office that July. By November, readers of the <em>Leadville Daily Herald</em> could read about the man who ran it.</p>
+          <p>A modern ghost-town account puts the population at about a hundred. The newspapers supply some of the <a href="indexes.html">names behind that estimate</a>, from mining men staking claims to the correspondent E. N. Scarff.</p>
 
-          <p>That does not make Alicante a large or long-lasting settlement. Instead, the post office marks the moment when the camp had enough activity to need a formal mail identity. The same summaries describe a population of about one hundred around that time, then a quick decline by the mid-1880s.</p>
-          <p><a href="post-office.html">Open the post office deep dive</a></p>
+          <h2>Two lines through the valley</h2>
+          <p>The book caption above puts the photographer on the South Park grade, looking down toward the Denver and Rio Grande. Both railroads made great horseshoe curves in the upper Arkansas Valley. A wooden snowshed sheltered part of the lower curve.</p>
+          <p>Rail service was a promise the weather could break. In March 1884, <a href="stories.html#snowbound">seven locomotives stalled at Alicante</a>. The following winter the papers announced a <a href="articles/mail-by-snowshoe-1885.html">snowshoe mail route</a> through the camp.</p>
+          <p>Summit was the nearby station name at Fremont Pass. Some references pair it with Alicante. The USGS place-name notes also mention a 2,000-foot tramway and a 20-foot stamp mill. The exact relationship between the station and the camp remains an open question.</p>
 
-          <h2>Mining and minerals</h2>
-          <p>Alicante's record is heavily preserved through mining and mineral sources. Mindat lists the locality as an abandoned town and identifies the John Reed Mine near Alicante as a source of fine rhodochrosite crystals. The broader locality list includes commodities such as silver, lead, zinc, copper, gold, manganese, tungsten, uranium, tellurium, gemstones, iron, and fluorite.</p>
+          <h2>Water underground</h2>
+          <p>In the spring of 1885, a fresh strike at the Alicante Mine brought talk of another boom. By August, <a href="articles/alicante-water-machinery-1885.html">water in the workings</a> was keeping the miners from their ore. By October, a new operator was shipping concentrates.</p>
+          <p>A later story tells of a different problem. Ghosttowns.com attributes the camp’s decline in part to a shortage of water. The newspaper reports about flooding underground cannot settle the question of the town’s water supply.</p>
 
-          <p>The John Reed Mine has special importance for collectors because several modern mineral records describe rare old-time rhodochrosite specimens from Alicante. Those references do not replace town history, but they help explain why Alicante still appears in mineral literature even after the settlement vanished.</p>
-
-          <h2>Railroad geography</h2>
-          <p>Alicante appears near another name: Summit. USGS place-name notes say the D. &amp; R.G. railroad station was called Summit because of its high position on Fremont Pass near Climax. The same note mentions a 2,000-foot tramway and a 20-foot stamp mill, both signs that the area had mining infrastructure even if the town itself did not last.</p>
-
-          <h2>Decline</h2>
-          <p>Ghosttowns.com attributes Alicante's rapid fade partly to water scarcity despite good ore. By 1888, both Ghosttowns.com and Mindat-linked descriptions characterize the settlement as abandoned. Modern ghost-town listings state that nothing remains.</p>
-
-          <div class="note-panel">
-            <h3>Research note</h3>
-          <p>This website treats Alicante as a documented but unevenly preserved locality. The Colorado Historic Newspapers material adds 71 unique article entries from 1880-1885, with especially strong coverage of mining claims, the Alicante Mine, snowbound railroad travel, land-office notices, accidents, and mail routes. More archival work in Lake County records, railroad employee timetables, postal-history volumes, and photo collections could still deepen the story.</p>
-        </div>
-      </article>
+          <h2>What survived</h2>
+          <p>The postal listing ends in 1887. Later accounts describe the camp as abandoned by 1888. Whether traces remain on the ground today would take a field survey to establish.</p>
+          <p>The name lives on in mineral collections. Pink and red crystals of <a href="photos.html#minerals">rhodochrosite from the John Reed Mine</a> still carry the locality “Alicante, Lake County, Colorado.”</p>
+          <p><a class="text-link arrow" href="highlights.html">Read the newspapers</a></p>
+        </article>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Built as a family history site for Alicante, Colorado.</p>
-      <a href="sources.html">View source notes</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html" aria-current="page">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="script.js"></script>

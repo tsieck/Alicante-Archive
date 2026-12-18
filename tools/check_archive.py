@@ -1,0 +1,77 @@
+"""Offline checks for local links, article data, and generated editions."""
+import json
+import re
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from generate_highlights import HIGHLIGHTS, ROOT, load_articles, page
+
+
+class Document(HTMLParser):
+    def __init__(self, path):
+        super().__init__()
+        self.path = path
+        self.ids = set()
+        self.links = []
+        self.headings = 0
+        self.feed(path.read_text(encoding="utf-8"))
+        self.close()
+        assert self.headings == 1, f"{path} has {self.headings} page titles"
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "h1":
+            self.headings += 1
+        if "id" in attrs:
+            assert attrs["id"] not in self.ids, f"{self.path} repeats {attrs['id']}"
+            self.ids.add(attrs["id"])
+        for attr in ("href", "src"):
+            if attr in attrs:
+                self.links.append(urlsplit(attrs[attr]))
+        if tag == "img":
+            assert "alt" in attrs, f"Missing alt text in {self.path}"
+
+
+def main():
+    articles = load_articles()
+    by_id = {item["id"]: item for item in articles}
+    assert len(by_id) == len(articles), "Repeated newspaper ID"
+    data = (ROOT / "assets/readings.js").read_text(encoding="utf-8")
+    editions = json.loads(data.split(" = ", 1)[1].rstrip(";\n"))
+    assert editions.keys() == by_id.keys(), "Source and reading IDs differ"
+    for key, article in by_id.items():
+        assert re.fullmatch(r"[A-Za-z0-9.-]+", key), key
+        assert article["url"].endswith("&d=" + key), key
+        assert article["rawOcr"] and article["cleanText"], key
+        reading = article["reading"]
+        assert reading["text"].strip() and isinstance(reading["excerpt"], bool), key
+
+    paths = [*ROOT.glob("*.html"), *ROOT.glob("articles/*.html")]
+    documents = {path: Document(path) for path in paths}
+    for path, doc in documents.items():
+        for url in doc.links:
+            if url.scheme or url.netloc:
+                continue
+            target = (path.parent / url.path).resolve() if url.path else path
+            assert target.is_file(), f"{path.name} links to missing {url.path}"
+            if url.fragment.startswith("id=") and target == ROOT / "library.html":
+                assert url.fragment[3:] in by_id, url.fragment
+            elif url.fragment:
+                assert url.fragment in documents[target].ids, f"{path.name} links to missing {url.fragment}"
+
+    manifest = (ROOT / "assets/highlights.js").read_text(encoding="utf-8")
+    highlights = json.loads(manifest.split(" = ", 1)[1].rstrip(";\n"))
+    assert len(highlights) == len(HIGHLIGHTS)
+    for position, entry in enumerate(highlights):
+        source = HIGHLIGHTS[position]
+        assert source["id"] == entry["id"] and source["intro"] == entry["intro"]
+        path = ROOT / entry["href"]
+        assert path.read_text(encoding="utf-8") == page(by_id, position), f"Regenerate {path}"
+    count = sum(item["excerpt"] for item in editions.values())
+    print(f"Passed {len(documents)} pages, {len(articles)} readings ({count} excerpts), "
+          f"{len(highlights)} generated highlights and all local links.")
+
+
+if __name__ == "__main__":
+    main()

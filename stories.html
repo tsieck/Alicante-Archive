@@ -5,109 +5,198 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Featured Stories | Alicante Archive</title>
     <meta name="description" content="Narrative story paths through Alicante, Colorado's mining and newspaper record.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html" aria-current="page">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero compact">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
-          <p class="eyebrow">Featured stories</p>
-          <h1>Six ways into Alicante's newspaper record.</h1>
-          <p class="lead">The archive is full of tiny fragments. These story paths pull the strongest ones into readable episodes without replacing the original articles.</p>
+          <p class="eyebrow">From the newspapers</p>
+          <h1>Camp stories</h1>
+          <p class="lead">A couple stranded on the way to their wedding. A correspondent who disappeared. A mine that struck ore and water. Follow six stories through the papers that covered them.</p>
+          <span class="cut train"></span>
         </div>
       </section>
 
-      <section class="section-inner story-grid">
-        <article class="story-card">
-          <span class="fact-label">Mining boom</span>
-          <h2>The 1885 Alicante strike</h2>
-          <p>Carbonate Chronicle reports describe renewed activity at the Alicante Mine after Charles Pishon/Pisboa exposed a substantial galena vein and began preparing machinery to handle water.</p>
-          <a href="articles/alicante-mine-ore-1885.html">Open highlighted article</a>
-        </article>
-        <article class="story-card">
-          <span class="fact-label">Railroad ordeal</span>
-          <h2>The snowbound train</h2>
-          <p>In March 1884, seven locomotives and two coaches left Kokomo for Leadville, reached Alicante before dawn, and stopped there when the engines could not force the blockade.</p>
-          <a href="articles/beautiful-snow-1884.html">Open highlighted article</a>
-        </article>
-        <article class="story-card">
-          <span class="fact-label">Mystery</span>
-          <h2>The Scarff case</h2>
-          <p>E. N. Scarff, a mining man and newspaper correspondent, disappeared after visiting the Alicante post office. In 1882, remains believed to be his were found in a prospect hole near Alicante.</p>
-          <a href="articles/scarff-foul-play-1882.html">Open highlighted article</a>
-        </article>
-        <article class="story-card">
-          <span class="fact-label">Mail route</span>
-          <h2>Mail by snowshoe</h2>
-          <p>The February 1885 mail notice places Alicante on a winter route to Breckenridge along with Robinson, Kokomo, Wheeler, Frisco, Dillon, and Braddock.</p>
-          <a href="articles/mail-by-snowshoe-1885.html">Open highlighted article</a>
-        </article>
-        <article class="story-card">
-          <span class="fact-label">Accident</span>
-          <h2>The giant-powder explosion</h2>
-          <p>Reports from early 1884 describe Allen L. Johnson's fatal accident near Alicante while thawing frozen powder in a small cabin near the Jay T. tunnel.</p>
-          <a href="articles/giant-powder-explosion-1884.html">Open highlighted article</a>
-        </article>
-        <article class="story-card">
-          <span class="fact-label">Land records</span>
-          <h2>Patents, claims, and district law</h2>
-          <p>Land-office notices and arbitration reports show Alicante as more than a camp name: it was a mining district with claims, placers, patents, and local disputes.</p>
-          <a href="articles/alicante-mining-district-1881.html">Open highlighted article</a>
-        </article>
-      </section>
-
-      <section class="section-inner feature-row">
-        <a class="feature-link" href="highlights.html">
-          <span>Start here</span>
-          <strong>Open the curated article highlights</strong>
-          <p>Fifteen detail pages pull together the best first CHNC articles for reading.</p>
-        </a>
-        <a class="feature-link" href="print.html">
-          <span>Offline packet</span>
-          <strong>Print the compact family handout</strong>
-          <p>A short history, timeline, people/mines list, and reliability notes in one page.</p>
-        </a>
-      </section>
-
-      <section class="band dark-band">
-        <div class="section-inner split">
+      <section class="section-inner comparison" id="snowbound">
+        <div class="report-feature">
+          <figure>
+            <img src="assets/snowbound.webp" width="1536" height="1024" alt="Illustration of a passenger walking through snow beside a stranded steam train.">
+            <figcaption>Modern illustration of the journey from Kokomo</figcaption>
+          </figure>
           <div>
-            <p class="eyebrow">How to read them</p>
-            <h2>The cleaned text is a guide, not a replacement for the scan.</h2>
+            <p class="eyebrow">March 1884 · Railroad</p>
+            <h2>One train, three newspapers</h2>
+            <p>Seven engines pulling two coaches left Kokomo for Leadville late on a Sunday night. At five the next morning, the snow stopped them at Alicante. Two passengers had a wedding to get to. Their own.</p>
+            <p>Denver picked up the Leadville story almost word for word. A third account gave the groom a name and told readers how far the couple had walked.</p>
           </div>
-          <p>The story cards point into the newspaper archive with pre-filled searches. When an article matters, open the persistent CHNC link and compare the scan against the cleaned OCR. Names like Pishon, Pisboa, Scarff, and Scharff can vary because old type, damaged scans, and OCR all introduce uncertainty.</p>
         </div>
+        <h3>Compare the accounts</h3>
+        <div class="report-tabs" role="group" aria-label="Newspaper account" hidden>
+          <button type="button" aria-pressed="true" aria-controls="herald">Mar 12 <span>Leadville Daily Herald</span></button>
+          <button type="button" aria-pressed="false" aria-controls="news">Mar 14 <span>Rocky Mountain News</span></button>
+          <button type="button" aria-pressed="false" aria-controls="chronicle">Mar 15 <span>Carbonate Chronicle</span></button>
+        </div>
+        <div class="reports" aria-live="polite">
+          <article id="herald">
+            <div>
+              <span class="fact-label">March 12 · Leadville Daily Herald</span>
+              <blockquote>“The passengers accordingly set out for a tramp over the ‘beautiful,’ but when three miles had been covered it was discovered to be a foolhardy attempt, and they all returned.”</blockquote>
+            </div>
+            <div>
+              <h3>The Beautiful Snow</h3>
+              <p>The first walk failed. A later party reached Leadville shortly after four in the afternoon. One man froze his cheek. The report leaves the couple unnamed.</p>
+              <a class="text-link arrow" href="articles/beautiful-snow-1884.html">Read the Herald</a>
+            </div>
+          </article>
+          <article id="news">
+            <div>
+              <span class="fact-label">March 14 · Rocky Mountain News</span>
+              <blockquote>“The day was spent at Alicante and much anathematizing indulged in.”</blockquote>
+            </div>
+            <div>
+              <h3>Tough on Travelers</h3>
+              <p>The Denver reprint credits the <em>Herald</em>. It keeps the joke about passengers cursing the delay, but dates the second attempt to Monday. The Wednesday <em>Herald</em> says “yesterday.”</p>
+              <a class="text-link arrow" href="articles/tough-on-travelers-1884.html">Read the News</a>
+            </div>
+          </article>
+          <article id="chronicle">
+            <div>
+              <span class="fact-label">March 15 · Carbonate Chronicle</span>
+              <blockquote>“The whole party stayed in the cars from Sunday until Tuesday, when Mr. Harper and the young lady got out and walked to Leadville, a distance of ten or twelve miles.”</blockquote>
+            </div>
+            <div>
+              <h3>A Tough Trip</h3>
+              <p>Here the groom has a name. The paper follows Mr. Harper and his intended bride to Leadville, and a merchant and his wife who set out the next day. The fate of the wedding itself remains a mystery.</p>
+              <a class="text-link arrow" href="articles/tough-trip-1884.html">Read the Chronicle</a>
+            </div>
+          </article>
+        </div>
+        <p class="caution">Excerpts use the <a href="sources.html#reading-notes">restored readings</a>. Open each article for the original scan and machine text.</p>
+      </section>
+
+      <section class="section-inner story-list" aria-label="More stories">
+        <article id="scarff">
+          <span class="cut lamp"></span>
+          <div>
+            <span class="fact-label">1881–1882 · Correspondence</span>
+            <h2>The disappearance of E. N. Scarff</h2>
+            <p>In November 1881, E. N. Scarff wrote about the people he knew here. The next year, papers reported that the remains of a man believed to be Scarff had been found in a prospect hole. His initials vary in print. Despite the headlines, the <em>Register-Call</em> reported that the inquest found an accidental fall.</p>
+            <div class="story-links"><a href="articles/scarff-correspondence-1881.html">Scarff’s own account</a><a href="articles/scarff-foul-play-1882.html">The discovery</a><a href="articles/scarff-register-call-1882.html">The inquest</a></div>
+          </div>
+        </article>
+        <article>
+          <span class="cut mail"></span>
+          <div>
+            <span class="fact-label">February 1885 · Post office</span>
+            <h2>Mail by snowshoe</h2>
+            <p>Three times a week, mail would go out over the snow toward Breckenridge. The first stop on the list was Alicante. The entire announcement took a few lines in the <em>Carbonate Chronicle</em>.</p>
+            <div class="story-links"><a href="articles/mail-by-snowshoe-1885.html">Read the notice</a><a href="post-office.html">Inside the post office</a></div>
+          </div>
+        </article>
+        <article>
+          <span class="cut picks"></span>
+          <div>
+            <span class="fact-label">May–October 1885 · Mining</span>
+            <h2>The Alicante strike</h2>
+            <p>The news in May was a vein of galena. By June, ore was on its way to a smelter. Then water flooded the workings. A season’s worth of dispatches follows the men trying to keep the mine open.</p>
+            <div class="story-links"><a href="articles/mining-notes-boom-1885.html">The strike</a><a href="articles/alicante-mine-ore-1885.html">First shipments</a><a href="articles/alicante-water-machinery-1885.html">Water trouble</a><a href="articles/alicante-mine-shipments-1885.html">A new lease</a></div>
+          </div>
+        </article>
+        <article>
+          <span class="cut paper"></span>
+          <div>
+            <span class="fact-label">January 1884 · Accident</span>
+            <h2>Frozen powder at the tunnel</h2>
+            <p>Allen L. Johnson was thawing blasting powder in a cabin when it exploded. Compare the first report with a fellow miner’s account published a week later.</p>
+            <div class="story-links"><a href="library.html#id=LDH18840126.2.9">January 26 report</a><a href="articles/giant-powder-explosion-1884.html">February 2 account</a></div>
+          </div>
+        </article>
+        <article>
+          <span class="cut atlas"></span>
+          <div>
+            <span class="fact-label">1880–1881 · Land records</span>
+            <h2>Who owned the ore?</h2>
+            <p>Boundaries mattered in the Alicante district. Mine owners filed patent applications and miners argued over who had the right to work a claim. The newspapers printed their proposals for settling disputes.</p>
+            <div class="story-links"><a href="library.html#id=WRC18800903-01.2.14">Arbitration proposal</a><a href="articles/alicante-mining-district-1881.html">A district takes shape</a><a href="glossary.html">Mining terms</a></div>
+          </div>
+        </article>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Built as a family history site for Alicante, Colorado.</p>
-      <a href="library.html">Open the full library</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html" aria-current="page">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="script.js"></script>

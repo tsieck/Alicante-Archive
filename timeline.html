@@ -5,40 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Timeline | Alicante Archive</title>
     <meta name="description" content="A synthesized timeline for Alicante, Colorado, from newspaper and locality sources.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html" aria-current="page">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero compact">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
-          <p class="eyebrow">Synthesized timeline</p>
-          <h1>From district promise to scattered archive traces.</h1>
-          <p class="lead">This timeline combines the imported newspaper articles with modern locality sources. It highlights the events that explain why Alicante appears in mining, railroad, mail, and legal records.</p>
+          <p class="eyebrow">1880–1888</p>
+          <h1>Camp timeline</h1>
+          <p class="lead">Follow the camp from the first mining notices to the end of postal service. The final years come from later accounts. The newspaper collection runs through 1885.</p>
+          <span class="cut lamp"></span>
         </div>
       </section>
 
@@ -46,11 +67,11 @@
         <article>
           <time>June 1880</time>
           <h2>First newspaper mining notes</h2>
-          <p>The earliest imported CHNC entry points to Alicante-area galena and mining activity, already placing the name inside broader Colorado mining-news columns.</p>
-          <a href="library.html?q=June%205,%201880">Open related entry</a>
+          <p>The Fremont County Record passes along news of a vein of galena in the Alicante Mine.</p>
+          <a href="library.html#id=FCR18800605-01.2.6">Open related entry</a>
         </article>
         <article>
-          <time>August-September 1880</time>
+          <time>Aug–Sept 1880</time>
           <h2>Alicante Mine patent notices and district disputes</h2>
           <p>Land-office notices for the Alicante Mine and articles about arbitration in the Alicante Mining District show the camp's legal and mineral identity taking shape.</p>
           <a href="library.html?filter=legal&q=Mining%20Application">Open related entries</a>
@@ -63,38 +84,44 @@
         </article>
         <article>
           <time>1881</time>
-          <h2>Post office and locality identity</h2>
-          <p>Modern locality records place Alicante's post office in 1881. Newspapers also make the post office part of the Scarff story, showing it as a practical community anchor.</p>
-          <a href="library.html?filter=mail&q=post%20office">Open related entries</a>
+          <h2>A post office for Alicante</h2>
+          <p>A July announcement names two new Lake County post offices, Alicante and Cooper. In November, E. N. Scarff writes about the man who runs the Alicante office.</p>
+          <a href="library.html#id=RMD18810715-01.2.99">Read the July notice</a>
         </article>
         <article>
           <time>September 1882</time>
-          <h2>The Scarff remains are found</h2>
+          <h2>A discovery near the camp</h2>
           <p>Leadville and Central City papers report on the discovery of remains near Alicante, believed to be E. N. Scarff, a mining man and correspondent who had disappeared months earlier.</p>
           <a href="library.html?filter=incident&q=Scarff">Open related entries</a>
         </article>
         <article>
-          <time>January-February 1884</time>
-          <h2>Powder and fire accidents enter the record</h2>
-          <p>Newspaper accounts include dangerous mining and winter accidents near Alicante, including the fatal giant-powder explosion involving Allen L. Johnson.</p>
+          <time>Jan–Feb 1884</time>
+          <h2>A fatal explosion</h2>
+          <p>A blast kills miner Allen L. Johnson as he tries to thaw frozen blasting powder.</p>
           <a href="library.html?filter=incident&q=explosion">Open related entries</a>
         </article>
         <article>
           <time>March 1884</time>
-          <h2>Snow blockades the railroad corridor</h2>
+          <h2>Seven locomotives stall in snow</h2>
           <p>A cluster of articles describes trains, passengers, snow slides, and attempts to walk from Alicante toward Leadville during severe winter blockades.</p>
-          <a href="library.html?filter=weather&q=snow">Open related entries</a>
+          <a href="stories.html#snowbound">Compare the three accounts</a>
+        </article>
+        <article>
+          <time>April 1884</time>
+          <h2>Voting at the post office</h2>
+          <p>The Leadville Daily Herald directs ninth precinct voters to the Alicante post office for the Republican primaries.</p>
+          <a href="library.html#id=LDH18840424.2.21">Read the polling notice</a>
         </article>
         <article>
           <time>February 1885</time>
-          <h2>Mail route by snowshoe</h2>
+          <h2>Mail by snowshoe</h2>
           <p>Carbonate Chronicle reports a tri-weekly snowshoe mail route from Leadville toward Breckenridge, with Alicante listed among the places served.</p>
           <a href="library.html?filter=mail&q=snow%20shoes">Open related entry</a>
         </article>
         <article>
-          <time>May-October 1885</time>
-          <h2>The Alicante Mine gets renewed attention</h2>
-          <p>Multiple Carbonate Chronicle entries cover the Alicante Mine, Charles Pishon/Pisboa, galena ore, water problems, and the Oriole claim near Alicante.</p>
+          <time>May–Oct 1885</time>
+          <h2>Another strike at the Alicante Mine</h2>
+          <p>Multiple Carbonate Chronicle entries cover the Alicante Mine, Charles Pishon, galena ore, water problems, and the Oriole claim near Alicante.</p>
           <a href="library.html?filter=mining&q=galena">Open related entries</a>
         </article>
         <article>
@@ -105,16 +132,41 @@
         </article>
         <article>
           <time>By 1888</time>
-          <h2>Modern sources describe abandonment</h2>
-          <p>Ghosttowns.com and Mindat-linked summaries say Alicante was abandoned by 1888. The newspaper trail currently thins after 1885 in the imported material.</p>
+          <h2>An abandoned camp</h2>
+          <p>Ghosttowns.com and Mindat-linked summaries say Alicante was abandoned by 1888. The newspapers in this collection end in 1885.</p>
           <a href="sources.html">Open source notes</a>
         </article>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Built as a family history site for Alicante, Colorado.</p>
-      <a href="stories.html">Explore featured stories</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html" aria-current="page">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="script.js"></script>

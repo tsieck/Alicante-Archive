@@ -5,51 +5,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>People, Mines, and Claims | Alicante Archive</title>
     <meta name="description" content="Indexes of people, mines, claims, and recurring names in the Alicante, Colorado record.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html" aria-current="page">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero compact">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
-          <p class="eyebrow">Indexes</p>
-          <h1>Names and claims that keep reappearing.</h1>
-          <p class="lead">This page is an interpretive index, not a complete biographical register. OCR variants and misspellings are expected in the original articles.</p>
+          <p class="eyebrow">Name index</p>
+          <h1>People &amp; mines</h1>
+          <p class="lead">Look up the people who appear in the papers and the claims they worked. A name may have several spellings, even within a single report.</p>
+          <span class="cut picks"></span>
         </div>
       </section>
 
       <section class="section-inner index-section">
         <div class="grid-heading">
           <p class="eyebrow dark">People</p>
-          <h2>People tied to Alicante's surviving record.</h2>
+          <h2>Names in the papers</h2>
         </div>
         <article class="index-card">
           <h3>E. N. Scarff</h3>
-          <p>Mining man and correspondent connected with Alicante. Articles report his disappearance, later discovery of remains, and debate over accident versus foul play.</p>
+          <p>Mining man and correspondent connected with Alicante. Articles report his disappearance, later discovery of remains, and the reported finding of an accidental fall, and suspicions voiced in the papers.</p>
           <a href="library.html?q=Scarff">Find Scarff articles</a>
         </article>
         <article class="index-card">
@@ -58,14 +79,19 @@
           <a href="library.html?q=John%20Scarff">Find mentions</a>
         </article>
         <article class="index-card">
-          <h3>Charles Pishon / Pisboa</h3>
-          <p>Named in 1885 Alicante Mine reports. OCR varies, so searches should include both spellings and the article scans should be checked.</p>
+          <h3>Charles Pishon</h3>
+          <p>Named in the 1885 Alicante Mine reports. The machine text also reads “Pisboa” in places.</p>
           <a href="library.html?q=Pishon">Find Pishon mentions</a>
         </article>
         <article class="index-card">
           <h3>E. E. Pray</h3>
           <p>Associated with the Alicante Mine patent and early development reporting around 1880-1881.</p>
           <a href="library.html?q=Pray">Find Pray mentions</a>
+        </article>
+        <article class="index-card">
+          <h3>Jacob Buffehr</h3>
+          <p>The probable reading of the postmaster’s name in Scarff’s 1881 letter. The writer credits him with building nearly a dozen houses.</p>
+          <a href="library.html?q=Buffehr">Find Buffehr mentions</a>
         </article>
         <article class="index-card">
           <h3>Allen L. Johnson</h3>
@@ -82,7 +108,7 @@
       <section class="section-inner index-section">
         <div class="grid-heading">
           <p class="eyebrow dark">Mines and claims</p>
-          <h2>The mining vocabulary of Alicante.</h2>
+          <h2>Mines, tunnels, and placers</h2>
         </div>
         <article class="index-card mine">
           <h3>Alicante Mine</h3>
@@ -118,8 +144,33 @@
     </main>
 
     <footer class="site-footer">
-      <p>Built as a family history site for Alicante, Colorado.</p>
-      <a href="library.html">Search the source library</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html" aria-current="page">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="script.js"></script>

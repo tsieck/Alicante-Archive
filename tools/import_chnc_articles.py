@@ -249,7 +249,7 @@ def parse() -> list[dict]:
         metadata = parse_header(lines[0])
         title_match = re.search(r"(?m)^##\s+(.+?)\s*$", block)
         title = clean_title(title_match.group(1).strip() if title_match else "Untitled")
-        persistent = re.search(r"https://www\.coloradohistoricnewspapers\.org/\?a=d\\&d=([^\s]+)", block)
+        persistent = re.search(r"https://www\.coloradohistoricnewspapers\.org/\?a=d\\?&d=([A-Za-z0-9.-]+)", block)
         issue_pdf = re.search(r"\[PDF of this issue \(([^)]+)\)\]\((https://www\.coloradohistoricnewspapers\.org/[^)]+)\)", block)
         raw = article_text(block)
         cleaned = clean_text(raw)

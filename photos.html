@@ -4,118 +4,181 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Photos | Alicante Archive</title>
-    <meta name="description" content="Photo and visual leads for Alicante, Colorado.">
+    <meta name="description" content="Explore the Jackson photograph of Alicante, Colorado, and compare seven items from the family collection.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="gallery.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html" aria-current="page">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero mineral-page">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
-          <p class="eyebrow">Photos and visual record</p>
-          <h1>Verified townsite photos have not surfaced yet.</h1>
-          <p class="lead">The available visual trail currently points to mineral specimen photos from the John Reed Mine and nearby Alicante-area mineral records.</p>
+          <p class="eyebrow">The family collection</p>
+          <h1>Alicante in pictures</h1>
+          <p class="lead">Seven items passed along by my grandfather, from a printed view of the town to a photograph of the road over Fremont Pass. They come from different photographers and publications.</p>
         </div>
       </section>
 
-      <section class="section-inner photo-status">
-        <article class="status-panel">
-          <span class="fact-label">Townsite photographs</span>
-          <strong>None verified in the public web search for this build</strong>
-          <p>I did not find a clearly identified historical or modern photograph of the Alicante townsite itself. Ghost-town listings say nothing remains, which matches the thin visual record.</p>
-        </article>
-        <article class="status-panel">
-          <span class="fact-label">Related images</span>
-          <strong>Mineral specimens from Alicante-area mines</strong>
-          <p>Mindat lists specimen photos for the Alicante locality, mostly connected with rhodochrosite from the John Reed Mine. These images document material from the area rather than buildings or streets.</p>
-        </article>
+      <section class="section-inner plate" id="collection" aria-labelledby="jackson">
+        <figure>
+          <a class="viewer-link focal" href="assets/collection/alicante.webp" data-title="Alicante from the South Park grade" data-description="Book reproduction of W. H. Jackson’s Opposition Curves, Fremont Pass. Denver Public Library Special Collections, WHJ-757." aria-label="Enlarge the complete book photograph">
+            <img src="assets/collection/alicante.webp" width="3024" height="2232" alt="A printed view of a long, covered railway curve leading to a cluster of buildings below a wooded hillside." fetchpriority="high">
+          </a>
+          <figcaption>W. H. Jackson · Denver Public Library Special Collections, WHJ-757</figcaption>
+        </figure>
+        <div>
+          <p class="eyebrow">01 / 07 · 1882–1890</p>
+          <h2 id="jackson">Alicante from the South Park grade</h2>
+          <p>The caption on this book page identifies the town as Alicante in the 1880s. The Denver Public Library catalogs Jackson’s photograph as <cite>Opposition Curves, Fremont Pass</cite> and gives a slightly wider date range.</p>
+          <div class="focus-controls" role="group" aria-label="Inspect the photograph" hidden>
+            <button type="button" aria-pressed="true" data-focus="full">Full page</button>
+            <button type="button" aria-pressed="false" data-focus="shed">Snowshed</button>
+            <button type="button" aria-pressed="false" data-focus="town">Buildings</button>
+          </div>
+          <p class="focus-note" aria-live="polite">Two railroads made horseshoe curves here. The photographer looked down from the higher grade toward the buildings below.</p>
+          <a href="https://digital.denverlibrary.org/nodes/view/1046160" target="_blank" rel="noreferrer" class="text-link arrow">See the library original</a>
+        </div>
       </section>
 
-      <section class="section-inner gallery">
-        <article class="gallery-card mineral-card">
-          <button class="image-button" type="button" data-caption="Mindat specimen image from the Alicante locality: Rhodochrosite, etc., John Reed Mine.">
-            <img src="https://www.mindat.org/imagecache/09/64/01148290017272011427758.jpg" alt="Mindat mineral specimen image from Alicante, Colorado.">
-          </button>
-          <div>
-            <span class="source-meta-inline">Mindat specimen image</span>
-            <h2>Rhodochrosite, etc.</h2>
-            <p>One of the specimen photos listed by Mindat for Alicante, tied to the John Reed Mine locality.</p>
-            <a href="https://www.mindat.org/loc-3587.html" target="_blank" rel="noreferrer">Open Alicante gallery on Mindat</a>
-          </div>
-        </article>
-
-        <article class="gallery-card mineral-card">
-          <button class="image-button" type="button" data-caption="Mindat specimen image from the Alicante locality: Rhodochrosite, etc., John Reed Mine.">
-            <img src="https://www.mindat.org/imagecache/94/70/05151820017272011434447.jpg" alt="Mindat rhodochrosite specimen image from John Reed Mine, Alicante.">
-          </button>
-          <div>
-            <span class="source-meta-inline">Mindat specimen image</span>
-            <h2>John Reed Mine specimen</h2>
-            <p>Another Mindat image from the Alicante photo set. The repeated locality note links the photos to John Reed Mine.</p>
-            <a href="https://www.mindat.org/loc-12115.html" target="_blank" rel="noreferrer">Open John Reed Mine on Mindat</a>
-          </div>
-        </article>
-
-        <article class="gallery-card mineral-card">
-          <button class="image-button" type="button" data-caption="Mindat specimen image from the Alicante locality: Rhodochrosite, etc., John Reed Mine.">
-            <img src="https://www.mindat.org/imagecache/3c/36/06264110017272011447316.jpg" alt="Mindat specimen image from Alicante locality, John Reed Mine.">
-          </button>
-          <div>
-            <span class="source-meta-inline">Mindat specimen image</span>
-            <h2>Alicante locality mineral photo</h2>
-            <p>Mindat lists nine specimen photos for Alicante. This page uses a representative set and links back to the source gallery.</p>
-            <a href="https://www.mindat.org/loc-3587.html" target="_blank" rel="noreferrer">Open all Alicante specimen photos</a>
-          </div>
-        </article>
-
-        <article class="gallery-card">
-          <div class="image-placeholder copper">
-            <span>Search lead</span>
-          </div>
-          <div>
-            <span class="source-meta-inline">Next archival targets</span>
-            <h2>Where photos may exist</h2>
-            <p>Promising next stops include Denver Public Library Western History, History Colorado, Lake County archives, railroad photo collections, and Colorado Historic Newspapers image-rich issues.</p>
-          </div>
-        </article>
+      <section class="section-inner plates" aria-label="Regional views and research material">
+        <figure id="basin">
+          <a class="viewer-link" href="assets/collection/basin.webp" data-title="The mountain basin" data-description="Undated print with a decorative border. The photographer and exact viewpoint are unknown.">
+            <img loading="lazy" src="assets/collection/basin.webp" width="1552" height="958" alt="A black-and-white view of a mountain basin, with a winding road, trees and several distant buildings.">
+          </a>
+          <figcaption><span class="fact-label">02 / 07 · Undated print</span><h3>The mountain basin</h3>A road winds through the trees below a bare rim of rock. The print has no visible caption to identify the photographer or the exact viewpoint.</figcaption>
+        </figure>
+        <figure id="curve">
+          <a class="viewer-link" href="assets/collection/curve.webp" data-title="Storke Curve, Fremont Pass" data-description="The location comes from the text printed across the photograph. Date and photographer unknown.">
+            <img loading="lazy" src="assets/collection/curve.webp" width="1440" height="1440" alt="A paved mountain road below a tall mine structure. The image is labeled Storke Curve, Fremont Pass.">
+          </a>
+          <figcaption><span class="fact-label">03 / 07 · Roadside view</span><h3>Storke Curve, Fremont Pass</h3>The label on this color photograph places the road at Fremont Pass. The tall structure beyond the bend echoes the tower in the printed view below.</figcaption>
+        </figure>
+        <figure id="crusher">
+          <a class="viewer-link" href="assets/collection/conveyor.webp" data-title="From crusher to mill" data-description="The printed caption describes a three-quarter-mile conveyor route from the Storke crusher to the mill. Publication unknown.">
+            <img loading="lazy" src="assets/collection/conveyor.webp" width="720" height="960" alt="A printed photograph of a covered conveyor passing over a parking lot toward mine buildings.">
+          </a>
+          <figcaption><span class="fact-label">04 / 07 · Printed page</span><h3>From crusher to mill</h3>The caption describes a conveyor belt carrying ore three quarters of a mile from the Storke crusher to the mill under a protective snowshed.</figcaption>
+        </figure>
+        <figure id="detail">
+          <a class="viewer-link" href="assets/collection/detail.webp" data-title="The covered conveyor" data-description="An enlarged detail of the preceding printed photograph, preserved as a phone screenshot.">
+            <img loading="lazy" src="assets/collection/detail.webp" width="1125" height="2436" alt="A close view of the conveyor, the tower and the rock face beyond, with phone controls at the edges.">
+          </a>
+          <figcaption><span class="fact-label">05 / 07 · Detail</span><h3>The covered conveyor</h3>This phone screenshot enlarges part of the same print. The deep bend in the conveyor is easier to follow here.</figcaption>
+        </figure>
+        <figure id="map-copy">
+          <a class="viewer-link" href="assets/collection/map.webp" data-title="Alicante on a marked map" data-description="Map screenshot from the family collection. Mapmaker, date and source of the red annotations unknown.">
+            <img loading="lazy" src="assets/collection/map.webp" width="1636" height="1414" alt="Five red dots on a map labeled Alicante, Wortman, Climax, Tabor and Howland.">
+          </a>
+          <figcaption><span class="fact-label">06 / 07 · Annotated map</span><h3>Alicante and Wortman</h3>Their two markers nearly touch. The map also labels Climax, Tabor, and Howland. Its date and the source of the markings are unknown. <a href="map.html">Explore the routes</a></figcaption>
+        </figure>
+        <figure id="minerals">
+          <a class="viewer-link" href="assets/collection/specimens.webp" data-title="Rhodochrosite from the John Reed Mine" data-description="Mindat screenshot. Map © OpenStreetMap contributors. Specimen photo credits include Joe Budd, Kevin Ward and exceptionalminerals.com, and The Arkenstone, iRocks.com.">
+            <img loading="lazy" src="assets/collection/specimens.webp" width="2064" height="1435" alt="Mindat location map and red and pink rhodochrosite crystals from the John Reed Mine at Alicante.">
+          </a>
+          <figcaption><span class="fact-label">07 / 07 · Mineral record</span><h3>John Reed Mine</h3>A <a href="https://www.mindat.org/loc-12115.html">Mindat</a> screenshot preserves the name Alicante beside red rhodochrosite crystals. Image credits include Joe Budd, Kevin Ward and exceptionalminerals.com, and The Arkenstone, iRocks.com. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</figcaption>
+        </figure>
       </section>
+
+      <section class="section-inner other-images">
+        <h2>More specimen photographs</h2>
+        <p>See the original <a href="https://www.mindat.org/loc-3587.html">Alicante locality gallery</a> and <a href="https://www.mindat.org/loc-12115.html">John Reed Mine record</a> on Mindat, or open an individual specimen image.</p>
+        <div class="specimen-links">
+          <a href="https://www.mindat.org/imagecache/09/64/01148290017272011427758.jpg">Rhodochrosite and associated minerals ↗</a>
+          <a href="https://www.mindat.org/imagecache/94/70/05151820017272011434447.jpg">John Reed Mine specimen ↗</a>
+          <a href="https://www.mindat.org/imagecache/3c/36/06264110017272011447316.jpg">Alicante specimen ↗</a>
+        </div>
+      </section>
+
+      <dialog id="viewer" aria-labelledby="view-title">
+        <div class="view-bar">
+          <span id="view-index"></span>
+          <button class="zoom" type="button" aria-pressed="false">Zoom in</button>
+          <button class="close" type="button" aria-label="Close viewer">Close ×</button>
+        </div>
+        <div class="view-image" tabindex="0" aria-label="Image area"><img src="assets/collection/alicante.webp" alt=""></div>
+        <div class="view-caption">
+          <button class="prev" aria-label="Previous image" type="button">←</button>
+          <div aria-live="polite"><h3 id="view-title"></h3><p></p></div>
+          <button class="next" aria-label="Next image" type="button">→</button>
+        </div>
+      </dialog>
     </main>
 
-    <div class="lightbox" id="lightbox" hidden>
-      <button class="lightbox-close" type="button" aria-label="Close image viewer">Close</button>
-      <img src="" alt="">
-      <p></p>
-    </div>
-
     <footer class="site-footer">
-      <p>Built as a family history site for Alicante, Colorado.</p>
-      <a href="sources.html">View source notes</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html" aria-current="page">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="script.js"></script>
+    <script src="gallery.js"></script>
   </body>
 </html>

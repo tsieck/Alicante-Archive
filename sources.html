@@ -5,76 +5,132 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Sources | Alicante Archive</title>
     <meta name="description" content="Source notes and research limits for the Alicante Archive.">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <meta name="theme-color" content="#f7f3e9">
+    <meta property="og:site_name" content="Alicante Archive">
+    <meta property="og:image" content="assets/camp.webp">
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="Alicante home">
-        <span class="brand-mark" aria-hidden="true">A</span>
-        <span>Alicante Archive</span>
-      </a>
-      <button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="post-office.html">Post Office</a>
-        <a href="stories.html">Stories</a>
-        <a href="highlights.html">Highlights</a>
-        <a href="map.html">Map</a>
-        <a href="timeline.html">Timeline</a>
-        <a href="indexes.html">Indexes</a>
-        <a href="glossary.html">Glossary</a>
-        <a href="library.html">Library</a>
-        <a href="photos.html">Photos</a>
-        <a href="research.html">Research</a>
-        <a href="sources.html">Sources</a>
-      </nav>
+      <div class="section-inner masthead">
+        <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
+          <span></span><span></span>
+        </button>
+        <nav class="site-nav" id="primary" aria-label="Primary">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+          <details class="more">
+            <summary>More</summary>
+            <div class="more-links">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html" aria-current="page">Sources</a>
+          <a href="print.html">Print handout</a>
+            </div>
+          </details>
+        </nav>
+        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+          </svg>
+          <span>Search archive</span>
+        </a>
+      </div>
     </header>
 
-    <main>
-      <section class="page-hero compact">
+    <main id="main">
+      <section class="page-hero">
         <div class="section-inner">
-          <p class="eyebrow">Research notes</p>
-          <h1>What is sourced, what is inferred, and what still needs archival work.</h1>
-          <p class="lead">Alicante's public record is narrow, so this site keeps source notes visible and separates confirmed references from research leads.</p>
+          <p class="eyebrow">Research desk</p>
+          <h1>Sources &amp; notes</h1>
+          <p class="lead">A guide to the original newspapers, the family collection, and the evidence behind this history.</p>
+          <span class="cut paper"></span>
         </div>
       </section>
 
       <section class="section-inner source-notes">
+        <nav class="sidebar" aria-label="Source notes">
+          <a href="#reading-notes">Reading the newspapers</a>
+          <a href="#photographs">Photographs and credits</a>
+          <a href="#references">Public sources</a>
+          <a href="#illustrations">Illustrations</a>
+          <a href="research.html">Open questions →</a>
+        </nav>
         <article class="prose">
-          <h2>Public sources used</h2>
+          <h2 id="reading-notes">Reading the newspapers</h2>
+          <p>The <a href="library.html">library</a> contains 71 newspaper results from 67 issues of 12 Colorado papers, published between 1880 and 1885. It preserves reprints and false leads. One <a href="library.html#id=CFT18840226-01.2.5">dispatch</a> concerns Alicante in Spain. The date of a <a href="library.html#id=LDD18810101.2.18">mining list</a> needs checking.</p>
+          <p><strong>Restored text</strong> is an AI-assisted reading of the archive’s machine text. It keeps period wording and repairs broken words, punctuation, and line breaks. Where reports appeared more than once, the other printings helped resolve damaged passages. Differences between accounts can be meaningful.</p>
+          <p>Of the 71 readings, 29 cover the full article and 42 are marked excerpts. For columns covering many towns, selections concentrate on Alicante. Brackets mark unreadable words as <strong>[unclear]</strong> and gaps within a selection as <strong>[…]</strong>. Names and numbers in particular can still be wrong.</p>
+          <p><strong>Cleaned text</strong> shows the earlier automated cleanup. <strong>Raw OCR</strong> preserves the machine transcription stored in the archive, including its errors. Neither is a facsimile. For a quotation, open the linked scan or issue PDF in the Colorado Historic Newspapers Collection. The restored readings have not been checked line by line against those images.</p>
+          <h2 id="photographs">Photographs and credits</h2>
+          <p>William Henry Jackson, <a href="https://digital.denverlibrary.org/nodes/view/1046160"><cite>Opposition Curves, Fremont Pass</cite></a>, 1882–1890. Denver Public Library Special Collections, WHJ-757. The <a href="photos.html#collection">family copy</a> is a photograph of a book reproduction. Its caption names Alicante and dates the scene to the 1880s. The book title and page number remain unidentified.</p>
+          <p>My grandfather passed along seven items from several sources. The bordered valley print has no known date or photographer. The color views and marked map document the wider area. The screenshot of the <a href="photos.html#minerals">John Reed Mine</a> retains the Mindat, OpenStreetMap, and specimen credits.</p>
+          <h2 id="references">Public sources</h2>
           <ul class="source-list">
-            <li><a href="https://www.ghosttowns.com/states/co/alicante.htm" target="_blank" rel="noreferrer">Ghosttowns.com: Alicante - Colorado Ghost Town</a> - Used for the town summary, post-office naming note, population estimate, water-scarcity explanation, and abandonment date.</li>
-            <li><a href="https://www.coloradohistoricnewspapers.org/" target="_blank" rel="noreferrer">Colorado Historic Newspapers Collection</a> - Used for the 71 unique Alicante article entries imported from the project research notes. The site stores persistent article links, lightly cleaned OCR, and raw OCR for comparison.</li>
-            <li><a href="https://www.postalhistory.com/postoffices.asp?county=Lake&amp;state=CO&amp;task=display" target="_blank" rel="noreferrer">PostalHistory.com: Lake County, Colorado Post Offices</a> - Used for the Alicante post-office operating range, listed as 1881-1887.</li>
-            <li><a href="https://www.mindat.org/loc-3587.html" target="_blank" rel="noreferrer">Mindat: Alicante, Lake County, Colorado, USA</a> - Used for coordinates, abandoned-town status, P.O. year, Summit association, mineral list, John Reed Mine note, tramway, stamp mill, and abandonment date.</li>
-            <li><a href="https://pubs.usgs.gov/sim/2004/2820/sim2820.html" target="_blank" rel="noreferrer">USGS: Historic Trail Map of the Leadville 1 x 2 Quadrangle, Central Colorado</a> - Used for Fremont Pass/Summit geography and the place-name entry for Alicante.</li>
-            <li><a href="https://roadsidethoughts.com/co/alicante-xx-lake-profile.htm" target="_blank" rel="noreferrer">RoadsideThoughts: Alicante</a> - Used as a research lead for post-office-list sourcing and the reported 1895 Business Atlas and Shippers' Guide mention.</li>
-            <li><a href="https://passbagger.org/pb-fremont.htm" target="_blank" rel="noreferrer">Pass Bagger: Fremont Pass</a> - Used as modern Fremont Pass context and for an alternate-name note that includes Alicante.</li>
-            <li><a href="https://www.mindat.org/loc-12115.html" target="_blank" rel="noreferrer">Mindat: John Reed Mine, Alicante</a> - Used for the mine-locality connection near Leadville.</li>
-            <li><a href="https://westernmininghistory.com/9612/" target="_blank" rel="noreferrer">Western Mining History: The Mines and Minerals of Leadville</a> - Used for broader Leadville mining-district context.</li>
-            <li><a href="https://www.mineralauctions.com/items/rhodochrosite-rare-co-seaman-museum-logan-coll" target="_blank" rel="noreferrer">Mineral Auctions: Rhodochrosite from John Reed Mine</a> - Used as a related specimen-photo lead and supporting note that Alicante was abandoned by 1888.</li>
-            <li><a href="https://www.mineralauctions.com/items/rhodochrosite-pyrite-quartz-rare-late-1800-s-specimen-38597" target="_blank" rel="noreferrer">Mineral Auctions: Rhodochrosite, Pyrite &amp; Quartz</a> - Used as a related specimen-photo lead for late-1800s John Reed Mine material.</li>
+            <li><a href="https://www.ghosttowns.com/states/co/alicante.htm" target="_blank" rel="noreferrer">Ghosttowns.com: Alicante - Colorado Ghost Town</a> — the town summary, post-office naming note, population estimate, water-scarcity explanation, and abandonment date.</li>
+            <li><a href="https://www.coloradohistoricnewspapers.org/" target="_blank" rel="noreferrer">Colorado Historic Newspapers Collection</a> — the 71 newspaper search results, with persistent links to the records and issue PDFs.</li>
+            <li><a href="https://www.postalhistory.com/postoffices.asp?county=Lake&amp;state=CO&amp;task=display" target="_blank" rel="noreferrer">PostalHistory.com: Lake County, Colorado Post Offices</a> — the Alicante post-office operating range, listed as 1881-1887.</li>
+            <li><a href="https://www.mindat.org/loc-3587.html" target="_blank" rel="noreferrer">Mindat: Alicante, Lake County, Colorado, USA</a> — coordinates, abandoned-town status, P.O. year, Summit association, mineral list, John Reed Mine note, tramway, stamp mill, and abandonment date.</li>
+            <li><a href="https://pubs.usgs.gov/sim/2004/2820/sim2820.html" target="_blank" rel="noreferrer">USGS: Historic Trail Map of the Leadville 1 x 2 Quadrangle, Central Colorado</a> — Fremont Pass/Summit geography and the place-name entry for Alicante.</li>
+            <li><a href="https://roadsidethoughts.com/co/alicante-xx-lake-profile.htm" target="_blank" rel="noreferrer">RoadsideThoughts: Alicante</a> — a research lead for post-office-list sourcing and the reported 1895 Business Atlas and Shippers' Guide mention.</li>
+            <li><a href="https://passbagger.org/pb-fremont.htm" target="_blank" rel="noreferrer">Pass Bagger: Fremont Pass</a> — modern Fremont Pass context and for an alternate-name note that includes Alicante.</li>
+            <li><a href="https://www.mindat.org/loc-12115.html" target="_blank" rel="noreferrer">Mindat: John Reed Mine, Alicante</a> — the mine-locality connection near Leadville.</li>
+            <li><a href="https://westernmininghistory.com/9612/" target="_blank" rel="noreferrer">Western Mining History: The Mines and Minerals of Leadville</a> — broader Leadville mining-district context.</li>
+            <li><a href="https://www.mineralauctions.com/items/rhodochrosite-rare-co-seaman-museum-logan-coll" target="_blank" rel="noreferrer">Mineral Auctions: Rhodochrosite from John Reed Mine</a> — a related specimen-photo lead and supporting note that Alicante was abandoned by 1888.</li>
+            <li><a href="https://www.mineralauctions.com/items/rhodochrosite-pyrite-quartz-rare-late-1800-s-specimen-38597" target="_blank" rel="noreferrer">Mineral Auctions: Rhodochrosite, Pyrite &amp; Quartz</a> — a related specimen-photo lead for late-1800s John Reed Mine material.</li>
           </ul>
-
-          <h2>Careful wording used on this site</h2>
-          <p>"About one hundred" is presented as a reported estimate, not a census count. "Nothing remains" is presented as a modern ghost-town listing, not as a fresh field survey. The generated mining-camp image is clearly labeled as interpretive site art.</p>
-
-          <h2>Open research leads</h2>
-          <p>The next version should continue beyond the first CHNC import into Lake County records, mining reports, postal-history volumes, railroad records for Summit station, Sanborn or claim maps, Denver Public Library Western History photo collections, and the 1895 Business Atlas and Shippers' Guide lead.</p>
-
-          <h2>Generated asset</h2>
-          <p>The hero image was generated with the built-in image generation tool for this project and saved locally at <code>assets/alicante-mining-camp-hero.png</code>. Prompt theme: an 1880s Colorado high-country mining camp inspired by the Leadville and Fremont Pass area, with no modern objects and no claim of archival authenticity.</p>
-          <p>The map background was also generated for this project and saved locally at <code>assets/alicante-context-map.png</code>. It is an interpretive antique-style terrain background; exact place labels and links are provided by the HTML overlay pins, not by the generated image.</p>
+          <h2 id="illustrations">Illustrations</h2>
+          <p>The camp panorama, train scene, engraved objects, and terrain backdrop are modern AI-generated illustrations. They suggest what mountain travel and mining might have looked like. Use the <a href="photos.html#collection">Jackson photograph</a> for the actual buildings and landscape.</p>
+          <p>The <a href="map.html">route diagram</a> shows relationships between places mentioned in the papers. It does not establish boundaries, distances, or present-day access.</p>
+          <figure><img src="assets/valley.webp" alt="Earlier imagined view of an abandoned mining camp" loading="lazy"></figure>
+          <p><a href="assets/alicante-mining-camp-hero.png">Earlier camp illustration</a> · <a href="assets/alicante-context-map.png">Terrain illustration</a></p>
         </article>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Built as a family history site for Alicante, Colorado.</p>
-      <a href="library.html">Return to library</a>
+      <div class="section-inner">
+        <div>
+          <a class="brand" href="index.html">
+          <img src="assets/mark.svg" width="66" height="43" alt="">
+          Alicante Archive
+        </a>
+          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+        </div>
+        <nav aria-label="Explore">
+          <a href="index.html">Home</a>
+          <a href="about.html">History</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="stories.html">Stories</a>
+          <a href="map.html">Map</a>
+          <a href="photos.html">Gallery</a>
+        </nav>
+        <nav aria-label="Research">
+          <a href="library.html">Newspaper library</a>
+          <a href="highlights.html">Article highlights</a>
+          <a href="post-office.html">Post office</a>
+          <a href="indexes.html">People &amp; mines</a>
+          <a href="glossary.html">Glossary</a>
+          <a href="research.html">Research notes</a>
+          <a href="sources.html" aria-current="page">Sources</a>
+          <a href="print.html">Print handout</a>
+        </nav>
+      </div>
     </footer>
 
     <script src="script.js"></script>
