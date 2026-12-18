@@ -16,7 +16,7 @@
   const pins = {shed:[-24,5,19], buildings:[1,7,0], grades:[-15,3.1,-61]};
   let mode='model', current='overlook', active=false, tracesOn=false;
   let renderer, scene, camera, orbit, valley, motion, raf;
-  let width, height, photoWidth;
+  let width, height, photoWidth, savedModel;
   const play = $('#play'), scrub = $('.ride input');
   let playing = false, progress = 0, lastTick;
   function playback(on) {
@@ -61,7 +61,7 @@
     jackson:'Model seen from the approximate viewpoint of the book photograph.'
   };
   const requested=new URLSearchParams(location.search).get('view');
-  if (all('[data-mode]').some(b=>b.dataset.mode===requested)) mode=requested;
+  if (all('.view-modes button[data-mode]').some(b=>b.dataset.mode===requested)) mode=requested;
   if (all('[data-view]').some(b=>b.dataset.view===requested)) current=requested;
   function rememberView() {
     if (location.protocol==='file:') return;
@@ -108,7 +108,7 @@
     orbit.zoomSpeed=.82;
     orbit.minPolarAngle=.061;
     orbit.maxPolarAngle=Math.PI*.465;
-    orbit.addEventListener('start', () => {motion=null;});
+    orbit.addEventListener('start', stopFlight);
     orbit.addEventListener('change', requestDraw);
     canvas.addEventListener('webglcontextlost', e => {e.preventDefault(); fallback();});
     valley=window.buildValley(scene);
@@ -144,6 +144,29 @@
     const fov=360/Math.PI*Math.atan((span*height/width)/(distance*2));
     return {eye,centre,fov};
   }
+  function limits(distance) {
+    orbit.minDistance=Math.max(9,distance*.22);
+    orbit.maxDistance=Math.min(720,distance*2.7);
+  }
+  function stopFlight() {
+    if (!motion) return;
+    motion=null;
+    limits(camera.position.distanceTo(orbit.target));
+  }
+  // A resize changes the lens framing, never the chosen position or orbit.
+  function resize() {
+    measure();
+    if (!active) return;
+    if (mode!=='model') return go(false);
+    if (current!=='ride') {
+      if (motion) motion.next.fov=pose().fov;
+      else {
+        camera.fov=pose().fov;
+        camera.updateProjectionMatrix();
+      }
+    }
+    requestDraw();
+  }
   function go(animate) {
     if (!active) {
       still.src='assets/model/'+selected()+'.webp';
@@ -157,6 +180,20 @@
       return;
     }
     const next=pose();
+    if (mode==='model' && savedModel) {
+      motion=null;
+      orbit.enabled=true;
+      camera.position.copy(savedModel.eye);
+      orbit.target.copy(savedModel.centre);
+      orbit.minDistance=savedModel.min;
+      orbit.maxDistance=savedModel.max;
+      camera.fov=next.fov;
+      camera.updateProjectionMatrix();
+      savedModel=null;
+      orbit.update();
+      requestDraw();
+      return;
+    }
     const time=animate && !reduced.matches ? 810 : 0;
     motion={next,time,start:performance.now(),eye:camera.position.clone(),centre:orbit.target.clone(),fov:camera.fov};
     orbit.enabled=mode==='model';
@@ -181,9 +218,7 @@
       orbit.maxDistance=850;
       if (progress===1) {
         motion=null;
-        const distance=next.eye.distanceTo(next.centre);
-        orbit.minDistance=Math.max(9,distance*.22);
-        orbit.maxDistance=Math.min(720,distance*2.7);
+        limits(next.eye.distanceTo(next.centre));
       }
       camera.updateProjectionMatrix();
       orbit.update();
@@ -242,7 +277,7 @@
     canvas.setAttribute('aria-hidden',String(mode!=='model' || onRail));
     still.hidden=active || mode==='photo';
     $('.pins').hidden=true;
-    for (const btn of all('[data-mode]')) pressed(btn,btn.dataset.mode===mode);
+    for (const btn of all('.view-modes button[data-mode]')) pressed(btn,btn.dataset.mode===mode);
     for (const btn of all('[data-view]')) pressed(btn,btn.dataset.view===current);
     for (const note of all('[data-note]')) note.hidden=note.dataset.note!==(mode==='model'?current:mode);
     measure();
@@ -261,7 +296,7 @@
     rememberView();
   }
   function zoom(scale) {
-    motion=null;
+    stopFlight();
     camera.position.sub(orbit.target).multiplyScalar(scale).add(orbit.target);
     orbit.update();
   }
@@ -273,8 +308,7 @@
     for (const sibling of all('.exhibit > :not(.stage), main > :not(.exhibit), .site-header, .site-footer, .skip-link')) {
       sibling.inert=on;
     }
-    measure();
-    go(false);
+    resize();
   }
   function fallback() {
     active=false;
@@ -286,7 +320,13 @@
     $('#model-label').textContent='Model views';
     update();
   }
-  for (const b of all('[data-mode]')) b.onclick = () => {
+  for (const b of all('.view-modes button[data-mode]')) b.onclick = () => {
+    if (mode===b.dataset.mode) return;
+    if (active && mode==='model' && current!=='ride') {
+      stopFlight();
+      savedModel={eye:camera.position.clone(),centre:orbit.target.clone(),
+        min:orbit.minDistance,max:orbit.maxDistance};
+    }
     mode=b.dataset.mode;
     update();
     rememberView();
@@ -312,7 +352,7 @@
     else if (e.key==='-') zoom(1.25);
     else if (e.key==='Home') changeView(current);
     else if (e.key.startsWith('Arrow')) {
-      motion=null;
+      stopFlight();
       const delta=camera.position.clone().sub(orbit.target);
       const axis=new THREE.Vector3(0,1,0);
       if (['ArrowUp','ArrowDown'].includes(e.key)) axis.cross(delta).normalize();
@@ -336,7 +376,6 @@
   }
   new ResizeObserver(() => {
     if (frame.clientWidth===width && frame.clientHeight===height) return;
-    measure();
-    go(false);
+    resize();
   }).observe(frame);
 })();
