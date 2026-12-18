@@ -1,7 +1,7 @@
 /* A study after WHJ-757. Coordinates are local model metres, not survey coordinates.
    +X runs right across the photograph, +Z toward the photographer, Y up.
    Curves preserve the nesting and crossings, but distances are compressed. */
-window.buildValley = function buildValley(scene) {
+window.buildValley = function buildValley(scene, winter=false) {
   const T = THREE;
   const v = (x, y, z) => new T.Vector3(x, y, z);
   const { sin, cos, hypot, abs, max, min, PI } = Math;
@@ -96,6 +96,9 @@ window.buildValley = function buildValley(scene) {
   const block = batch();
   const timber = batch(cube, lambert({map: texture('boards')}));
   const shingle = batch(cube, lambert({map: texture('shingles')}));
+  const light = winter ? batch(cube, new T.MeshBasicMaterial(), false) : block;
+  const snow = 0xf2f7ff;
+  const bank = winter && batch(new T.SphereGeometry(1,12,7), lambert(), false);
   const stone = batch(new T.DodecahedronGeometry(.55), lambert(), false);
   function beam(a, b, width, height, paint, make=block) {
     const d = b.clone().sub(a);
@@ -194,7 +197,22 @@ window.buildValley = function buildValley(scene) {
       tint.lerp(color(0xd4b78d), ramp(4.4,2,bed[0])*.93);
       const occlusion = ramp(0,1.5,max(-4-x,x-4,z-.5,-10-z));
       tint.multiplyScalar((.68+occlusion*.32)*range(.87,1.11)*(1+noise(x/56,z/52)*.24));
-      pos.push(x,y,z);
+      let depth = 0;
+      if (winter) {
+        // Snow builds up unevenly against the roadbeds and the walls of the shed.
+        const track = ramp(.9,3.2,bed[0]);
+        const bank = ramp(1.05,2.4,bed[0])*ramp(5,2.8,bed[0]);
+        const drift = noise(x*.18,z*.27) + noise(x*.071,z*.087)*.61;
+        const cover = .49 + drift*.43 + bank*.29;
+        const street = .23 + .16*drift + ramp(3,1,z)*.2;
+        depth = mix(.286, mix(street,cover,clearing(x,z)), track);
+        depth *= ramp(.95,2.8,abs(z-stream(x)));
+        if (x < -12 && x > -86 && z > -9) depth *= ramp(1.7,3,bed[0]);
+        tint.set(0xe5effc).lerp(color(0x8391a8),rock*.47);
+        tint.lerp(color(0xa4b8cd),1-track);
+        tint.multiplyScalar((1+drift*.12)*(.66+occlusion*.34));
+      }
+      pos.push(x,y+depth,z);
       colors.push(...tint.toArray());
       uv.push(x/8,z/8);
       if (i && j) {
@@ -202,14 +220,14 @@ window.buildValley = function buildValley(scene) {
         tris.push(k-n-1,k-1,k,k-n-1,k,k-n);
       }
     }));
-    surface(pos,colors,tris,{map:texture('ground')},uv);
+    surface(pos,colors,tris,winter ? {} : {map:texture('ground')},uv);
     const xyz=[], shades=[], faces=[];
     for (let x=-365; x<=365; x+=.5) {
       const k = xyz.length/3;
       for (let j=-2; j<=2; j++) {
         const z = stream(x) + 1.45*j;
         xyz.push(x,water(x)+range(-.03,.03),z);
-        shades.push(...color(j%2 ? 0x79928c : 0x598083).multiplyScalar(range(.78,1.3)).toArray());
+        shades.push(...color(winter ? (j%2 ? 0xb3c5d3 : 0x587288) : (j%2 ? 0x79928c : 0x598083)).multiplyScalar(range(.78,1.3)).toArray());
         if (k && j>-2) {
           const t = xyz.length/3-1;
           faces.push(t-6,t-1,t,t-6,t,t-5);
@@ -255,6 +273,15 @@ window.buildValley = function buildValley(scene) {
         }
       }
       if (hasShed && i%3===0 && p.x>-86 && p.x<-13 && p.z>-7) shedBay(i,offset);
+      if (winter && !under && i%6===0 && p.x>-100 && p.x<125) {
+        for (const side of [-1,1]) {
+          const onShed=hasShed && p.x < -12 && p.x > -86 && p.z>-9;
+          const at=offset(i,side*(onShed ? 2.9 : 2.18),.08);
+          const wind=.5+.4*sin(i*.11+side);
+          bank(at.x,at.y,at.z,1.2,.37+.66*wind,3.4,snow,
+            Math.atan2(path[step].x-p.x,path[step].z-p.z));
+        }
+      }
       const k = ribbon.length/3;
       for (const side of [-1,1]) ribbon.push(...offset(i,side*1.35,.55).toArray());
       if (i) faces.push(k-2,k-1,k,k-1,k+1,k);
@@ -294,6 +321,7 @@ window.buildValley = function buildValley(scene) {
       const angle = Math.atan2(d.x,d.z);
       shingle(centre.x,centre.y,centre.z,2.73,.21,d.length()+.2,
         pick([0x776151,0x897163,0x806b5d]),angle,0,side*.23);
+      if (winter) block(centre.x,centre.y+.23,centre.z,2.85,.31,d.length()+.25,snow,angle,0,side*.23);
       beam(a(0,5.14),a(side*2.7,4.49),.17,.23,brown);
       beam(a(side*2.62,4.46),b(side*2.62,4.46),.17,.18,0x694b33);
     }
@@ -332,13 +360,14 @@ window.buildValley = function buildValley(scene) {
     for (const side of [-1,1]) {
       const reach = w/2+.35;
       part(side*reach/2,h+rise+.17-reach*.255,-d/2,reach*1.13,.17,d+.64,roof,shingle,-side*.473);
+      if (winter) part(side*reach/2,h+rise+.39-reach*.255,-d/2,reach*1.15,.32,d+.78,snow,block,-side*.473);
       part(side*reach/2,h+rise+.1-reach*.255,-d-.33,reach*1.13,.19,.14,trim,block,-side*.473);
       part(side*reach/2,h+rise+.1-reach*.255,.33,reach*1.13,.19,.14,trim,block,-side*.473);
       part(side*(w/2-.055),h/2,-.005,.13,h+.15,.16,trim);
       for (let f=2; f<d-1; f+=3.35) {
         for (let a=1.75; a<h; a+=2.8) {
           part(side*(w/2+.02),a,-f,.09,1.38,.94,trim);
-          part(side*(w/2+.07),a,-f,.035,1.2,.78,0x2a3130);
+          part(side*(w/2+.07),a,-f,.035,1.2,.78,winter?0xf2b56c:0x2a3130,light);
           part(side*(w/2+.1),a,-f,.04,.065,.86,trim);
         }
       }
@@ -349,6 +378,7 @@ window.buildValley = function buildValley(scene) {
       for (const s of [-1,1]) part(s*(w/2-.11),front/2,.45,.17,front,.14,trim);
       part(0,front-.23,.45,w+.25,.18,.27,trim);
       part(0,front,.39,w+.38,.12,.51,foundation);
+      if (winter) part(0,front+.15,.39,w+.48,.19,.61,snow);
       part(0,front-.13,.43,w+.32,.09,.42,trim);
       part(0,.12,1.12,w+.1,.24,1.46,0x9d7d5c,timber);
       part(0,.02,1.94,1.72,.14,.36,0x856649);
@@ -357,11 +387,12 @@ window.buildValley = function buildValley(scene) {
     function opening(a,b,width,t,door=false) {
       const face = front ? .45 : .03;
       part(a,b,face,width+.24,t+.21,.135,trim);
-      part(a,b,face+.074,width,t,.035,door?0x493120:0x252b2a);
+      const lit = winter && !door && (b<3 || a<=0);
+      part(a,b,face+.074,width,t,.035,lit ? (a<0 ? 0xffca80 : 0xf4a55b) : (door ? 0x493120 : 0x252b2a),lit ? light : block);
       part(a,b+t/2+.105,face+.055,width+.37,.095,.22,trim);
       part(a,b-t/2-.08,face+.045,width+.35,.09,.24,foundation);
       if (door) {
-        part(a,b+.3,face+.115,width*.77,t*.49,.05,0x232922);
+        part(a,b+.3,face+.115,width*.77,t*.49,.05,winter?0xef9950:0x232922,light);
         part(a,b-.57,face+.115,width*.74,t*.26,.04,0x624631);
         part(a+.39,b-.25,face+.16,.068,.068,.1,0xcc9862);
       } else {
@@ -418,8 +449,14 @@ window.buildValley = function buildValley(scene) {
           for (const side of [-1,1]) {
             const lobe = point(a+side*.58,reach*.72,h-.02);
             const shade = (.45+f*.47)*range(.69,1.19);
-            add(root,lobe,mid,shade);
-            add(lobe,mid,tip,shade*.88);
+            if (winter && (j+k)%3!==0) {
+              // Separate pale upper sprays from the dark needles underneath.
+              add(root,lobe,mid,shade*1.31);
+              add(lobe,mid,tip,shade*.72);
+              continue;
+            }
+            add(root,lobe,mid,winter ? shade*.085 : shade);
+            add(lobe,mid,tip,shade*(winter ? .065 : .88));
           }
         }
       }
@@ -442,7 +479,8 @@ window.buildValley = function buildValley(scene) {
     const width=h*range(.71,1.15);
     const tree=hypot(x,z)<100?branch:distant;
     block(x,y+h*.41-.2,z,h*.018,h*.86+.5,h*.018,0x463b2b);
-    tree(x,y-.26,z,width,h,width,pick(greens),rand()*PI,range(-.041,.041));
+    const needles=pick(greens);
+    tree(x,y-.26,z,width,h,width,winter ? 0xafc5d2 : needles,rand()*PI,range(-.041,.041));
   }
   for (let i=0; i<8550; i++) {
     const x=range(-292,290),z=range(-298,238);
@@ -476,10 +514,17 @@ window.buildValley = function buildValley(scene) {
     const rubble=streamDist<4 || d<2.45 || y>20 || rand()<.21;
     if (rubble || d<3 || clearing(x,z)<.35) {
       const size=range(.055,.33) * (y>20?6:streamDist<4?2.2:1);
-      stone(x,y,z,size*1.47,size*.81,size,pick([0x918578,0xa29883,0x695f50,0x747267]),rand()*6,.4);
+      const rock=pick([0x918578,0xa29883,0x695f50,0x747267]), angle=rand()*6;
+      if (!winter || size>.66) stone(x,y,z,size*1.47,size*.81,size,winter ? 0x8595ad : rock,angle,.4);
     } else if (streamDist>3) {
       const size=range(.19,.77);
-      tuft(x,y-.061,z,size*1.51,size*.76,size,pick([0xbd9c55,0xbeae7a,0x787843,0x7a8148,0x898651]),rand()*6);
+      const grass=pick([0xbd9c55,0xbeae7a,0x787843,0x7a8148,0x898651]), angle=rand()*6;
+      if (!winter) tuft(x,y-.061,z,size*1.51,size*.76,size,grass,angle);
+    }
+  }
+  if (winter) {
+    for (const [x,z,r] of [[-7,2,2],[-4,2,1.6],[3,1.5,1.8],[7,-.4,2.6],[13,-1.9,1.72],[18,-3,1.72],[27,-7,2.5]]) {
+      bank(x,.14,z,r,.57,1.35,snow);
     }
   }
   for (const finish of batches) finish();
@@ -504,6 +549,12 @@ window.buildValley = function buildValley(scene) {
       eye.z<-45 ? 'Far hillside' : eye.x<-86 ? 'First crossing' : eye.x<-13 ? 'Snowshed' :
       eye.x<36 ? 'Alicante' : eye.x<76 ? 'The bend' : 'Second crossing';
     return {eye,centre,label};
+  }
+  if (winter) {
+    const train = window.buildSnowboundTrain(scene, grande);
+    train.setVisible(true);
+    const storm = window.buildStorm(scene,train);
+    return {traces, height, railView:storm.tour, wind:storm.wind};
   }
   return { traces, height, railView };
 };

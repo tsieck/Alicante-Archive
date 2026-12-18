@@ -11,12 +11,17 @@
     shed:      { eye: [8,7.3,30], centre: [-17,2.55,17], span: 29 },
     buildings: { eye: [-3.5,7.3,26], centre: [7,3,-1], span: 34 },
     grades:    { eye: [6,368,65], centre: [6,0,-4], span: 505 },
+    bend:      { eye: [35,50,94], centre: [29,2.65,5], span: 114 },
     jackson:   { eye: [-13.3,46.1,137], centre: [-13.3,10.7,0] }
   };
-  const pins = {shed:[-24,5,19], buildings:[1,7,0], grades:[-15,3.1,-61]};
+  const pins = {shed:[-24,5,19], buildings:[1,7,0], grades:[-15,3.1,-61], ride:[17,3.1,11]};
   let mode='model', current='overlook', active=false, tracesOn=false;
   let renderer, scene, camera, orbit, valley, motion, raf;
   let width, height, photoWidth, savedModel;
+  const worlds = new Map();
+  const params=new URLSearchParams(location.search);
+  let winter=params.get('season')==='winter', moving=!reduced.matches;
+  let windTime=0, windTick, weatherTimer, onScreen=true;
   const play = $('#play'), scrub = $('.ride input');
   let playing = false, progress = 0, lastTick;
   function playback(on) {
@@ -49,7 +54,7 @@
     if ($('.ride span').textContent!==label) $('.ride span').textContent=label;
     camera.position.copy(eye);
     camera.lookAt(centre);
-    camera.fov=Math.max(45,Math.min(80,82*height/width));
+    camera.fov=Math.max(winter?40:45,Math.min(80,82*height/width));
     camera.updateProjectionMatrix();
   }
   const selected = () => mode==='model' ? current : 'jackson';
@@ -57,18 +62,21 @@
     overlook:still.alt,
     shed:'A timber portal with angled braces stands over the narrow-gauge line.',
     buildings:'The tall false front has three upstairs windows and a central doorway. Smaller buildings stand to the right.',
+    bend:'The Rio Grande winds past the row of buildings and back across the river.',
     grades:'Overhead reconstruction with the Rio Grande highlighted in orange inside the wider blue South Park curve.',
     jackson:'Model seen from the approximate viewpoint of the book photograph.'
   };
-  const requested=new URLSearchParams(location.search).get('view');
+  const requested=params.get('view') || (winter ? 'bend' : 'overlook');
   if (all('.view-modes button[data-mode]').some(b=>b.dataset.mode===requested)) mode=requested;
   if (all('[data-view]').some(b=>b.dataset.view===requested)) current=requested;
   function rememberView() {
     if (location.protocol==='file:') return;
     const url=new URL(location.href);
     const view=mode==='model' ? current : mode;
-    if (view==='overlook') url.searchParams.delete('view');
+    if (view===(winter ? 'bend' : 'overlook')) url.searchParams.delete('view');
     else url.searchParams.set('view',view);
+    if (winter) url.searchParams.set('season','winter');
+    else url.searchParams.delete('season');
     url.hash='';
     history.replaceState(null,'',url);
   }
@@ -89,18 +97,6 @@
     renderer.shadowMap.type=T.PCFSoftShadowMap;
     renderer.shadowMap.autoUpdate=false;
     renderer.shadowMap.needsUpdate=true;
-    scene = new T.Scene();
-    scene.background = new T.Color(0xd4d8cb);
-    scene.fog = new T.FogExp2(0xd7d8c8,.0031);
-    scene.add(new T.HemisphereLight(0xfff6e9,0xc7c0ab,1.23));
-    const sun = new T.DirectionalLight(0xffefd3,2.54);
-    sun.position.set(-86,99,47);
-    sun.castShadow=true;
-    sun.shadow.mapSize.setScalar(width<640 ? 2048 : 4096);
-    Object.assign(sun.shadow.camera,{left:-121,right:121,top:111,bottom:-111,near:1,far:356});
-    sun.shadow.normalBias=.035;
-    sun.shadow.bias=-.00013;
-    scene.add(sun);
     camera = new T.PerspectiveCamera(36,1,.28,1450);
     orbit = new T.OrbitControls(camera,canvas);
     orbit.enablePan=false;
@@ -111,8 +107,31 @@
     orbit.addEventListener('start', stopFlight);
     orbit.addEventListener('change', requestDraw);
     canvas.addEventListener('webglcontextlost', e => {e.preventDefault(); fallback();});
-    valley=window.buildValley(scene);
+    loadWorld();
     return true;
+  }
+  // Build the second season only on first use. Both scenes share a camera.
+  function loadWorld() {
+    if (!worlds.has(winter)) {
+      const T=THREE;
+      const world=new T.Scene();
+      world.background=new T.Color(winter?0x637a96:0xd4d8cb);
+      world.fog=new T.FogExp2(winter?0x637a96:0xd7d8c8,.0031);
+      world.add(winter ? new T.HemisphereLight(0xb4cded,0x8294ab,1.16)
+        : new T.HemisphereLight(0xfff6e9,0xc7c0ab,1.23));
+      const sun = winter ? new T.DirectionalLight(0xc9dcff,.83)
+        : new T.DirectionalLight(0xffefd3,2.54);
+      sun.position.set(-86,99,47);
+      sun.castShadow=true;
+      sun.shadow.mapSize.setScalar(width<640 || winter ? 2048 : 4096);
+      Object.assign(sun.shadow.camera,{left:-121,right:121,top:111,bottom:-111,near:1,far:356});
+      sun.shadow.normalBias=.035;
+      sun.shadow.bias=-.00013;
+      world.add(sun);
+      worlds.set(winter,{scene:world,valley:window.buildValley(world,winter)});
+      renderer.shadowMap.needsUpdate=true;
+    }
+    ({scene,valley}=worlds.get(winter));
   }
   function measure() {
     width=frame.clientWidth;
@@ -135,7 +154,7 @@
     let span;
     if (key==='jackson') span=219.4*width/photoWidth;
     else {
-      const minWidth = {overlook:.6,shed:.78,buildings:.73,grades:.92}[key];
+      const minWidth = {overlook:.6,shed:.78,buildings:.73,grades:.92,bend:.96}[key];
       span = preset.span * Math.max(minWidth,Math.min(1,width/height/1.79));
       // Keep the roof and railbed together in a very wide window.
       span = Math.max(span,preset.span*width/height/(key==='grades'?2.05:2.8));
@@ -169,8 +188,8 @@
   }
   function go(animate) {
     if (!active) {
-      still.src='assets/model/'+selected()+'.webp';
-      still.alt=descriptions[selected()];
+      still.src='assets/model/'+(winter?'winter-':'')+selected()+'.webp';
+      still.alt=(winter?'Snowbound in March 1884. Seven steam engines and two coaches are stopped beside the town. ':'')+descriptions[selected()];
       return;
     }
     if (selected()==='ride') {
@@ -234,8 +253,19 @@
         camera.lookAt(orbit.target);
       }
     }
-    // Fog recedes with an elevated camera so the whole bend stays readable.
-    scene.fog.density=selected()==='ride' ? .004 : .0030*Math.min(1,97/camera.position.distanceTo(orbit.target));
+    // Keep the storm visible at track level but the routes legible from above.
+    const distance=selected()==='ride' ? 10 : camera.position.distanceTo(orbit.target);
+    const fade=Math.min(1,97/distance);
+    scene.fog.density=winter ? (selected()==='ride' ? .018 : .0061*fade)
+      : (selected()==='ride' ? .004 : .0030*fade);
+    clearTimeout(weatherTimer);
+    if (winter) {
+      const windy=moving && onScreen && !document.hidden && mode==='model';
+      if (windy && windTick!=null) windTime+=Math.max(0,Math.min(100,now-windTick))/1000;
+      windTick=windy ? now : null;
+      valley.wind(windTime,distance,canvas.height / camera.fov);
+      if (windy && !motion && !playing) weatherTimer=setTimeout(requestDraw,30);
+    }
     valley.traces.forEach(trace => {trace.visible=tracesOn && mode==='model';});
     renderer.render(scene,camera);
     const showPins=!motion && current==='overlook' && mode==='model' && !tracesOn;
@@ -243,10 +273,14 @@
     if (!showPins) return;
     const occupied=[];
     for (const btn of all('[data-jump]')) {
+      if ((btn.dataset.jump==='ride' && !winter) || (btn.dataset.jump==='grades' && winter)) {
+        btn.hidden=true;
+        continue;
+      }
       const point=new THREE.Vector3(...pins[btn.dataset.jump]).project(camera);
       const x=(point.x+1)*.5*width, y=(1-point.y)*.5*height;
       btn.hidden=point.z>1 || y<85 || y>height-12 || x<54 || x>width-55 ||
-        (x>width-113 && y<218) || (x<175 && y<125) ||
+        (x>width-113 && y<218) || (x<218 && y<173) ||
         occupied.some(p => Math.abs(p.x-x)<110 && Math.abs(p.y-y)<71);
       if (!btn.hidden) {
         occupied.push({x,y});
@@ -260,6 +294,27 @@
     pressed($('#trace'),on);
     $('.trace-key').hidden=!on;
     requestDraw();
+  }
+  function weatherUI() {
+    const weatherButton=$('#weather-motion');
+    const label=moving?'Pause weather':'Animate weather';
+    weatherButton.hidden=!active || !winter;
+    weatherButton.setAttribute('aria-label',label);
+    weatherButton.title=label;
+    weatherButton.querySelector('path').setAttribute('d',moving?'M8 5v14M16 5v14':'M6 5v14l12-7Z');
+    const showWinter=winter && mode!=='photo';
+    $('.exhibit-head .eyebrow').textContent=showWinter?'Snowbound · 5 a.m.':'Interactive reconstruction';
+    $('#town').textContent=showWinter?'Alicante, March 1884':'Alicante in the 1880s';
+    stage.classList.toggle('winter',winter);
+    $('.conditions').hidden=mode!=='model';
+    $('#winter').setAttribute('aria-checked',String(winter));
+    $('.new').textContent=winter?'Winter model':'Reconstruction';
+    $('[data-view=bend] b').textContent=winter?'All seven':'River bend';
+    $('[data-view=ride] b').textContent=winter?'Along the train':'Ride the curve';
+    scrub.setAttribute('aria-label',winter?'Position beside the stranded train':'Position along the Rio Grande');
+    const noteKey=mode!=='model' ? mode : winter && current==='ride' ? 'train'
+      : winter && ['overlook','bend'].includes(current) ? 'winter' : current;
+    for (const note of all('[data-note]')) note.hidden=note.dataset.note!==noteKey;
   }
   function update(animate=false) {
     stage.dataset.mode=mode;
@@ -279,7 +334,7 @@
     $('.pins').hidden=true;
     for (const btn of all('.view-modes button[data-mode]')) pressed(btn,btn.dataset.mode===mode);
     for (const btn of all('[data-view]')) pressed(btn,btn.dataset.view===current);
-    for (const note of all('[data-note]')) note.hidden=note.dataset.note!==(mode==='model'?current:mode);
+    weatherUI();
     measure();
     go(animate);
   }
@@ -320,6 +375,37 @@
     $('#model-label').textContent='Model views';
     update();
   }
+  $('#winter').onclick=() => {
+    winter=!winter;
+    windTick=null;
+    playback(false);
+    if (active) {
+      try { loadWorld(); }
+      catch(error) {
+        console.warn('Using still seasonal views.',error);
+        fallback();
+      }
+    }
+    weatherUI();
+    if (active) requestDraw();
+    else go(false);
+    rememberView();
+  };
+  function animateWeather(on) {
+    moving=on;
+    windTick=null;
+    weatherUI();
+    requestDraw();
+  }
+  $('#weather-motion').onclick=()=>animateWeather(!moving);
+  reduced.addEventListener('change',()=>animateWeather(!reduced.matches));
+  document.addEventListener('visibilitychange',()=>{windTick=null;requestDraw();});
+  new IntersectionObserver(([entry])=>{
+    onScreen=entry.isIntersecting;
+    windTick=null;
+    if (!onScreen && playing) playback(false);
+    if (onScreen && winter) requestDraw();
+  }).observe(frame);
   for (const b of all('.view-modes button[data-mode]')) b.onclick = () => {
     if (mode===b.dataset.mode) return;
     if (active && mode==='model' && current!=='ride') {
@@ -333,7 +419,7 @@
   };
   for (const b of all('[data-view],[data-jump]')) b.onclick = () => {
     changeView(b.dataset.view || b.dataset.jump);
-    if (b.dataset.jump) canvas.focus({preventScroll:true});
+    if (b.dataset.jump) (current==='ride'?play:canvas).focus({preventScroll:true});
   };
   for (const b of all('[data-zoom]')) b.onclick = () => zoom(Number(b.dataset.zoom));
   $('#trace').onclick=()=>setTrace(!tracesOn);

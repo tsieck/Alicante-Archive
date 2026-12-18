@@ -7,10 +7,11 @@ cd "$work"
 npm install --ignore-scripts --no-audit --no-fund --save-exact three@0.180.0 esbuild@0.27.7
 cat > engine.js <<'JS'
 export {
-  AmbientLight, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color,
-  DirectionalLight, DodecahedronGeometry, DoubleSide, Float32BufferAttribute, FogExp2,
-  HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
+  AdditiveBlending, BoxGeometry, BufferGeometry, CanvasTexture, CatmullRomCurve3, Color,
+  CylinderGeometry, DirectionalLight, DodecahedronGeometry, DoubleSide, Float32BufferAttribute, FogExp2,
+  Group, HemisphereLight, InstancedMesh, Matrix4, Mesh, MeshBasicMaterial, MeshStandardMaterial,
   MeshLambertMaterial, Object3D, PCFSoftShadowMap, PerspectiveCamera, Quaternion, RepeatWrapping,
+  PointLight, Points, ShaderMaterial, SphereGeometry, Sprite, SpriteMaterial, TorusGeometry,
   Scene, SRGBColorSpace, Vector3, WebGLRenderer
 } from 'three';
 export {OrbitControls} from 'three/addons/controls/OrbitControls.js';

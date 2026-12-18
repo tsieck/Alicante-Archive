@@ -15,6 +15,8 @@
     <script defer src="script.js"></script>
     <script defer src="assets/model/three.min.js"></script>
     <script defer src="assets/model/valley.js"></script>
+    <script defer src="assets/model/train.js"></script>
+    <script defer src="assets/model/storm.js"></script>
     <script defer src="reconstruction.js"></script>
   </head>
   <body>
@@ -97,11 +99,21 @@
               <button data-jump="shed">Snowshed</button>
               <button data-jump="buildings">Buildings</button>
               <button data-jump="grades">Two grades</button>
+              <button data-jump="ride">Seven engines</button>
+            </div>
+            <div class="conditions" hidden>
+              <button id="winter" role="switch" aria-checked="false" aria-label="Winter 1884">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4M21 14l-4 1 1 4M3 14l4 1-1 4M21 10l-4-1 1-4"/></svg>
+                Winter 1884 <span></span>
+              </button>
+              <button id="weather-motion" aria-label="Pause weather" title="Pause weather" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
+              </button>
             </div>
             <div class="viewer-tools" hidden>
-              <button id="trace" aria-pressed="false" title="Highlight both railway routes">
+              <button id="trace" aria-label="Trace rails" aria-pressed="false" title="Highlight both railway routes">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 22 5-20m11 20L15 2M3 18h18M5 13h14M7 9h10M8 5h8"/></svg>
-                Trace rails
+                <span>Trace rails</span>
               </button>
               <div class="trace-key" hidden><span>Rio Grande</span><span>South Park</span></div>
               <div class="zoom">
@@ -125,12 +137,21 @@
             <button data-view="shed" aria-pressed="false"><span>02</span>Snowshed</button>
             <button data-view="buildings" aria-pressed="false"><span>03</span>Buildings</button>
             <button data-view="grades" aria-pressed="false"><span>04</span>Both railroads</button>
-            <button data-view="ride" aria-pressed="false" hidden><span>05</span>Ride the curve</button>
+            <button data-view="bend" aria-pressed="false"><span>05</span><b>River bend</b></button>
+            <button data-view="ride" aria-pressed="false" hidden><span>06</span><b>Ride the curve</b></button>
           </div>
         </div>
         <p class="offline" role="status" hidden>Showing still views because the 3D renderer is unavailable. The photograph, comparison and survey remain interactive.</p>
         <noscript>Enable JavaScript to explore the model. The <a href="photos.html#collection">photograph</a> and the survey below are available without it.</noscript>
         <div class="reading" aria-live="polite" aria-atomic="true">
+          <div data-note="winter" hidden>
+            <h2>Seven engines, two coaches</h2>
+            <p>The Denver &amp; Rio Grande train left Kokomo at 10:30 on Sunday night. By five on Monday morning it had reached Alicante. Seven engines together could take it no farther. The <a href="library.html#id=LDH18840312.2.29">March 12, 1884 report</a> gives the count and the hour. We’ve imagined the storm, the equipment and where it stopped.</p>
+          </div>
+          <div data-note="train" hidden>
+            <h2>Waiting in the coaches</h2>
+            <p>Follow the seven locomotives back to the two passenger coaches. Among the people waiting there were a couple due to be married. They eventually set out on foot for Leadville. <a href="stories.html#snowbound">Compare three newspaper accounts</a></p>
+          </div>
           <div data-note="overlook">
             <h2>From the South Park grade</h2>
             <p>Look just beyond the end of the snowshed. That little row of buildings is Alicante. A caption in a book from my grandfather’s collection places William Henry Jackson on the higher railway, looking down across the valley. <a href="#evidence">How we placed the town</a></p>
@@ -146,6 +167,10 @@
           <div data-note="grades" hidden>
             <h2>One bend inside another</h2>
             <p>The inner Denver &amp; Rio Grande route crosses the East Fork of the Arkansas twice. The Denver, South Park &amp; Pacific takes a wider turn. The model compresses the distance between grades. <a href="#survey">Trace both on the survey</a></p>
+          </div>
+          <div data-note="bend" hidden>
+            <h2>Across the East Fork</h2>
+            <p>Follow the track to the right as it doubles back above the water. The second crossing is just beyond the little row of buildings. Switch on Winter 1884 to see how far seven locomotives and two coaches would have stretched around the bend.</p>
           </div>
           <div data-note="ride" hidden>
             <h2>From the rails</h2>
@@ -202,6 +227,8 @@
           <p>The long braced wall, the taller false front, neighboring roofs and the open ground between them come from <a href="https://digital.denverlibrary.org/nodes/view/1046160">Jackson’s photograph</a>. The <a href="photos.html#collection">book caption</a> assigns the shed to the Rio Grande. The library leaves the railroad identification open.</p>
           <h3>On the maps</h3>
           <p>The <a href="https://pubs.usgs.gov/mono/0012/atlas.pdf#page=11">1883 USGS atlas, sheet VI</a> shows a single line bending across the river and back. The later survey shows both curves. The <a href="https://pubs.usgs.gov/sim/2004/2820/pdf/LeadvilleMapScreen.pdf#page=1">USGS railway history</a> dates the South Park’s arrival in Leadville to 1884. This model imagines the years when both lines were in place.</p>
+          <h3>The March 1884 storm</h3>
+          <p>The <a href="articles/beautiful-snow-1884.html">Leadville Daily Herald</a> describes a train at a standstill. The <a href="library.html#id=CCL18840315-01.2.142">Carbonate Chronicle</a> follows passengers who left on foot. Jackson’s photograph gives us the setting. It does not show that storm. The train’s position, vehicle order, lights and snow cover are conjectural.</p>
           <h3>Our interpretation</h3>
           <p>One view cannot give us a floor plan. The <a href="https://coloradorailroadmuseum.org/wp-content/uploads/2020/07/data-sheet-15-smaller-photo-files-web-optimized.pdf#page=1">South Park’s three-foot gauge</a> gives us a starting scale. Building dimensions, colors, hidden walls, trees, grades and bridge details are estimates. The model shortens the curves and simplifies the rails beyond the shed. The later mileage tables measure travel along each line. Neither table locates a depot, a post office or a particular doorway.</p>
         </div>

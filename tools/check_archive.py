@@ -53,9 +53,10 @@ def main():
 
     paths = [*ROOT.glob("*.html"), *ROOT.glob("articles/*.html")]
     documents = {path: Document(path) for path in paths}
-    for name in ("overlook", "buildings", "shed", "grades", "jackson"):
-        still = ROOT / "assets" / "model" / f"{name}.webp"
-        assert still.read_bytes()[8:12] == b"WEBP", f"Invalid fallback image {name}"
+    for season in ("", "winter-"):
+        for name in ("overlook", "buildings", "shed", "grades", "bend", "jackson"):
+            still = ROOT / "assets" / "model" / f"{season}{name}.webp"
+            assert still.read_bytes()[8:12] == b"WEBP", f"Invalid fallback image {still.name}"
     for path, doc in documents.items():
         for url in doc.links:
             if url.scheme or url.netloc:
