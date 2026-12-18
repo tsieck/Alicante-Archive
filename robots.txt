@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://alicantearchive.com/sitemap.xml
