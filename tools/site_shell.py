@@ -3,6 +3,9 @@ from pathlib import Path
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
+CNAME = ROOT / "CNAME"
+BASE_URL = (f"https://{CNAME.read_text().strip()}/" if CNAME.exists()
+            else "https://tsieck.github.io/Alicante-Archive/")
 PRIMARY = (
     ("index", "Home"), ("about", "History"), ("timeline", "Timeline"),
     ("stories", "Stories"), ("map", "Map"), ("photos", "Gallery"), ("reconstruction", "3D town"),
@@ -19,13 +22,45 @@ def prefix(page):
     return "../" if page == "articles" else ""
 
 
-def head_links(page):
+def public_url(path):
+    return BASE_URL if path == "index.html" else BASE_URL + path
+
+
+def write_sitemap():
+    pages = sorted([*ROOT.glob("*.html"), *ROOT.glob("articles/*.html")])
+    entries = [f'  <url><loc>{public_url(path.relative_to(ROOT).as_posix())}</loc></url>'
+               for path in pages if path.name != "404.html"]
+    (ROOT / "sitemap.xml").write_text("\n".join([
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+        *entries, '</urlset>', ''
+    ]), encoding="utf-8")
+
+
+def head_links(page, title, description, path=None):
+    """Reuse the HTML-escaped title and description from each page."""
     root = prefix(page)
+    url = public_url(path or f"{page}.html")
+    kind = "article" if page == "articles" else "website"
+    image, alt = "camp.webp", "Illustration of a mining settlement in the Colorado Rockies."
+    if page == "reconstruction":
+        image, alt = "model/winter-bend.webp", "3D reconstruction of seven engines stalled at Alicante."
+    elif page == "stories" or path in ("articles/beautiful-snow-1884.html",
+                                       "articles/tough-on-travelers-1884.html",
+                                       "articles/tough-trip-1884.html"):
+        image, alt = "snowbound.webp", "Illustration of a passenger walking past a snowbound locomotive."
     return f'''    <link rel="icon" href="{root}assets/mark.svg" type="image/svg+xml">
     <link rel="preload" href="{root}assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#f7f3e9">
+    <link rel="canonical" href="{url}">
     <meta property="og:site_name" content="Alicante Archive">
-    <meta property="og:image" content="{root}assets/camp.webp">
+    <meta property="og:type" content="{kind}">
+    <meta property="og:url" content="{url}">
+    <meta property="og:title" content="{title}">
+    <meta property="og:description" content="{description}">
+    <meta property="og:image" content="{BASE_URL}assets/{image}">
+    <meta property="og:image:alt" content="{alt}">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="{root}styles.css">'''
 
 
@@ -92,8 +127,10 @@ def footer(page):
 def refresh(path):
     page = path.stem
     text = path.read_text()
+    title = re.search(r'<title>(.*?)</title>', text).group(1).replace('"', '&quot;')
+    description = re.search(r'<meta name="description" content="([^"]*)"', text).group(1)
     text = re.sub(r'    (?:<link rel="icon".*?)?<link rel="stylesheet" href="styles.css">',
-                  head_links(page), text, count=1, flags=re.S)
+                  head_links(page, title, description), text, count=1, flags=re.S)
     text = re.sub(r'    (?:<a class="skip-link".*?)?<header class="site-header.*?</header>',
                   header(page), text, count=1, flags=re.S)
     text = re.sub(r'\n\n    <footer class="site-footer".*?</footer>', '', text, flags=re.S)
@@ -105,3 +142,4 @@ def refresh(path):
 if __name__ == "__main__":
     for path in ROOT.glob("*.html"):
         refresh(path)
+    write_sitemap()

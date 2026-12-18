@@ -4,8 +4,10 @@ import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 from generate_highlights import HIGHLIGHTS, ROOT, load_articles, page
+from site_shell import BASE_URL, public_url
 
 
 class Document(HTMLParser):
@@ -16,6 +18,8 @@ class Document(HTMLParser):
         self.links = []
         self.headings = 0
         self.footers = 0
+        self.canonical = []
+        self.preview = {}
         self.feed(path.read_text(encoding="utf-8"))
         self.close()
         assert self.footers == 1, f"{path} has {self.footers} site footers"
@@ -23,6 +27,10 @@ class Document(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "link" and attrs.get("rel") == "canonical":
+            self.canonical.append(attrs["href"])
+        if tag == "meta" and attrs.get("property", "").startswith("og:"):
+            self.preview[attrs["property"]] = attrs["content"]
         if tag == "footer" and attrs.get("class") == "site-footer":
             self.footers += 1
         if tag == "h1":
@@ -53,11 +61,19 @@ def main():
 
     paths = [*ROOT.glob("*.html"), *ROOT.glob("articles/*.html")]
     documents = {path: Document(path) for path in paths}
+    locations = [node.text for node in ElementTree.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")]
+    assert sorted(locations) == sorted(public_url(path.relative_to(ROOT).as_posix())
+                                       for path in paths if path.name != "404.html"), "Regenerate sitemap"
     for season in ("", "winter-"):
         for name in ("overlook", "buildings", "shed", "grades", "bend", "jackson"):
             still = ROOT / "assets" / "model" / f"{season}{name}.webp"
             assert still.read_bytes()[8:12] == b"WEBP", f"Invalid fallback image {still.name}"
     for path, doc in documents.items():
+        address = public_url(path.relative_to(ROOT).as_posix())
+        assert doc.canonical == [address] and doc.preview["og:url"] == address, path
+        assert doc.preview["og:title"] and doc.preview["og:description"], path
+        image = doc.preview["og:image"]
+        assert image.startswith(BASE_URL) and (ROOT / image.removeprefix(BASE_URL)).is_file(), path
         for url in doc.links:
             if url.scheme or url.netloc:
                 continue

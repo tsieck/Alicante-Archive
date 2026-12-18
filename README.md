@@ -23,6 +23,10 @@ python3 tools/generate_highlights.py
 python3 tools/check_archive.py
 ```
 
+## Publishing
+
+GitHub Pages serves the repository root from `main`. A root `CNAME` file selects the custom domain. Without it, the templates use the project address at `https://tsieck.github.io/Alicante-Archive/`. After a domain change, run the three commands above and commit the regenerated HTML and `sitemap.xml` together with the change. This keeps canonical links and shared previews on the published host.
+
 ## Collections and attribution
 
 [Source notes](sources.html) distinguish the photograph of Alicante from later views, maps, and [modern illustrations](docs/illustrations.md). The family book page reproduces William Henry Jackson’s [Opposition Curves, Fremont Pass](https://digital.denverlibrary.org/nodes/view/1046160), Denver Public Library Special Collections, WHJ-757. The original book citation and some photographers are still unknown. The web copies omit embedded metadata. Only the book page from the first photo appears, excluding surrounding family paperwork.

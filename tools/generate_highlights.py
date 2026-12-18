@@ -4,7 +4,7 @@ import re
 from html import escape
 from pathlib import Path
 
-from site_shell import footer, head_links, header
+from site_shell import footer, head_links, header, write_sitemap
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLES_JS = ROOT / "assets" / "articles.js"
@@ -216,6 +216,9 @@ def page(articles, position):
     title = headline(article)
     paper = escape(article["newspaper"])
     date = escape(article["date"])
+    page_title = f"{escape(title)} · {paper}, {date} | Alicante Archive"
+    description = escape(highlight["why"])
+    path = f'articles/{highlight["slug"]}.html'
     issue = escape(article["issueDetail"])
     mobile_issue = f'\n            <span>{issue}</span>' if issue else ""
     pdf = ""
@@ -228,9 +231,9 @@ def page(articles, position):
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{escape(title)} · {paper}, {date} | Alicante Archive</title>
-    <meta name="description" content="{escape(highlight["why"])}">
-{head_links("articles")}
+    <title>{page_title}</title>
+    <meta name="description" content="{description}">
+{head_links("articles", page_title, description, path)}
     <link rel="stylesheet" href="../article.css">
   </head>
   <body>
@@ -311,6 +314,7 @@ def main():
         (ROOT / item["href"]).write_text(page(articles, position), encoding="utf-8")
 
     (ROOT / "assets" / "highlights.js").write_text("window.ALICANTE_HIGHLIGHTS = " + json.dumps(manifest, indent=2, ensure_ascii=True) + ";\n")
+    write_sitemap()
     print(f"Wrote {len(manifest)} detail pages and assets/highlights.js")
 
 
