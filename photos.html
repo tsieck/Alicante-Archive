@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Photos | Alicante Archive</title>
-    <meta name="description" content="Explore the Jackson photograph of Alicante, Colorado, and compare seven items from the family collection.">
+    <title>Photographs &amp; records | Alicante Archive</title>
+    <meta name="description" content="Explore William Henry Jackson’s view of Alicante, Colorado, alongside postal applications, survey maps, mine reports and census records.">
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#f7f3e9">
@@ -12,10 +12,10 @@
     <meta property="og:site_name" content="Alicante Archive">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alicantearchive.com/photos.html">
-    <meta property="og:title" content="Photos | Alicante Archive">
-    <meta property="og:description" content="Explore the Jackson photograph of Alicante, Colorado, and compare seven items from the family collection.">
-    <meta property="og:image" content="https://alicantearchive.com/assets/camp.webp">
-    <meta property="og:image:alt" content="Illustration of a mining settlement in the Colorado Rockies.">
+    <meta property="og:title" content="Photographs &amp; records | Alicante Archive">
+    <meta property="og:description" content="Explore William Henry Jackson’s view of Alicante, Colorado, alongside postal applications, survey maps, mine reports and census records.">
+    <meta property="og:image" content="https://alicantearchive.com/assets/collection/alicante-small.webp">
+    <meta property="og:image:alt" content="William Henry Jackson’s view of the snowshed and buildings at Alicante, Colorado.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="gallery.css">
@@ -64,96 +64,510 @@
     </header>
 
     <main id="main">
-      <section class="page-hero">
-        <div class="section-inner">
-          <p class="eyebrow">The family collection</p>
-          <h1>Alicante in pictures</h1>
-          <p class="lead">Seven items passed along by my grandfather, from a printed view of the town to a photograph of the road over Fremont Pass. They come from different photographers and publications.</p>
+      <header class="section-inner gallery-heading">
+        <p class="eyebrow">Gallery · Lake County, Colorado</p>
+        <h1>Photographs <em>&amp;</em> records</h1>
+        <div class="catalog-bar" hidden>
+          <div class="categories" role="group" aria-label="Filter the gallery">
+            <button type="button" data-type="all" aria-pressed="true">All items</button>
+            <button type="button" data-type="photographs" aria-pressed="false">Photographs</button>
+            <button type="button" data-type="post-office" aria-pressed="false">Post office</button>
+            <button type="button" data-type="maps" aria-pressed="false">Maps &amp; rail</button>
+            <button type="button" data-type="people" aria-pressed="false">People</button>
+            <button type="button" data-type="mining" aria-pressed="false">Mining</button>
+          </div>
+          <span class="gallery-count" role="status"></span>
         </div>
-      </section>
+      </header>
 
-      <section class="section-inner plate" id="collection" aria-labelledby="jackson">
+      <section class="section-inner plate" id="collection" data-topics="photographs maps" aria-labelledby="jackson">
         <figure>
-          <a class="viewer-link focal" href="assets/collection/alicante.webp" data-title="Alicante from the South Park grade" data-description="Book reproduction of W. H. Jackson’s Opposition Curves, Fremont Pass. Denver Public Library Special Collections, WHJ-757." aria-label="Enlarge the complete book photograph">
-            <img src="assets/collection/alicante.webp" width="3024" height="2232" alt="A printed view of a long, covered railway curve leading to a cluster of buildings below a wooded hillside." fetchpriority="high">
+          <a class="viewer-link focal" href="assets/collection/alicante.webp" aria-label="Enlarge the complete Jackson book page">
+            <img src="assets/collection/alicante.webp" width="3024" height="2232" alt="A printed photograph of a long railway snowshed curving toward a cluster of buildings below a wooded slope." fetchpriority="high">
           </a>
-          <figcaption>W. H. Jackson · Denver Public Library Special Collections, WHJ-757</figcaption>
+          <figcaption>William Henry Jackson · <cite>Opposition Curves, Fremont Pass</cite></figcaption>
         </figure>
         <div>
-          <p class="eyebrow">01 / 07 · 1882–1890</p>
+          <p class="eyebrow">1882–1890 · Photograph</p>
           <h2 id="jackson">Alicante from the South Park grade</h2>
-          <p>The caption on this book page identifies the town as Alicante in the 1880s. The Denver Public Library catalogs Jackson’s photograph as <cite>Opposition Curves, Fremont Pass</cite> and gives a slightly wider date range.</p>
+          <p class="description">The caption on this book page identifies the settlement as Alicante and places William Henry Jackson’s camera on the South Park grade. The original book title remains unknown.</p>
           <div class="focus-controls" role="group" aria-label="Inspect the photograph" hidden>
             <button type="button" aria-pressed="true" data-focus="full">Full page</button>
             <button type="button" aria-pressed="false" data-focus="shed">Snowshed</button>
             <button type="button" aria-pressed="false" data-focus="town">Buildings</button>
           </div>
-          <p class="focus-note" aria-live="polite">Two railroads made horseshoe curves here. The photographer looked down from the higher grade toward the buildings below.</p>
-          <p><a class="button arrow" href="reconstruction.html">Step into the 3D reconstruction</a></p>
-          <a href="https://digital.denverlibrary.org/nodes/view/1046160" target="_blank" rel="noreferrer" class="text-link arrow">See the library original</a>
+          <p class="focus-note" aria-live="polite">Two railroads made horseshoe curves here. From the upper grade, the roofs of the camp are visible just beyond the bend.</p>
+          <a class="credit" href="https://digital.denverlibrary.org/nodes/view/1046160">Denver Public Library Special Collections · WHJ-757</a>
+          <a class="text-link arrow" href="reconstruction.html?view=compare">Compare with the 3D reconstruction</a>
         </div>
       </section>
 
-      <section class="section-inner plates" aria-label="Regional views and research material">
-        <figure id="basin">
-          <a class="viewer-link" href="assets/collection/basin.webp" data-title="The mountain basin" data-description="Undated print with a decorative border. The photographer and exact viewpoint are unknown.">
-            <img loading="lazy" src="assets/collection/basin.webp" width="1552" height="958" alt="A black-and-white view of a mountain basin, with a winding road, trees and several distant buildings.">
+      <section class="section-inner plates" aria-label="Collection items">
+        <figure id="alicante-form" data-topics="post-office people">
+          <a class="viewer-link" href="assets/postal/alicante-1881.jpg" data-region="18 67 68.5 16" aria-label="Enlarge Jacob Buffehr’s application">
+            <img loading="lazy" decoding="async" src="assets/thumbs/alicante-form.webp" alt="Site report with a handwritten estimate of the population and Jacob Buffehr’s signature.">
           </a>
-          <figcaption><span class="fact-label">02 / 07 · Undated print</span><h3>The mountain basin</h3>A road winds through the trees below a bare rim of rock. The print has no visible caption to identify the photographer or the exact viewpoint.</figcaption>
+          <figcaption>
+            <span class="fact-label">May 27, 1881 · Application</span>
+            <h3>Jacob Buffehr’s application</h3>
+            <p class="description">Buffehr estimated that 300 to 500 people would use the new office at Alicante Railroad Station.</p>
+            <a class="credit" href="https://catalog.archives.gov/id/68246447?objectPage=942">National Archives · Image 942</a>
+          </figcaption>
         </figure>
-        <figure id="curve">
-          <a class="viewer-link" href="assets/collection/curve.webp" data-title="Storke Curve, Fremont Pass" data-description="The location comes from the text printed across the photograph. Date and photographer unknown.">
-            <img loading="lazy" src="assets/collection/curve.webp" width="1440" height="1440" alt="A paved mountain road below a tall mine structure. The image is labeled Storke Curve, Fremont Pass.">
+        <figure id="alicante-sketch" data-topics="post-office maps">
+          <a class="viewer-link" href="assets/postal/alicante-map-1881.jpg" data-region="30 54 34 16" aria-label="Enlarge Inside the railroad loop">
+            <img loading="lazy" decoding="async" src="assets/thumbs/alicante-sketch.webp" alt="A house labeled Post Office in a bend of the railway on a hand-drawn site map.">
           </a>
-          <figcaption><span class="fact-label">03 / 07 · Roadside view</span><h3>Storke Curve, Fremont Pass</h3>The label on this color photograph places the road at Fremont Pass. The tall structure beyond the bend echoes the tower in the printed view below.</figcaption>
+          <figcaption>
+            <span class="fact-label">1881 · Postal sketch</span>
+            <h3>Inside the railroad loop</h3>
+            <p class="description">On the back of the application, a small building with two chimneys marks the proposed post office. Scarffs Camp lies just below the tracks.</p>
+            <a class="credit" href="https://catalog.archives.gov/id/68246447?objectPage=943">National Archives · Image 943</a>
+          </figcaption>
         </figure>
-        <figure id="crusher">
-          <a class="viewer-link" href="assets/collection/conveyor.webp" data-title="From crusher to mill" data-description="The printed caption describes a three-quarter-mile conveyor route from the Storke crusher to the mill. Publication unknown.">
-            <img loading="lazy" src="assets/collection/conveyor.webp" width="720" height="960" alt="A printed photograph of a covered conveyor passing over a parking lot toward mine buildings.">
+        <figure id="basin" data-topics="photographs" class="photographic">
+          <a class="viewer-link" href="assets/collection/basin.webp" aria-label="Enlarge The mountain basin">
+            <img loading="lazy" decoding="async" src="assets/thumbs/basin.webp" alt="Black-and-white mountain panorama inside a patterned border.">
           </a>
-          <figcaption><span class="fact-label">04 / 07 · Printed page</span><h3>From crusher to mill</h3>The caption describes a conveyor belt carrying ore three quarters of a mile from the Storke crusher to the mill under a protective snowshed.</figcaption>
+          <figcaption>
+            <span class="fact-label">Undated · Photographic print</span>
+            <h3>The mountain basin</h3>
+            <p class="description">A road winds through the trees toward a few buildings on the valley floor. The print carries no caption identifying the viewpoint or photographer.</p>
+            <a class="credit" href="sources.html#photographs">Photograph notes</a>
+          </figcaption>
         </figure>
-        <figure id="detail">
-          <a class="viewer-link" href="assets/collection/detail.webp" data-title="The covered conveyor" data-description="An enlarged detail of the preceding printed photograph, preserved as a phone screenshot.">
-            <img loading="lazy" src="assets/collection/detail.webp" width="1125" height="2436" alt="A close view of the conveyor, the tower and the rock face beyond, with phone controls at the edges.">
+        <figure id="new-office" data-topics="post-office maps">
+          <a class="viewer-link" href="assets/records/alicante-1881-order.webp" data-region="24.5 36.95 23.3 3.15" aria-label="Enlarge Alicante on route 38171">
+            <img loading="lazy" decoding="async" src="assets/thumbs/new-office.webp" alt="Alicante listed under Colorado in the second column of newly established post offices.">
           </a>
-          <figcaption><span class="fact-label">05 / 07 · Detail</span><h3>The covered conveyor</h3>This phone screenshot enlarges part of the same print. The deep bend in the conveyor is easier to follow here.</figcaption>
+          <figcaption>
+            <span class="fact-label">July 7, 1881 · Postal order</span>
+            <h3>Alicante on route 38171</h3>
+            <p class="description">The Post Office Department placed the new Lake County office between Robinson and Howland.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/Vol2_Issue412_18810707.pdf#page=1">Daily Bulletin 412 · p. 1</a>
+          </figcaption>
         </figure>
-        <figure id="map-copy">
-          <a class="viewer-link" href="assets/collection/map.webp" data-title="Alicante on a marked map" data-description="Map screenshot from the family collection. Mapmaker, date and source of the red annotations unknown.">
-            <img loading="lazy" src="assets/collection/map.webp" width="1636" height="1414" alt="Five red dots on a map labeled Alicante, Wortman, Climax, Tabor and Howland.">
+        <figure id="commission" data-topics="post-office people">
+          <a class="viewer-link" href="assets/buffehr/commission-page.webp" data-region="24.8 63.9 23.3 0.95" aria-label="Enlarge The first postmaster">
+            <img loading="lazy" decoding="async" src="assets/thumbs/commission.webp" alt="The second column includes Jacob Buffehr among the postmasters of new offices.">
           </a>
-          <figcaption><span class="fact-label">06 / 07 · Annotated map</span><h3>Alicante and Wortman</h3>Their two markers nearly touch. The map also labels Climax, Tabor, and Howland. Its date and the source of the markings are unknown. <a href="map.html">Explore the routes</a></figcaption>
+          <figcaption>
+            <span class="fact-label">July 16, 1881 · Commission</span>
+            <h3>The first postmaster</h3>
+            <p class="description">The list of commissions sent on July 6 gives the postmaster’s full name, Jacob Buffehr, beside Alicante, Lake County.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/Vol2_Issue420_18810716.pdf#page=2">Daily Bulletin 420 · p. 2</a>
+          </figcaption>
         </figure>
-        <figure id="minerals">
-          <a class="viewer-link" href="assets/collection/specimens.webp" data-title="Rhodochrosite from the John Reed Mine" data-description="Mindat screenshot. Map © OpenStreetMap contributors. Specimen photo credits include Joe Budd, Kevin Ward and exceptionalminerals.com, and The Arkenstone, iRocks.com.">
-            <img loading="lazy" src="assets/collection/specimens.webp" width="2064" height="1435" alt="Mindat location map and red and pink rhodochrosite crystals from the John Reed Mine at Alicante.">
+        <figure id="mosquito" data-topics="maps mining">
+          <a class="viewer-link" href="assets/records/mosquito-1883.webp" aria-label="Enlarge The Mosquito Range">
+            <img loading="lazy" decoding="async" src="assets/thumbs/mosquito.webp" alt="Geological atlas sheet showing contours and colored rock formations across the Mosquito Range.">
           </a>
-          <figcaption><span class="fact-label">07 / 07 · Mineral record</span><h3>John Reed Mine</h3>A <a href="https://www.mindat.org/loc-12115.html">Mindat</a> screenshot preserves the name Alicante beside red rhodochrosite crystals. Image credits include Joe Budd, Kevin Ward and exceptionalminerals.com, and The Arkenstone, iRocks.com. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</figcaption>
+          <figcaption>
+            <span class="fact-label">1883 · Geological atlas</span>
+            <h3>The Mosquito Range</h3>
+            <p class="description">A single rail line bends across the river and back on this early sheet. The 1891 survey shows a second curve.</p>
+            <a class="credit" href="https://pubs.usgs.gov/mono/0012/atlas.pdf#page=11">U.S. Geological Survey · Sheet VI</a>
+          </figcaption>
+        </figure>
+        <figure id="rail-mail" data-topics="post-office maps">
+          <a class="viewer-link" href="assets/records/railroad-1884.webp" data-region="25.4 72.5 23.5 11" aria-label="Enlarge The Denver to Leadville route">
+            <img loading="lazy" decoding="async" src="assets/thumbs/rail-mail.webp" alt="A list of Colorado stops under Railroad Service Changes.">
+          </a>
+          <figcaption>
+            <span class="fact-label">Sept. 27, 1884 · Railway mail</span>
+            <h3>The Denver to Leadville route</h3>
+            <p class="description">The October 1 change to route 38005 lists Kokomo, Robinson, Alicante and Howland in succession.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/Vol5_Issue1392_18840927.pdf#page=1">Daily Bulletin 1392 · p. 1</a>
+          </figcaption>
+        </figure>
+        <figure id="postmaster" data-topics="post-office people">
+          <a class="viewer-link" href="assets/buffehr/postmaster-page.webp" data-region="9.85 77.7 39.55 0.9" aria-label="Enlarge J. Buffehr, postmaster">
+            <img loading="lazy" decoding="async" src="assets/thumbs/postmaster.webp" alt="The federal register lists J. Buffehr at Alicante on page 410.">
+          </a>
+          <figcaption>
+            <span class="fact-label">1885 · Federal register</span>
+            <h3>J. Buffehr, postmaster</h3>
+            <p class="description">The postmaster’s entry for Alicante appears in the lower half of the left column. The compensation listed is $26.17.</p>
+            <a class="credit" href="https://archive.org/download/officialregister25united/page/410.jpg">Official Register · Vol. II, p. 410</a>
+          </figcaption>
+        </figure>
+        <figure id="messenger" data-topics="post-office people">
+          <a class="viewer-link" href="assets/buffehr/messenger-page.webp" data-region="47.95 47.77 39.58 0.9" aria-label="Enlarge George Buffehr, mail messenger">
+            <img loading="lazy" decoding="async" src="assets/thumbs/messenger.webp" alt="George Buffehr’s name and Alicante in the right-hand column.">
+          </a>
+          <figcaption>
+            <span class="fact-label">1885 · Federal register</span>
+            <h3>George Buffehr, mail messenger</h3>
+            <p class="description">George heads the Colorado list at $120. The entry records his occupation but leaves his relationship to Jacob unstated.</p>
+            <a class="credit" href="https://archive.org/download/officialregister25united/page/309.jpg">Official Register · Vol. II, p. 309</a>
+          </figcaption>
+        </figure>
+        <figure id="messenger-route" data-topics="post-office maps">
+          <a class="viewer-link" href="assets/records/messenger-1885.webp" data-region="29 70.3 22 6.5" aria-label="Enlarge Mail from the South Park line">
+            <img loading="lazy" decoding="async" src="assets/thumbs/messenger-route.webp" alt="The Colorado entry for a new mail messenger route in the second column.">
+          </a>
+          <figcaption>
+            <span class="fact-label">July 29, 1885 · Postal order</span>
+            <h3>Mail from the South Park line</h3>
+            <p class="description">Route 106071 connected the Denver, South Park &amp; Pacific Railroad with the Alicante post office. Service took effect on June 5.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/Vol6_Issue1645_18850729.pdf#page=1">Daily Bulletin 1645 · p. 1</a>
+          </figcaption>
+        </figure>
+        <figure id="climax-form" data-topics="post-office people">
+          <a class="viewer-link" href="assets/postal/climax-1887.jpg" data-region="17.8 66 69 22" aria-label="Enlarge The move to Climax">
+            <img loading="lazy" decoding="async" src="assets/thumbs/climax-form.webp" alt="Site report with handwritten references to the railroad and Alicante.">
+          </a>
+          <figcaption>
+            <span class="fact-label">April 5, 1887 · Application</span>
+            <h3>The move to Climax</h3>
+            <p class="description">George C. Wortman named Alicante as the office the move would leave behind and placed the new office ten feet east of the tracks.</p>
+            <a class="credit" href="https://catalog.archives.gov/id/68246447?objectPage=930">National Archives · Image 930</a>
+          </figcaption>
+        </figure>
+        <figure id="climax-sketch" data-topics="post-office maps">
+          <a class="viewer-link" href="assets/postal/climax-map-1887.jpg" data-region="38.7 35.7 33.6 11.4" aria-label="Enlarge A new site by the tracks">
+            <img loading="lazy" decoding="async" src="assets/thumbs/climax-sketch.webp" alt="A township grid with the railway and the proposed Climax site drawn in ink.">
+          </a>
+          <figcaption>
+            <span class="fact-label">1887 · Postal sketch</span>
+            <h3>A new site by the tracks</h3>
+            <p class="description">Wortman’s sketch puts the proposed office in section 11. The application gives the distance from Alicante as a mile and a half.</p>
+            <a class="credit" href="https://catalog.archives.gov/id/68246447?objectPage=931">National Archives · Image 931</a>
+          </figcaption>
+        </figure>
+        <figure id="new-name" data-topics="post-office people">
+          <a class="viewer-link" href="assets/records/climax-1887-order.webp" data-region="3.3 64.1 22.5 5.4" aria-label="Enlarge “Climax, late Alicante”">
+            <img loading="lazy" decoding="async" src="assets/thumbs/new-name.webp" alt="Printed notice moving the office northwest on route 38005.">
+          </a>
+          <figcaption>
+            <span class="fact-label">May 13, 1887 · Postal order</span>
+            <h3>“Climax, late Alicante”</h3>
+            <p class="description">The first column records the April 22 change of name and site. The last column names George C. Wortman as postmaster.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/Vol8_Issue2192_18870513.pdf#page=1">Daily Bulletin 2192 · p. 1</a>
+          </figcaption>
+        </figure>
+        <figure id="end-messenger" data-topics="post-office maps">
+          <a class="viewer-link" href="assets/records/climax-1887-messenger.webp" data-region="47.9 41 22.6 6.4" aria-label="Enlarge The messenger route ends">
+            <img loading="lazy" decoding="async" src="assets/thumbs/end-messenger.webp" alt="Notice for Climax, formerly Alicante, under Mail Messenger Service Discontinued.">
+          </a>
+          <figcaption>
+            <span class="fact-label">June 1, 1887 · Postal order</span>
+            <h3>The messenger route ends</h3>
+            <p class="description">The department discontinued route 106071 on June 11. The Climax post office itself stayed open for another eleven years.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/Vol8_Issue2207_18870601.pdf#page=1">Daily Bulletin 2207 · p. 1</a>
+          </figcaption>
+        </figure>
+        <figure id="directory" data-topics="people">
+          <a class="viewer-link" href="assets/buffehr/address-page.webp" data-region="9.1 26.7 52.2 3.7" aria-label="Enlarge 217 East Twelfth Street">
+            <img loading="lazy" decoding="async" src="assets/thumbs/directory.webp" alt="Directory page listing the Buffehrs alphabetically near the top.">
+          </a>
+          <figcaption>
+            <span class="fact-label">1888 · City directory</span>
+            <h3>217 East Twelfth Street</h3>
+            <p class="description">The Leadville directory gives George and Jacob Buffehr the same address. John Buffehr appears in a separate listing.</p>
+            <a class="credit" href="https://archive.org/download/ballengerrichard1888unse/page/79.jpg">Ballenger &amp; Richards · p. 79</a>
+          </figcaption>
+        </figure>
+        <figure id="leadville" data-topics="maps">
+          <a class="viewer-link" href="assets/records/leadville-sheet.webp" data-sheet="Full sheet" aria-label="Enlarge Two curves at Fremont Pass">
+            <img loading="lazy" decoding="async" src="assets/thumbs/leadville.webp" alt="USGS Leadville topographic sheet with railway lines winding through the mountains."><span class="sheet-count">2 views</span>
+          </a>
+          <figcaption>
+            <span class="fact-label">1891 · Topographic survey</span>
+            <h3>Two curves at Fremont Pass</h3>
+            <p class="description">Both grades appear on the October 1891 Leadville sheet, reprinted in September 1901. The detail shows the two curves southeast of the pass.</p>
+            <a class="credit" href="https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CO/125000/CO_Leadville_233581_1891_125000_geo.pdf">U.S. Geological Survey · Leadville</a>
+          </figcaption>
+          <ol class="sheets">
+            <li><a href="assets/model/leadville-1891.webp">Fremont Pass detail</a></li>
+          </ol>
+        </figure>
+        <figure id="john-reed" data-topics="mining">
+          <a class="viewer-link" href="assets/records/schwarz-1897-1.webp" data-sheet="Title page" aria-label="Enlarge The Alicante and John Reed mines">
+            <img loading="lazy" decoding="async" src="assets/thumbs/john-reed.webp" alt="Title leaf of Theodore E. Schwarz’s report on the Alicante Mine and adjoining developments on the John Reed."><span class="sheet-count">9 pages</span>
+          </a>
+          <figcaption>
+            <span class="fact-label">June 15, 1897 · Mine report</span>
+            <h3>The Alicante and John Reed mines</h3>
+            <p class="description">Theodore E. Schwarz described the neighboring properties. Page 6 gives the dimensions of the John Reed shaft house, boarding house and bunkhouse.</p>
+            <a class="credit" href="https://hdl.handle.net/11124/170793">Colorado School of Mines · Report 288</a>
+          </figcaption>
+          <ol class="sheets">
+            <li><a href="assets/records/schwarz-1897-2.webp">Page 1</a></li>
+            <li><a href="assets/records/schwarz-1897-3.webp">Page 2</a></li>
+            <li><a href="assets/records/schwarz-1897-4.webp">Page 3</a></li>
+            <li><a href="assets/records/schwarz-1897-5.webp">Page 4</a></li>
+            <li><a href="assets/records/schwarz-1897-6.webp">Page 5</a></li>
+            <li><a href="assets/records/schwarz-1897-7.webp">Page 6 · Buildings</a></li>
+            <li><a href="assets/records/schwarz-1897-8.webp">Page 7</a></li>
+            <li><a href="assets/records/schwarz-1897-9.webp">Page 8</a></li>
+          </ol>
+        </figure>
+        <figure id="climax-closure" data-topics="post-office">
+          <a class="viewer-link" href="assets/postal/bulletin-1898.webp" data-region="6.55 92.73 22.1 3.63" aria-label="Enlarge Climax to Robinson">
+            <img loading="lazy" decoding="async" src="assets/thumbs/climax-closure.webp" alt="The Climax closing order at the foot of the first column.">
+          </a>
+          <figcaption>
+            <span class="fact-label">April 13, 1898 · Postal order</span>
+            <h3>Climax to Robinson</h3>
+            <p class="description">The heading sets April 30 as the closing date. “Mail to Robinson” specified where patrons would receive mail. The custodian of the office books remains unknown.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/Vol19_Issue5525_18980413.pdf#page=1">Daily Bulletin 5525 · p. 1</a>
+          </figcaption>
+        </figure>
+        <figure id="wortman" data-topics="post-office people maps">
+          <a class="viewer-link" href="assets/postal/wortman-1899.jpg" data-region="17 43.5 72 16" aria-label="Enlarge A proposed office at Wortman">
+            <img loading="lazy" decoding="async" src="assets/thumbs/wortman.webp" alt="A handwritten postal application naming Wortman in Lake County.">
+          </a>
+          <figcaption>
+            <span class="fact-label">Sept. 3, 1899 · Application</span>
+            <h3>A proposed office at Wortman</h3>
+            <p class="description">George C. Wortman signed a separate request for an office on the Colorado and Southern Railway. The department stamped it on September 7.</p>
+            <a class="credit" href="https://catalog.archives.gov/id/68246447?objectPage=864">National Archives · Image 864</a>
+          </figcaption>
+        </figure>
+        <figure id="wortman-note" data-topics="post-office maps mining">
+          <a class="viewer-link" href="assets/postal/wortman-note-1899.jpg" data-region="10 73.5 84 17" aria-label="Enlarge “Alicante Mining District”">
+            <img loading="lazy" decoding="async" src="assets/thumbs/wortman-note.webp" alt="Township and range on an otherwise empty grid with a handwritten note beneath it.">
+          </a>
+          <figcaption>
+            <span class="fact-label">1899 · Application reverse</span>
+            <h3>“Alicante Mining District”</h3>
+            <p class="description">Below the township grid, a handwritten note names the district and refers to an attached map. The map has yet to be located.</p>
+            <a class="credit" href="https://catalog.archives.gov/id/68246447?objectPage=865">National Archives · Image 865</a>
+          </figcaption>
+        </figure>
+        <figure id="minturn" data-topics="people">
+          <a class="viewer-link" href="assets/buffehr/minturn-page.webp" data-region="5 48 26 15.8" aria-label="Enlarge Two Buffehr households">
+            <img loading="lazy" decoding="async" src="assets/thumbs/minturn.webp" alt="Federal census schedule for Minturn, Eagle County, showing the Buffehr households on lines 19 through 28.">
+          </a>
+          <figcaption>
+            <span class="fact-label">May 4, 1910 · Census</span>
+            <h3>Two Buffehr households</h3>
+            <p class="description">Lines 19 and 22 begin consecutive households in Minturn. G. W. Buffehr and J. Buffehr Jr. both worked as locomotive engineers.</p>
+            <a class="credit" href="https://archive.org/details/13thcensus1910po0114unit/page/n423/mode/1up">U.S. Census · Sheet 207</a>
+          </figcaption>
+        </figure>
+        <figure id="robinson" data-topics="post-office">
+          <a class="viewer-link" href="assets/postal/bulletin-1911.webp" data-region="48.86 71.1 22.4 2.41" aria-label="Enlarge Robinson to Kokomo">
+            <img loading="lazy" decoding="async" src="assets/thumbs/robinson.webp" alt="The third column directs Robinson’s mail to Kokomo.">
+          </a>
+          <figcaption>
+            <span class="fact-label">Jan. 30, 1911 · Postal order</span>
+            <h3>Robinson to Kokomo</h3>
+            <p class="description">Robinson closed on February 28. The notice names Kokomo as the mail destination and lists route 165005, also found in the 1898 order.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/Vol32_Issue9428_19110130.pdf#page=1">Daily Bulletin 9428 · p. 1</a>
+          </figcaption>
+        </figure>
+        <figure id="roster" data-topics="maps">
+          <a class="viewer-link" href="assets/records/blue-river-1923.webp" data-region="18 28.2 71 3.3" aria-label="Enlarge Alicante at mile 11.78">
+            <img loading="lazy" decoding="async" src="assets/thumbs/roster.webp" alt="Station table with Alicante directly above Fremont Pass.">
+          </a>
+          <figcaption>
+            <span class="fact-label">1923 · Railroad roster</span>
+            <h3>Alicante at mile 11.78</h3>
+            <p class="description">The Blue River Branch table locates Alicante 1.22 miles from Fremont Pass. The remarks column reads “No Track.”</p>
+            <a class="credit" href="https://utahrails.net/pdf/D%26RGW-Official-Roster_1923.pdf#page=28">Denver &amp; Rio Grande Western · p. 28</a>
+          </figcaption>
+        </figure>
+        <figure id="wortmans" data-topics="maps mining">
+          <a class="viewer-link" href="assets/records/climax-sheet.webp" data-sheet="Full sheet" aria-label="Enlarge Wortmans and the John Reed Mine">
+            <img loading="lazy" decoding="async" src="assets/thumbs/wortmans.webp" alt="Colored geological map and sections of the Climax mining district."><span class="sheet-count">2 views</span>
+          </a>
+          <figcaption>
+            <span class="fact-label">Geologic map · Plate 23</span>
+            <h3>Wortmans and the John Reed Mine</h3>
+            <p class="description">This later survey marks “Wortmans” on the railway curve west of the mine. Cross sections below the map show the geology of the Climax district.</p>
+            <a class="credit" href="https://pubs.usgs.gov/bul/0846c/plate-23.pdf">U.S. Geological Survey · Bulletin 846-C</a>
+          </figcaption>
+          <ol class="sheets">
+            <li><a href="assets/model/wortmans.webp">Wortmans detail</a></li>
+          </ol>
+        </figure>
+        <figure id="kokomo" data-topics="post-office">
+          <a class="viewer-link" href="assets/postal/bulletin-1965.webp" data-region="27.48 53.57 13.35 2.92" aria-label="Enlarge Kokomo to Climax">
+            <img loading="lazy" decoding="async" src="assets/postal/order-1965.png" alt="Kokomo’s entry in Post Office Changes No. 16 names Climax.">
+          </a>
+          <figcaption>
+            <span class="fact-label">Sept. 30, 1965 · Postal order</span>
+            <h3>Kokomo to Climax</h3>
+            <p class="description">After Kokomo closed on October 8, its mail went to Climax. The Climax office had reopened in 1917.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/Vol86_Issue20494_19650930.pdf#page=10">Postal Bulletin 20494 · p. 10</a>
+          </figcaption>
+        </figure>
+        <figure id="curve" data-topics="photographs mining" class="photographic">
+          <a class="viewer-link" href="assets/collection/curve.webp" aria-label="Enlarge Storke Curve, Fremont Pass">
+            <img loading="lazy" decoding="async" src="assets/thumbs/curve.webp" alt="Mountain road curving below a tall mine structure at Fremont Pass.">
+          </a>
+          <figcaption>
+            <span class="fact-label">Undated · Roadside view</span>
+            <h3>Storke Curve, Fremont Pass</h3>
+            <p class="description">The label on this color view identifies the highway bend at Fremont Pass. A mine tower stands beyond the road. The photographer is unknown.</p>
+            <a class="credit" href="sources.html#photographs">Photograph notes</a>
+          </figcaption>
+        </figure>
+        <figure id="crusher" data-topics="photographs mining" class="photographic">
+          <a class="viewer-link" href="assets/collection/conveyor.webp" aria-label="Enlarge From crusher to mill">
+            <img loading="lazy" decoding="async" src="assets/thumbs/crusher.webp" alt="A covered conveyor crosses the slope above a parking lot and mine buildings.">
+          </a>
+          <figcaption>
+            <span class="fact-label">Undated · Printed photograph</span>
+            <h3>From crusher to mill</h3>
+            <p class="description">According to the printed caption, the covered conveyor carried ore three quarters of a mile from the Storke crusher to the mill. The publication is unidentified.</p>
+            <a class="credit" href="sources.html#photographs">Photograph notes</a>
+          </figcaption>
+        </figure>
+        <figure id="detail" data-topics="photographs mining" class="photographic">
+          <a class="viewer-link" href="assets/collection/detail.webp" aria-label="Enlarge The covered conveyor">
+            <img loading="lazy" decoding="async" src="assets/thumbs/detail.webp" alt="Enlargement of the Storke conveyor, tower and rock face.">
+          </a>
+          <figcaption>
+            <span class="fact-label">Undated · Enlarged detail</span>
+            <h3>The covered conveyor</h3>
+            <p class="description">A closer view of the same print shows the bend in the conveyor housing and the tower beyond. Phone controls remain visible on the screenshot.</p>
+            <a class="credit" href="sources.html#photographs">Photograph notes</a>
+          </figcaption>
+        </figure>
+        <figure id="map-copy" data-topics="maps">
+          <a class="viewer-link" href="assets/collection/map.webp" aria-label="Enlarge Alicante and Wortman">
+            <img loading="lazy" decoding="async" src="assets/thumbs/map-copy.webp" alt="Map screenshot with five marked locations including Alicante and Wortman.">
+          </a>
+          <figcaption>
+            <span class="fact-label">Undated · Annotated map</span>
+            <h3>Alicante and Wortman</h3>
+            <p class="description">The two markers nearly touch southeast of Climax. Red dots also mark Tabor and Howland. The mapmaker and the source of the annotations remain unknown.</p>
+            <a class="credit" href="sources.html#photographs">Map notes</a>
+          </figcaption>
+        </figure>
+        <figure id="minerals" data-topics="photographs mining" class="photographic">
+          <a class="viewer-link" href="assets/collection/specimens.webp" aria-label="Enlarge Rhodochrosite from the John Reed Mine">
+            <img loading="lazy" decoding="async" src="assets/thumbs/minerals.webp" alt="Screenshot of the Mindat map and red and pink rhodochrosite crystals from the John Reed Mine.">
+          </a>
+          <figcaption>
+            <span class="fact-label">Mineral record · Mindat</span>
+            <h3>Rhodochrosite from the John Reed Mine</h3>
+            <p class="description">The locality record lists Alicante, Lake County. Specimen credits include Joe Budd, Kevin Ward and exceptionalminerals.com, and The Arkenstone, iRocks.com. Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
+            <a class="credit" href="https://www.mindat.org/loc-12115.html">Mindat · John Reed Mine</a>
+          </figcaption>
+        </figure>
+        <figure id="stamp-book" data-topics="post-office">
+          <a class="viewer-link" href="assets/records/postal-1879.webp" data-region="11 59 79 17" aria-label="Enlarge A daily impression">
+            <img loading="lazy" decoding="async" src="assets/thumbs/stamp-book.webp" alt="Sections 379 and 380 of the postal regulations on page 104.">
+          </a>
+          <figcaption>
+            <span class="fact-label">1879 · Postal regulations</span>
+            <h3>A daily impression</h3>
+            <p class="description">Section 380 required postmasters to set the date and make an impression in a book each morning, including Sundays.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/PLandR_/1879/1625.pdf#page=6">Postal Laws and Regulations · p. 104</a>
+          </figcaption>
+        </figure>
+        <figure id="postmarks" data-topics="post-office">
+          <a class="viewer-link" href="assets/records/postal-1882-752.webp" data-region="12 65 81 28" data-sheet="Page 752" aria-label="Enlarge Arrival marks on letters">
+            <img loading="lazy" decoding="async" src="assets/thumbs/postmarks.webp" alt="Official postal guide showing the start of the rulings on postmarking."><span class="sheet-count">2 views</span>
+          </a>
+          <figcaption>
+            <span class="fact-label">1882 · Postal guide</span>
+            <h3>Arrival marks on letters</h3>
+            <p class="description">Rulings 640 and 641 put the receiving mark on the back of a letter and on the address side of a postal card. No Alicante strike has been verified.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/PLandR_/1882/1882%20PL%20%26%20R%20final.pdf#page=69">U.S. Postal Guide · pp. 752–753</a>
+          </figcaption>
+          <ol class="sheets">
+            <li><a href="assets/records/postal-1882-753.webp">Page 753</a></li>
+          </ol>
+        </figure>
+        <figure id="custody" data-topics="post-office">
+          <a class="viewer-link" href="assets/records/postal-1893-194.webp" data-region="10 8.5 78 27.5" data-sheet="Page 194 · Books" aria-label="Enlarge Records of a closed office">
+            <img loading="lazy" decoding="async" src="assets/thumbs/custody.webp" alt="Section 440 of the postal regulations on the transfer of records and property."><span class="sheet-count">3 pages</span>
+          </a>
+          <figcaption>
+            <span class="fact-label">1893 · Postal regulations</span>
+            <h3>Records of a closed office</h3>
+            <p class="description">Separate rules governed the books, keys and registry records when an office closed. The regulations describe the procedure but leave the recipient of the Climax records unknown.</p>
+            <a class="credit" href="http://www.uspostalbulletins.com/PDF/PLandR_/1893/1893%20PL%20%26%20R%20final.pdf#page=194">Postal Laws and Regulations · §§ 440, 880, 1135–1136</a>
+          </figcaption>
+          <ol class="sheets">
+            <li><a href="assets/records/postal-1893-342.webp">Page 342 · Keys</a></li>
+            <li><a href="assets/records/postal-1893-399.webp">Page 399 · Registry</a></li>
+          </ol>
         </figure>
       </section>
 
-      <section class="section-inner other-images">
-        <h2>More specimen photographs</h2>
-        <p>See the original <a href="https://www.mindat.org/loc-3587.html">Alicante locality gallery</a> and <a href="https://www.mindat.org/loc-12115.html">John Reed Mine record</a> on Mindat, or open an individual specimen image.</p>
-        <div class="specimen-links">
-          <a href="https://www.mindat.org/imagecache/09/64/01148290017272011427758.jpg">Rhodochrosite and associated minerals ↗</a>
-          <a href="https://www.mindat.org/imagecache/94/70/05151820017272011434447.jpg">John Reed Mine specimen ↗</a>
-          <a href="https://www.mindat.org/imagecache/3c/36/06264110017272011447316.jpg">Alicante specimen ↗</a>
+      <section class="section-inner other-images" aria-labelledby="collections-heading">
+        <h2 id="collections-heading">Related collections</h2>
+        <div data-related="post-office maps people">
+          <h3>Postal applications and sketches</h3>
+          <p>The 1881 and 1887 applications each carry a sketch on the back. This printable set pairs the four sheets with a guide to the handwriting.</p>
+          <a href="assets/postal/postal-records.pdf">Alicante and Climax · 5-page PDF, 9.7 MB</a>
         </div>
+        <div data-related="maps">
+          <h3>The South Park line</h3>
+          <p>The Forest Service’s High Line table places Alicante at milepost 138.96 and Climax at 137.46. Between them it lists a stop spelled “Worthman’s.”</p>
+          <a href="https://www.govinfo.gov/content/pkg/GOVPUB-A13-PURL-gpo109897/pdf/GOVPUB-A13-PURL-gpo109897.pdf#page=227">Historic Avalanches · High Line table</a>
+        </div>
+        <div data-related="post-office">
+          <h3>Surviving postal marks</h3>
+          <p>The Colorado Postal Encyclopedia reproduces a handwritten mark from Malta and a blue Robinson postmark. Richard Frajola’s catalog includes a drawing of the Climax mark.</p>
+          <div class="specimen-links">
+            <a href="https://coloradopostalhistorysociety.com/images/PDF/Encyclopedia%20K-P/Lake%20Cty_c.pdf#page=58">Malta envelope · 1883</a>
+            <a href="https://coloradopostalhistorysociety.com/images/PDF/Encyclopedia%20R-Y/Summit%20Cty_c_m.pdf#page=74">Robinson envelope · 1889</a>
+            <a href="https://www.rfrajola.com/catalogs/Coloradoto1900.pdf#page=113">Climax postmark · 1897</a>
+          </div>
+        </div>
+        <div data-related="photographs mining">
+          <h3>Mineral photographs</h3>
+          <p>Mindat catalogs specimens from <a href="https://www.mindat.org/loc-3587.html">Alicante</a> and the <a href="https://www.mindat.org/loc-12115.html">John Reed Mine</a>.</p>
+          <div class="specimen-links">
+            <a href="https://www.mindat.org/imagecache/09/64/01148290017272011427758.jpg">Rhodochrosite and associated minerals ↗</a>
+            <a href="https://www.mindat.org/imagecache/94/70/05151820017272011434447.jpg">John Reed Mine specimen ↗</a>
+            <a href="https://www.mindat.org/imagecache/3c/36/06264110017272011447316.jpg">Alicante specimen ↗</a>
+          </div>
+        </div>
+        <div data-related="people">
+          <h3>Buffehr family records</h3>
+          <p>The 1885 census index lists eight Buffehr entries together in district 4. The Evergreen Cemetery register places George, Barbara and Jacob in the same lot in Leadville.</p>
+          <div class="specimen-links">
+            <a href="https://www.cogenweb.org/lake/census/1885-us-census-index.pdf#page=80">Lake County census index · 202 MB</a>
+            <a href="https://www.lakecountypubliclibrary.org/files/04f0d4a69/Complete_Evergreen_listings_with_maps.pdf#page=59">Evergreen Cemetery · p. 59</a>
+          </div>
+        </div>
+        <div data-related="maps mining">
+          <h3>The 1936 claims map</h3>
+          <p>Arthur Lakes Library lists Thomas Coyne’s map under call number G4313.L2H2 1936 .C6. The catalog describes a physical sheet. A digital copy has yet to surface.</p>
+          <div class="specimen-links">
+            <a href="https://mines.primo.exlibrisgroup.com/discovery/fulldisplay?docid=alma99596783502341&amp;context=L&amp;vid=01COLSCHL_INST:MINES&amp;lang=en">Colorado School of Mines catalog</a>
+            <a href="https://coloradogeologicalsurvey.org/wp-content/uploads/woocommerce_uploads/MIN-1936-01.pdf#page=52">Lake County map index · no. 5</a>
+          </div>
+        </div>
+        <a class="back-to-gallery" href="#main">Back to the gallery filters ↑</a>
       </section>
 
       <dialog id="viewer" aria-labelledby="view-title">
         <div class="view-bar">
           <span id="view-index"></span>
-          <button class="zoom" type="button" aria-pressed="false">Zoom in</button>
+          <div class="zoom-tools">
+            <button type="button" class="entry" aria-pressed="false" hidden>Show entry</button>
+            <button type="button" class="fit">Fit</button>
+            <button type="button" class="out" aria-label="Zoom out">−</button>
+            <button type="button" class="in" aria-label="Zoom in">+</button>
+          </div>
           <button class="close" type="button" aria-label="Close viewer">Close ×</button>
         </div>
-        <div class="view-image" tabindex="0" aria-label="Image area"><img src="assets/collection/alicante.webp" alt=""></div>
+        <div class="view-image" tabindex="0" role="region" aria-label="Image area. Scroll or drag to move around when enlarged.">
+          <div class="canvas"><img alt="" draggable="false"><span class="marker" aria-hidden="true" hidden></span></div>
+          <span class="status" role="status" hidden></span>
+        </div>
+        <div class="pages" hidden>
+          <button type="button" class="back" aria-label="Previous sheet">‹</button>
+          <select aria-label="Choose sheet"></select>
+          <button type="button" class="forward" aria-label="Next sheet">›</button>
+        </div>
         <div class="view-caption">
-          <button class="prev" aria-label="Previous image" type="button">←</button>
-          <div aria-live="polite"><h3 id="view-title"></h3><p></p></div>
-          <button class="next" aria-label="Next image" type="button">→</button>
+          <button class="prev" aria-label="Previous item" type="button">←</button>
+          <div aria-live="polite">
+            <h3 id="view-title"></h3>
+            <p class="view-description"></p>
+            <div class="view-links"><a class="view-source" target="_blank" rel="noopener"></a><a class="original" target="_blank" rel="noopener">Open image</a></div>
+          </div>
+          <button class="next" aria-label="Next item" type="button">→</button>
         </div>
       </dialog>
     </main>
@@ -165,7 +579,7 @@
           <img src="assets/mark.svg" width="66" height="43" alt="">
           Alicante Archive
         </a>
-          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+          <p>Photographs, maps, and historical records of the mining camp of Alicante in Lake County, Colorado.</p>
         </div>
         <nav aria-label="Explore">
           <a href="index.html">Home</a>

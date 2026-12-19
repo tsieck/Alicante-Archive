@@ -48,6 +48,8 @@ def head_links(page, title, description, path=None):
         image, alt = "model/winter-bend.webp", "3D reconstruction of seven engines stalled at Alicante."
     elif page == "post-office":
         image, alt = "postal/loop.webp", "Sketch of the proposed post office inside the Alicante railroad loop, May 1881."
+    elif page == "photos":
+        image, alt = "collection/alicante-small.webp", "William Henry Jackson’s view of the snowshed and buildings at Alicante, Colorado."
     elif page == "buffehr":
         image, alt = "buffehr/minturn-page.webp", "The Buffehr households on the 1910 census sheet for Minturn, Colorado."
     elif page == "stories" or path in ("articles/beautiful-snow-1884.html",
@@ -117,7 +119,7 @@ def footer(page):
       <div class="section-inner">
         <div>
           {brand(page)}
-          <p>A family history project about the mining camp of Alicante in Lake County, Colorado.</p>
+          <p>Photographs, maps, and historical records of the mining camp of Alicante in Lake County, Colorado.</p>
         </div>
         <nav aria-label="Explore">
           {links(page, PRIMARY)}

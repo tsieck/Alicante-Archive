@@ -1,12 +1,12 @@
 # Alicante Archive
 
-A family history of a Colorado mining camp near Leadville and Fremont Pass. The site is static. Open [index.html](index.html) directly, or serve the repository locally.
+A historical archive of the Colorado mining camp of Alicante near Leadville and Fremont Pass. The site is static. Open [index.html](index.html) directly, or serve the repository locally.
 
 ```sh
 python3 -m http.server 8746 --bind 127.0.0.1
 ```
 
-[Home](http://127.0.0.1:8746/) · [The Buffehr family](http://127.0.0.1:8746/buffehr.html) · [Family collection](http://127.0.0.1:8746/photos.html) · [Newspaper library](http://127.0.0.1:8746/library.html) · [Print handout](http://127.0.0.1:8746/print.html)
+[Home](http://127.0.0.1:8746/) · [The Buffehr family](http://127.0.0.1:8746/buffehr.html) · [Gallery](http://127.0.0.1:8746/photos.html) · [Newspaper library](http://127.0.0.1:8746/library.html) · [Print handout](http://127.0.0.1:8746/print.html)
 
 ## Working with the archive
 
@@ -29,15 +29,27 @@ GitHub Pages serves the repository root from `main`. A root `CNAME` file selects
 
 ## Collections and attribution
 
-[Source notes](sources.html) distinguish the photograph of Alicante from later views, maps, and [modern illustrations](docs/illustrations.md). The family book page reproduces William Henry Jackson’s [Opposition Curves, Fremont Pass](https://digital.denverlibrary.org/nodes/view/1046160), Denver Public Library Special Collections, WHJ-757. The original book citation and some photographers are still unknown. The web copies omit embedded metadata. Only the book page from the first photo appears, excluding surrounding family paperwork.
+[Source notes](sources.html) distinguish the photograph of Alicante from later views, maps, and [modern illustrations](docs/illustrations.md). The photographed book page reproduces William Henry Jackson’s [Opposition Curves, Fremont Pass](https://digital.denverlibrary.org/nodes/view/1046160), Denver Public Library Special Collections, WHJ-757. The original book citation and some photographers are still unknown. The web copies omit embedded metadata. Only the book page from the first photo appears, excluding surrounding family paperwork.
 
 The [Buffehr chapter](buffehr.html) follows postmaster Jacob Buffehr and mail messenger George Buffehr. The [postal records](sources.html#buffehr) confirm both names and jobs. Identifying the messenger as Jacob’s sixteen-year-old son remains an inference from family, census and directory records. The interactive strip on the [1910 census](buffehr.html#minturn) uses the original lines 19 and 22. If the crop changes, realign the highlights in `buffehr.css` and the three column centers in `buffehr.html`.
 
-The [two postal applications and their maps](post-office.html#records) are local facsimiles of the [National Archives, RG 28, M1126, roll 76](https://catalog.archives.gov/id/68246447). The four JPEGs in `assets/postal/` retain the original scan dimensions. Catalog pages 942 and 943 (files 0946 and 0947) show Alicante in 1881. Pages 930 and 931 (files 0934 and 0935) show Climax in 1887. CSS coordinates in `postal.css` select details from those scans and feed the zoomable reader. The five-page PDF pairs a guide with the full sheets. The 1899 Wortman attachment is still unlocated.
+The [two postal applications and their maps](post-office.html#records) are local facsimiles of the [National Archives, RG 28, M1126, roll 76](https://catalog.archives.gov/id/68246447). The six JPEGs in `assets/postal/` retain the original scan dimensions. Catalog pages 942 and 943 (files 0946 and 0947) show Alicante in 1881. Pages 930 and 931 (files 0934 and 0935) show Climax in 1887. CSS coordinates in `postal.css` select details from those scans and feed the zoomable reader. The five-page PDF pairs a guide with the full sheets. The gallery adds both sides of the [1899 Wortman application](photos.html#wortman), images 864 and 865. Its separate map attachment is still unlocated.
 
 The [three closure notices](post-office.html#robinson) come from the [Post Office Department bulletins](sources.html#postal-closure), issues 5525 (p. 1), 9428 (p. 1) and 20494 (p. 10). Each small `order-YEAR.png` opens the corresponding `bulletin-YEAR.webp` in the reader. The full-page width and height in `data-page` and the highlighted rectangle in `data-window` (left, top, width, height) are in pixels of the WebP. The highlight is a removable overlay. The list shows the effective dates of the closures. Dates under the clippings refer to publication.
 
 Newsreader and Source Sans 3 are served locally with their SIL Open Font Licenses in [assets/fonts](assets/fonts).
+
+## Gallery
+
+The catalog lives in [photos.html](photos.html). Each item has space-separated `data-topics`, a link to the full scan, an image description and a source credit. For multi-page items, add further sheets as links in `.sheets`. Use `data-region` for the optional entry highlight, given as left, top, width and height in percentages of the full first sheet. Scans from the linked PDFs live in `assets/records/`. Small previews in `assets/thumbs/` keep the full pages out of the initial download.
+
+With the local server running, check the filters, originals, sheet navigation and highlights in a browser.
+
+```sh
+playwright-cli open http://127.0.0.1:8746/photos.html --browser=chrome
+playwright-cli run-code --filename=tools/check_gallery.js
+playwright-cli close
+```
 
 ## Interactive reconstruction
 

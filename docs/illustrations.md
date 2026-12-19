@@ -1,6 +1,6 @@
 # Illustration credits and prompts
 
-The built-in image generation tool created these three illustrations for the redesign. They were encoded as WebP for the site. The six small drawings share a single sheet and the stylesheet selects the appropriate drawing. These are modern interpretations. The family collection in [assets/collection](../assets/collection) is separate and contains no generated imagery.
+The built-in image generation tool created these three illustrations for the redesign. They were encoded as WebP for the site. The six small drawings share a single sheet and the stylesheet selects the appropriate drawing. These are modern interpretations. The [historical gallery](../photos.html) is separate and contains no generated imagery.
 
 The earlier [camp painting](../assets/alicante-mining-camp-hero.png) and [terrain backdrop](../assets/alicante-context-map.png) remain in the repository. The site serves them as `valley.webp` and `terrain.webp`.
 
