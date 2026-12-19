@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Post Office Deep Dive | Alicante Archive</title>
-    <meta name="description" content="A deep dive on the Alicante, Colorado post office and mail-route evidence.">
+    <title>The post office · Alicante Archive</title>
+    <meta name="description" content="Explore Jacob Buffehr’s 1881 application, the sketch of Alicante inside the railroad loop, and George C. Wortman’s 1887 request to move the office to Climax.">
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#f7f3e9">
@@ -12,12 +12,13 @@
     <meta property="og:site_name" content="Alicante Archive">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alicantearchive.com/post-office.html">
-    <meta property="og:title" content="Post Office Deep Dive | Alicante Archive">
-    <meta property="og:description" content="A deep dive on the Alicante, Colorado post office and mail-route evidence.">
-    <meta property="og:image" content="https://alicantearchive.com/assets/camp.webp">
-    <meta property="og:image:alt" content="Illustration of a mining settlement in the Colorado Rockies.">
+    <meta property="og:title" content="The post office · Alicante Archive">
+    <meta property="og:description" content="Explore Jacob Buffehr’s 1881 application, the sketch of Alicante inside the railroad loop, and George C. Wortman’s 1887 request to move the office to Climax.">
+    <meta property="og:image" content="https://alicantearchive.com/assets/postal/loop.webp">
+    <meta property="og:image:alt" content="Sketch of the proposed post office inside the Alicante railroad loop, May 1881.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="postal.css">
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -63,26 +64,60 @@
     </header>
 
     <main id="main">
-      <section class="page-hero">
-        <div class="section-inner">
+      <header class="section-inner postal-cover" id="records">
+        <div>
           <p class="eyebrow">Lake County · 1881–1887</p>
-          <h1>The post office</h1>
-          <p class="lead">People came here to pick up letters, collect newspapers, and even cast their votes. The man behind the counter also built many of the houses in camp.</p>
-          <span class="cut mail"></span>
+          <h1>The post <em>office</em></h1>
+          <p class="lead">On the back of Jacob Buffehr’s application, a loop of track curls around a little building with two chimneys. Just below the windows, someone wrote <q>Post Office.</q></p>
+          <a class="text-link arrow" href="reconstruction.html?view=loop">Explore the loop in 3D</a>
+        </div>
+        <figure>
+          <a class="scan loop" href="assets/postal/alicante-map-1881.jpg" id="alicante-sketch" data-reverse="alicante-form" data-title="Alicante · 1881 map" aria-label="Open the full 1881 map of Alicante">
+            <img src="assets/postal/alicante-map-1881.jpg" width="2328" height="3560" fetchpriority="high" alt="Inside a bend in the railroad, a building marked Post Office stands beside the words Alicante town site. Three small buildings mark Scarffs Camp below.">
+          </a>
+          <figcaption><span>1881 · <a href="https://catalog.archives.gov/id/68246447?objectPage=943">National Archives, image 943</a></span> <a href="assets/postal/alicante-map-1881.jpg">Full map</a></figcaption>
+        </figure>
+      </header>
+
+      <section class="section-inner postal-file" id="application">
+        <div class="prose">
+          <p class="eyebrow">May 27, 1881</p>
+          <h2>“At Alicante Railroad Station”</h2>
+          <p>In March a <a href="articles/alicante-mining-district-1881.html">prospector wrote</a> that the nearest store was four miles away. Would a merchant come to Alicante and take on the job of postmaster?</p>
+          <p>Two months later <strong>Jacob Buffehr</strong> signed as the proposed postmaster. He placed the office on the south bank of the Upper Arkansas, right at the station.</p>
+          <p>The form asked how many people would draw their mail here. Buffehr’s estimate for the new mining camp was <q>300 to 500 now.</q></p>
+        </div>
+        <div>
+          <figure>
+            <a class="scan signature" href="assets/postal/alicante-1881.jpg" id="alicante-form" data-reverse="alicante-sketch" data-title="Alicante · 1881 application" aria-label="Open Jacob Buffehr’s complete application">
+              <img src="assets/postal/alicante-1881.jpg" width="2344" height="3640" alt="At Alicante Railroad Station. Below the estimate of 300 to 500 people to be served, Jacob Buffehr signed on May 27, 1881.">
+            </a>
+            <figcaption><span>1881 · <a href="https://catalog.archives.gov/id/68246447?objectPage=942">National Archives, image 942</a></span> <a href="assets/postal/alicante-1881.jpg">Full application</a></figcaption>
+          </figure>
+          <p class="map-credit">The credit above the grid on the <a href="assets/postal/alicante-map-1881.jpg">full map</a> appears to read <q>Sketched by John P. Scarff.</q> Below the loop, three buildings mark <q>Scarffs Camp.</q></p>
         </div>
       </section>
+
+      <div class="post-links">
+        <div class="section-inner">
+          <a href="assets/postal/postal-records.pdf">Both forms and maps <span>(5-page PDF, 9.7 MB)</span></a>
+          <a href="#move-records">The move to Climax</a>
+          <a href="sources.html#postal-records">Postal sources</a>
+        </div>
+      </div>
 
       <section class="section-inner article-layout">
         <aside class="sidebar">
           <div class="sidebar-block">
             <span class="fact-label">Postal listing</span>
             <p>Alicante, Lake County<br>June 15, 1881 – April 22, 1887</p>
-            <a href="sources.html#buffehr">Postal records</a>
+            <a href="sources.html#buffehr">The Buffehr records</a>
           </div>
           <div class="sidebar-block">
-            <span class="fact-label">Locality</span>
-            <p>SE ¼ of section 11, township 8 south, range 79 west. Mindat records “Alicante (Summit), P.O., 1881.”</p>
+            <span class="fact-label">On the ground</span>
+            <p>Mindat places the camp in the southeast quarter of section 11, township 8 south, range 79 west. The postal sketch shows the loop, but gives no reliable building dimensions.</p>
             <a href="map.html">Explore the map</a>
+            <a href="https://www.mindat.org/loc-3587.html">Mindat locality record</a>
           </div>
           <div class="sidebar-block">
             <span class="fact-label">Correspondence</span>
@@ -91,13 +126,9 @@
           </div>
         </aside>
         <article class="prose">
-          <h2>Wanted, a shopkeeper</h2>
-          <p>In March 1881 a correspondent from the mining district had a proposal. A merchant could set up shop in Alicante and take on the work of postmaster. By July 15, the <em>Rocky Mountain News</em> was reporting that Lake County had two new post offices, Alicante and Cooper.</p>
-          <p><a href="articles/alicante-mining-district-1881.html">March proposal</a> · <a href="library.html#id=RMD18810715-01.2.99">July announcement</a></p>
-
           <h2>A postmaster who built houses</h2>
-          <p>The Post Office Department sent <strong>Jacob Buffehr</strong> his commission on July 6, 1881. The name is hard to make out in the machine reading of E. N. Scarff’s November letter, but it appears in full in the <a href="http://www.uspostalbulletins.com/PDF/Vol2_Issue420_18810716.pdf#page=2">July 16 postal bulletin</a>.</p>
-          <p>Scarff described an industrious mechanic whom people sought out whenever they needed a new building. By Scarff’s count, Buffehr had built nearly a dozen houses for residents and mining companies.</p>
+          <p>The Post Office Department established the office on June 15 and <a href="http://www.uspostalbulletins.com/PDF/Vol2_Issue420_18810716.pdf#page=2">commissioned Buffehr</a> on July 6. On July 15 the <a href="library.html#id=RMD18810715-01.2.99"><em>Rocky Mountain News</em></a> reported two new offices in Lake County, Alicante and Cooper.</p>
+          <p>That November, E. N. Scarff described an industrious mechanic whom people sought out whenever they needed a new building. By Scarff’s count, the postmaster had built nearly a dozen houses for residents and mining companies.</p>
           <p><a href="articles/scarff-correspondence-1881.html">Read Scarff’s letter</a> · <a href="buffehr.html">Meet the Buffehr family</a></p>
 
           <h2>A last visit</h2>
@@ -115,20 +146,76 @@
           <h2>Mail from the train</h2>
           <p>On June 5, 1885, a <a href="http://www.uspostalbulletins.com/PDF/Vol6_Issue1645_18850729.pdf">messenger route</a> took effect between the Denver, South Park &amp; Pacific Railroad and the post office. The <a href="https://archive.org/download/officialregister25united/page/309.jpg"><cite>Official Register</cite></a> names George Buffehr as Alicante’s messenger that year. He was likely <a href="buffehr.html">Jacob’s sixteen-year-old son</a>. The records leave the winter snowshoe carrier unnamed.</p>
 
-          <h2 id="climax">A new name and a new site</h2>
-          <p>On April 22, 1887, the office changed its name to Climax and moved a mile and a half northwest. In the postmasters’ column of the same <a href="http://www.uspostalbulletins.com/PDF/Vol8_Issue2192_18870513.pdf">postal bulletin</a>, George C. Wortman appears beside <q>Climax, late Alicante</q>.</p>
+        </article>
+      </section>
 
+      <section class="intro-band" id="move-records">
+        <div class="section-inner postal-file">
+          <div class="prose">
+            <p class="eyebrow">April 1887</p>
+            <h2 id="climax">A new name and a new site</h2>
+            <p>On Buffehr’s old form, beside the name Alicante, a later note reads <q>Name changed to Climax.</q></p>
+            <a class="scan annotation" href="assets/postal/alicante-1881.jpg" data-reverse="alicante-sketch" data-title="Alicante · 1881 application" aria-label="See the note on Buffehr’s original form">
+              <img src="assets/postal/alicante-1881.jpg" width="2344" height="3640" loading="lazy" alt="Alicante. A later hand added “Name changed to Climax.”">
+            </a>
+            <p>On April 5, George C. Wortman signed a request to move the office to Climax, ten feet east of the tracks. The form asked which office the change would leave out. He wrote <q>Alicante.</q> Asked for the nearest flag station, he named Alicante again, a mile and a half away.</p>
+            <p>On April 22 the office moved that distance northwest and took the name Climax. The <a href="http://www.uspostalbulletins.com/PDF/Vol8_Issue2192_18870513.pdf">postal bulletin</a> lists Wortman beside <q>Climax, late Alicante.</q></p>
+          </div>
+          <div class="climax-sheets">
+            <figure>
+              <a class="scan tracks" href="assets/postal/climax-1887.jpg" id="climax-form" data-reverse="climax-sketch" data-title="Climax · 1887 request" aria-label="Open George C. Wortman’s signed request">
+                <img src="assets/postal/climax-1887.jpg" width="2328" height="3592" loading="lazy" alt="Wortman places Climax ten feet east of the track and lists Alicante as the nearest flag station. His signature appears below.">
+              </a>
+              <figcaption><span>1887 · <a href="https://catalog.archives.gov/id/68246447?objectPage=930">National Archives, image 930</a></span> <a href="assets/postal/climax-1887.jpg">Full request</a></figcaption>
+            </figure>
+            <figure>
+              <a class="scan township" href="assets/postal/climax-map-1887.jpg" id="climax-sketch" data-reverse="climax-form" data-title="Climax · 1887 map" aria-label="Open the full 1887 map of Climax">
+                <img src="assets/postal/climax-map-1887.jpg" width="2392" height="3672" loading="lazy" alt="A dot marks Climax in Section 11 of the grid. The line of the railroad crosses the map diagonally.">
+              </a>
+              <figcaption><span>1887 · <a href="https://catalog.archives.gov/id/68246447?objectPage=931">National Archives, image 931</a></span> <a href="assets/postal/climax-map-1887.jpg">Full map</a></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-inner article-layout">
+        <aside class="sidebar">
+          <div class="sidebar-block">
+            <span class="fact-label">The paper trail</span>
+            <p>When Climax closed in 1898, the postal chronology recorded <q>Papers to Robinson.</q> Which papers went there, and did any survive?</p>
+            <a href="research.html#robinson">Follow the Robinson lead</a>
+          </div>
+        </aside>
+        <div class="prose">
           <h2 id="wortman">Alicante in the margin</h2>
           <p>In September 1899, the Post Office Department received an application for a new office at Wortman. Turn the sheet over and look just below the township grid. On the second handwritten line you can read the words <q>Alicante Mining District</q>.</p>
-          <p>The writer mentions an attached map. The grid itself is blank. The name survived as a way to describe the district twelve years after Alicante’s postal listing ended. The form leaves the location of Alicante’s own post office an open question.</p>
+          <p>The grid is blank. The writer mentions an attached map, which we have yet to find. The two sketches above belong to the earlier applications for Alicante and Climax.</p>
           <p><a href="https://catalog.archives.gov/id/68246447?objectPage=864">Read the application</a> · <a href="https://catalog.archives.gov/id/68246447?objectPage=865">See the handwritten note</a> · <a href="photos.html#map-copy">Compare the family map</a></p>
 
           <div class="note-panel">
             <h3>Where did the post office stand?</h3>
-            <p>The 1887 order gives a direction and distance for the move. It leaves us with two questions. Which building in the <a href="photos.html#collection">Jackson photograph</a>, if any, held the post office? What became of it when the mail went to Climax?</p>
+            <p>The <a href="#records">1881 sketch</a> puts us inside the loop. We still can’t pick out a particular building in the <a href="photos.html#collection">Jackson photograph</a> or tell whether anyone moved the building itself in 1887. The <a href="reconstruction.html?view=post">3D reconstruction</a> shows one possible location.</p>
           </div>
-        </article>
+        </div>
       </section>
+
+      <dialog id="postal-reader" aria-labelledby="scan-title">
+        <div class="reader-top">
+          <h2 id="scan-title" aria-live="polite"></h2>
+          <a id="original-scan">Open JPG</a>
+          <button type="button" id="scan-close" autofocus>Close</button>
+        </div>
+        <div class="scan-stage" tabindex="0" role="region" aria-label="Postal scan. Scroll to explore the enlarged image.">
+          <img alt="" draggable="false">
+        </div>
+        <div class="reader-buttons">
+          <button type="button" id="turn-sheet">Turn over</button>
+          <button type="button" id="fit-scan">Full page</button>
+          <button type="button" id="scan-detail">Detail</button>
+          <button type="button" id="scan-out" aria-label="Zoom out">−</button>
+          <button type="button" id="scan-in" aria-label="Zoom in">+</button>
+        </div>
+      </dialog>
     </main>
 
     <footer class="site-footer">
@@ -164,5 +251,6 @@
     </footer>
 
     <script src="script.js"></script>
+    <script src="postal.js"></script>
   </body>
 </html>

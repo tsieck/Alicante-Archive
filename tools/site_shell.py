@@ -46,6 +46,8 @@ def head_links(page, title, description, path=None):
     image, alt = "camp.webp", "Illustration of a mining settlement in the Colorado Rockies."
     if page == "reconstruction":
         image, alt = "model/winter-bend.webp", "3D reconstruction of seven engines stalled at Alicante."
+    elif page == "post-office":
+        image, alt = "postal/loop.webp", "Sketch of the proposed post office inside the Alicante railroad loop, May 1881."
     elif page == "buffehr":
         image, alt = "buffehr/minturn-page.webp", "The Buffehr households on the 1910 census sheet for Minturn, Colorado."
     elif page == "stories" or path in ("articles/beautiful-snow-1884.html",

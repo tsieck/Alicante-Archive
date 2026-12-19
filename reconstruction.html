@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Alicante in the 1880s and the John Reed mine in 1897 · 3D · Alicante Archive</title>
-    <meta name="description" content="Explore Alicante in 3D, compare the town with Jackson’s photograph, see the 1884 storm and step into the John Reed mine yard as it might have looked in 1897.">
+    <meta name="description" content="Explore Alicante in 3D with the 1881 post office sketch and Jackson’s photograph. See the 1884 snowstorm and the John Reed mine yard in 1897.">
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#f7f3e9">
@@ -13,19 +13,20 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alicantearchive.com/reconstruction.html">
     <meta property="og:title" content="Alicante in the 1880s and the John Reed mine in 1897 · 3D · Alicante Archive">
-    <meta property="og:description" content="Explore Alicante in 3D, compare the town with Jackson’s photograph, see the 1884 storm and step into the John Reed mine yard as it might have looked in 1897.">
+    <meta property="og:description" content="Explore Alicante in 3D with the 1881 post office sketch and Jackson’s photograph. See the 1884 snowstorm and the John Reed mine yard in 1897.">
     <meta property="og:image" content="https://alicantearchive.com/assets/model/winter-bend.webp">
     <meta property="og:image:alt" content="3D reconstruction of seven engines stalled at Alicante.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="reconstruction.css?v=1897">
+    <link rel="stylesheet" href="reconstruction.css?v=postal1">
     <script defer src="script.js"></script>
     <script defer src="assets/model/three.min.js"></script>
     <script defer src="assets/model/mine.js"></script>
-    <script defer src="assets/model/valley.js?v=1897"></script>
+    <script defer src="assets/model/post.js"></script>
+    <script defer src="assets/model/valley.js?v=postal1"></script>
     <script defer src="assets/model/train.js"></script>
     <script defer src="assets/model/storm.js"></script>
-    <script defer src="reconstruction.js?v=1897"></script>
+    <script defer src="reconstruction.js?v=postal1"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -109,6 +110,7 @@
               <button data-jump="boarding">Boarding house<span>48 × 20 ft</span></button>
               <button data-jump="bunk">Bunkhouse<span>36 × 16 ft</span></button>
               <button data-jump="shed">Snowshed</button>
+              <button data-jump="post">Post office?</button>
               <button data-jump="buildings">Buildings</button>
               <button data-jump="grades">Two grades</button>
               <button data-jump="ride">Seven engines</button>
@@ -144,17 +146,29 @@
               <input type="range" aria-label="Position along the Rio Grande" min="0" max="1000" value="0">
               <span>First crossing</span>
             </div>
+            <div class="post-key key" hidden></div>
             <button id="expand" title="Expand view" aria-label="Expand view" aria-pressed="false" hidden>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+            </button>
+          </div>
+          <div class="post-study" role="group" aria-label="Explore two views of the proposed post office" hidden>
+            <button data-view="loop" aria-pressed="false">
+              <img src="assets/postal/loop.webp" width="900" height="578" alt="The 1881 diagram shows a house labeled Post Office inside the loop." loading="lazy">
+              <span><small>1881 postal sketch</small>See the loop</span>
+            </button>
+            <button data-view="post" aria-pressed="false">
+              <img src="assets/postal/row.webp" width="708" height="424" alt="Jackson’s view of a tall pale building and its neighbors beyond the snowshed." loading="lazy">
+              <span><small>Jackson photograph</small>See the storefront</span>
             </button>
           </div>
           <div class="stops" role="group" aria-label="Choose a viewpoint" hidden>
             <button data-view="overlook" aria-pressed="true"><span>01</span>Overlook</button>
             <button data-view="shed" aria-pressed="false"><span>02</span>Snowshed</button>
             <button data-view="buildings" aria-pressed="false"><span>03</span>Buildings</button>
-            <button data-view="grades" aria-pressed="false"><span>04</span>Both railroads</button>
-            <button data-view="bend" aria-pressed="false"><span>05</span><b>River bend</b></button>
-            <button data-view="ride" aria-pressed="false" hidden><span>06</span><b>Ride the curve</b></button>
+            <button data-jump="post" aria-pressed="false"><span>04</span>Post office</button>
+            <button data-view="grades" aria-pressed="false"><span>05</span>Both railroads</button>
+            <button data-view="bend" aria-pressed="false"><span>06</span><b>River bend</b></button>
+            <button data-view="ride" aria-pressed="false" hidden><span>07</span><b>Ride the curve</b></button>
           </div>
           <div class="stops mine-stops" role="group" aria-label="Choose a mine viewpoint" hidden>
             <button data-view="mine" aria-pressed="false"><span>01</span>Mine yard</button>
@@ -197,7 +211,15 @@
           </div>
           <div data-note="overlook">
             <h2>From the South Park grade</h2>
-            <p>Look just beyond the end of the snowshed. That little row of buildings is Alicante. A caption in a book from my grandfather’s collection places William Henry Jackson on the higher railway, looking down across the valley. <a href="#evidence">How we placed the town</a></p>
+            <p>Look just beyond the end of the snowshed. That little row of buildings is Alicante. A caption in my grandfather’s book places Jackson on the higher railway. The <a href="#postal-study">1881 postal sketch</a> gives us a second way to find the town.</p>
+          </div>
+          <div data-note="post" hidden>
+            <h2>Which door took the mail?</h2>
+            <p>The pale front with three windows upstairs comes from <a href="photos.html#collection">Jackson’s photograph</a>. We’ve tried the post office here. The sign, mailbags and choice of door are guesses. Choose <strong>See the loop</strong> to find the area suggested by the <a href="post-office.html#records">1881 application</a>.</p>
+          </div>
+          <div data-note="loop" hidden>
+            <h2>On the south bank</h2>
+            <p>Jacob Buffehr’s <a href="post-office.html#records">signed form</a> puts the proposed office at Alicante Railroad Station, south of the Upper Arkansas. The dotted oval marks the group of buildings inside the turn. Its outline is approximate. Choose <strong>See the storefront</strong> for one possible doorway.</p>
           </div>
           <div data-note="shed" hidden>
             <h2>Under the timber roof</h2>
@@ -228,6 +250,19 @@
             <p>William Henry Jackson, 1882–1890. Detail from the family book reproduction. The caption identifies Alicante and the two grades. Denver Public Library Special Collections holds the original photograph. <a href="https://digital.denverlibrary.org/nodes/view/1046160">View WHJ-757</a></p>
           </div>
         </div>
+      </section>
+      <section class="section-inner survey" id="postal-study" aria-labelledby="postal-title">
+        <div>
+          <p class="eyebrow">Alicante · May 27, 1881</p>
+          <h2 id="postal-title">A house drawn in the bend</h2>
+          <p>On the back of <a href="post-office.html#records">Jacob Buffehr’s application</a>, a tiny building sits inside a great sweep of ink. Beneath it are the words “Post Office.” Two chimneys rise from the roof.</p>
+          <p>Jackson’s later photograph shows a row of buildings beyond the snowshed. We used the sketch to place the office within that bend and the photograph to shape the fronts. The drawing is a symbol. The second chimney and the postal fittings appear only in this interpretation.</p>
+          <a class="text-link arrow" href="reconstruction.html?view=loop" id="visit-loop">See the loop in 3D</a>
+        </div>
+        <figure>
+          <a href="assets/postal/alicante-map-1881.jpg"><img src="assets/postal/loop.webp" width="900" height="578" loading="lazy" alt="A building marked Post Office in the crook of a heavy ink line with Scarff’s Camp below."></a>
+          <figcaption>Detail from the 1881 site diagram · <a href="sources.html#postal-records">National Archives, Record Group 28</a>. The 3D town includes the later second railroad. The drawing predates Jackson’s photograph.</figcaption>
+        </figure>
       </section>
       <section class="section-inner survey" id="john-reed" aria-labelledby="reed-title">
         <div>

@@ -58,7 +58,16 @@ def check_reconstruction(documents):
                for u in chapter.links), "Buffehr chapter needs a link to the 1897 mine"
     assert {"jacob", "george", "campbird", "minturn", "sheet-view"} <= chapter.ids, "Missing family records"
     assert "john-reed" in model.ids and "mine-toggle" in model.ids, "Missing 1897 evidence or switch"
-    town = {"overlook", "buildings", "shed", "grades", "bend"}
+    postal = documents[ROOT / "post-office.html"]
+    assert {"records", "move-records", "postal-reader", "climax", "wortman"} <= postal.ids
+    assert "postal-records" in documents[ROOT / "sources.html"].ids
+    assert "postal-study" in model.ids, "Missing map evidence in the town"
+    for name in ("alicante-1881", "alicante-map-1881", "climax-1887", "climax-map-1887"):
+        file = ROOT / "assets" / "postal" / f"{name}.jpg"
+        assert file.read_bytes()[:3] == b"\xff\xd8\xff", file.name
+        assert any(u.path == file.relative_to(ROOT).as_posix() for u in postal.links), file.name
+    assert (ROOT / "assets/postal/postal-records.pdf").read_bytes().startswith(b"%PDF-")
+    town = {"overlook", "buildings", "shed", "grades", "bend", "post", "loop"}
     mine = {"mine", "shaft", "boarding", "bunk", "plan"}
     expected = town | mine | {"ride"}
     assert expected <= model.views, f"Missing viewpoints {expected - model.views}"

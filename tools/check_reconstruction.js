@@ -77,6 +77,48 @@ async page => {
       label,{timeout:2500});
   }
 
+  // A postal study is a pair of town cameras, with both sources in view.
+  url.search = '?view=loop';
+  await page.goto(url.href);
+  await canvas.waitFor({state:'visible',timeout:5000});
+  const checkPost = async (name, winter=false, fallback=false) => {
+    const params = new URL(page.url()).searchParams;
+    if (url.protocol!=='file:' && (params.get('view')!==name || params.has('season')!==winter))
+      throw Error('Incorrect postal URL: '+page.url());
+    for (const selector of ['.post-key', '[data-note='+name+']', '.post-study [data-view='+name+'][aria-pressed=true]'])
+      await page.locator(selector).waitFor({state:'visible',timeout:2500});
+    for (const img of await page.locator('.post-study img').all())
+      await img.evaluate(el=>el.decode());
+    if (fallback) {
+      const still=page.locator('.still');
+      await still.evaluate(el=>el.decode());
+      if (await still.getAttribute('src')!=='assets/model/'+(winter?'winter-':'')+name+'.webp')
+        throw Error('Wrong postal fallback at '+name);
+    } else if (!await canvas.isVisible()) throw Error('Lost postal model at '+name);
+  };
+  await checkPost('loop');
+  await click('[data-view=post]');
+  await checkPost('post');
+  await click('#winter');
+  await click('[data-view=loop]');
+  await checkPost('loop',true);
+  for (const mode of ['compare','photo','model']) {
+    await click('button[data-mode='+mode+']');
+    if (await page.locator('.post-study').isVisible() !== (mode==='model'))
+      throw Error('Postal reference panel in wrong mode');
+  }
+  await click('#mine-toggle');
+  await mineView('mine');
+  await click('#mine-toggle');
+  await checkPost('loop',true);
+  await canvas.dispatchEvent('webglcontextlost',{cancelable:true});
+  for (const winter of [true,false]) {
+    if (!winter) await click('#winter');
+    for (const name of ['post','loop']) {
+      await click('[data-view='+name+']');
+      await checkPost(name,winter,true);
+    }
+  }
   // A direct link should start in 1897 even when the previous tour was snowbound.
   url.search = '?view=mine';
   await page.goto(url.href);
@@ -132,5 +174,5 @@ async page => {
   await mineView('boarding');
   await page.setViewportSize({width:1300,height:900});
   await page.goto(url.href);
-  return 'Camera, seasons, comparison, nine vehicles, all 1897 views in 3D and stills, census controls and mobile mine pins passed.';
+  return 'Camera, seasons, comparison, nine vehicles, post office and mine in 3D and stills, census controls and mobile mine pins passed.';
 }

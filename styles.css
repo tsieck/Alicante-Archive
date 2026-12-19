@@ -155,7 +155,7 @@ summary::-webkit-details-marker { display:none; }
 .pathways a:hover { color:var(--rust); }
 .pathways p { color:var(--muted);font-size:1rem;margin-top:.28rem; }
 .spread,.chronology { border-top:var(--rule);padding-block:var(--space);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:7%; }
-.spread:has(>div:first-child),.chronology { grid-template-columns:1fr 1.2fr; }
+.spread:where(:has(>div:first-child)),.chronology { grid-template-columns:1fr 1.2fr; }
 .spread h2,.chronology h2 { font-size:clamp(2.5rem,4.3vw,4.5rem);line-height:1;letter-spacing:-.045em;margin:.45em 0 .35em; }
 .spread div>p:not(.eyebrow) { font:400 clamp(1.2rem,1.55vw,1.5rem)/1.5 var(--serif);margin-bottom:1.2em;max-width:43ch; }
 .mount { display:block;background:#fffdf5;padding:1.4%;border:var(--rule);transform:rotate(-1.75deg);box-shadow:0 .45rem 1rem #35280e1a;transition:transform .3s;margin-bottom:1.6rem; }

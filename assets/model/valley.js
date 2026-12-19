@@ -70,7 +70,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
   const cube = new T.BoxGeometry();
   const batches = [];
   const lambert = options => new T.MeshLambertMaterial(options);
-  function batch(geometry = cube, material = lambert(), shadow = true) {
+  function batch(geometry = cube, material = lambert(), shadow = true, parent = scene) {
     const items = [];
     batches.push(() => {
       if (!items.length) return;
@@ -81,7 +81,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
       });
       mesh.receiveShadow = true;
       mesh.castShadow = shadow;
-      scene.add(mesh);
+      parent.add(mesh);
       items.length = 0;
     });
     const obj = new T.Object3D();
@@ -207,7 +207,14 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
       tint.lerp(color(0xdab786), ramp(1,0,clearing(x,z))*.96);
       tint.lerp(color(0x77755f), ramp(5,1,abs(z-stream(x))));
       tint.lerp(color(0xd4b78d), ramp(4.4,2,bed[0])*.93);
-      if (mine) {
+      if (!mine) {
+        // An imagined walk from the inner grade to the storefronts. Keep the
+        // full strip between rail and river clear, as it is in Jackson's view.
+        const trackside = abs(z - (4.1 - x*.207)) + noise(x*.62,z*.51)*.9;
+        const entrance = abs(x - .16*z + .6*sin(z*.41)) + noise(x*.91,z*.83)*.6;
+        tint.lerp(color(0x947453),ramp(2.4,.35,trackside)*ramp(-14,-4,x)*ramp(27,17,x));
+        tint.lerp(color(0x886645),ramp(2.2,.36,entrance)*ramp(15,11,z)*ramp(-1,1,z));
+      } else {
         // Wear fans out from the approach, around the shaft and up to each porch.
         const wear = abs(z-4-sin(x*.122)*1.7) + noise(x*.65,z*.65)*.58;
         const road = abs(z-5-7*ramp(-27,-12,x)*ramp(7,-12,x));
@@ -358,6 +365,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
       beam(b(-2.54,4.26),b(2.54,4.26),.35,.37,0x896243);
     }
   }
+  let postal;
   if (mine) {
     railway(siding,0x72dfed,false);
     window.buildReedMine({v, block, timber, shingle, beam, batch, stone, range, pick});
@@ -370,7 +378,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
 
     // Only the front elevations can be read from Jackson. Roof pitches, returns,
     // framing and the colours of the cladding are interpretive.
-    function building(x,z,w,d,h,paint,roof,front=0,turn=0) {
+    function building(x,z,w,d,h,paint,roof,front=0,turn=0,study=false) {
       const y = height(x,z)+.11;
       const trim = color(paint).multiplyScalar(1.19);
       const foundation = 0x514032;
@@ -437,8 +445,27 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
       }
       part(-w*.2,h+rise-.1,-d*.73,.4,2.35,.43,0x764432);
       part(-w*.2,h+rise+1.04,-d*.73,.53,.2,.57,0x593929);
+      if (study) {
+        // The application places the office at the station. Its drawing is
+        // symbolic. Keep our choice of doorway out of the photographic view.
+        postal=window.buildPostalStudy({scene,batch,x,y,z,turn,w,d,ridge:h+rise,winter});
+        for (const s of [-1,1]) {
+          for (const [b,t] of [[1.67,1.62],[4.69,1.83]]) {
+            const a=s*w*(b<3?.29:.28);
+            part(a,b+t/2+.2,.52,1.32,.07,.26,foundation);
+            part(a,b-t/2-.12,.54,1.23,.045,.3,trim);
+          }
+          // Stepped cornice and end brackets visible even from the grade.
+          part(s*(w/2-.16),front-.39,.55,.26,.53,.26,foundation);
+          part(s*(w/2-.16),front-.63,.6,.18,.17,.18,trim);
+        }
+        for (let i=-7;i<=7;i++) part(i*.38,front-.4,.56,.15,.18,.14,trim);
+        part(0,front-.51,.46,w-.34,.075,.18,foundation);
+        part(0,.18,2.03,2.16,.13,.42,0x937053,timber);
+        part(0,.04,2.34,2.27,.15,.34,0x826142,timber);
+      }
     }
-    building(0,0,6.7,10,5.74,0xf2e2b9,0xa0866d,7.37,-.09);
+    building(0,0,6.7,10,5.74,0xf2e2b9,0xa0866d,7.37,-.09,true);
     building(5.51,-.61,4.1,6.8,2.8,0x856047,0x8e7760,0,-.08);
     building(10.81,-3.7,5.15,7.7,3.05,0xe2d7b8,0xaf8f77,4.82,-.08);
     building(15.52,-4.4,4.12,6,2.79,0xc29368,0x816653,4.32,-.09);
@@ -604,7 +631,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
     const train = window.buildSnowboundTrain(scene, grande);
     train.setVisible(true);
     const storm = window.buildStorm(scene,train);
-    return {traces, height, railView:storm.tour, wind:storm.wind};
+    return {traces, height, postal, railView:storm.tour, wind:storm.wind};
   }
-  return { traces, height, railView };
+  return { traces, height, postal, railView };
 };

@@ -10,6 +10,8 @@
     overlook:  { eye: [-23,31,89], centre: [-6,5.85,0], span: 103 },
     shed:      { eye: [8,7.3,30], centre: [-17,2.55,17], span: 29 },
     buildings: { eye: [-3.5,7.3,26], centre: [7,3,-1], span: 34 },
+    post:      { eye: [-6.8,7.55,13.5], centre: [.4,3.92,-1.2], span: 22.6 },
+    loop:      { eye: [-6,142,15], centre: [-6,0,-21], span: 247 },
     grades:    { eye: [6,368,65], centre: [6,0,-4], span: 505 },
     bend:      { eye: [35,50,94], centre: [29,2.65,5], span: 114 },
     mine:      { eye: [14,23,50], centre: [0,3.4,0], span: 67 },
@@ -19,11 +21,12 @@
     plan:      { eye: [0,61,4], centre: [0,0,0], span: 73 },
     jackson:   { eye: [-13.3,46.1,137], centre: [-13.3,10.7,0] }
   };
-  const pins = {shed:[-24,5,19], buildings:[1,7,0], grades:[-15,3.1,-61], ride:[17,3.1,11],
+  const pins = {shed:[-24,5,19], post:[0,7,0], buildings:[16,4,-5], grades:[-15,3.1,-61], ride:[17,3.1,11],
     shaft:[-13,9,0], boarding:[7.8,6,-7], bunk:[16,4,8]};
   const compact = matchMedia('(max-width:620px)');
   const mineViews = new Set(all('.mine-stops [data-view]').map(b=>b.dataset.view));
   const atMine = () => mode==='model' && mineViews.has(current);
+  const atPost = () => mode==='model' && (current==='post' || current==='loop');
   let townState, mineState;
   let mode='model', current='overlook', active=false, tracesOn=false;
   let renderer, scene, camera, orbit, valley, motion, raf;
@@ -77,6 +80,8 @@
     plan:'Overhead study of three building footprints around an imagined mine yard.',
     shed:'A timber portal with angled braces stands over the narrow-gauge line.',
     buildings:'The tall false front has three upstairs windows and a central doorway. Smaller buildings stand to the right.',
+    post:'A possible post office in the tall storefront. Its painted sign, second chimney and parcels are conjectural.',
+    loop:'A dotted oval around the storefronts between the river and the railway marks the approximate area of the proposed post office.',
     bend:'The Rio Grande winds past the row of buildings and back across the river.',
     grades:'Overhead reconstruction with the Rio Grande highlighted in orange inside the wider blue South Park curve.',
     jackson:'Model seen from the approximate viewpoint of the book photograph.'
@@ -175,11 +180,12 @@
     let span;
     if (key==='jackson') span=219.4*width/photoWidth;
     else {
-      const minWidth = {overlook:.6,shed:.78,buildings:.73,grades:.92,bend:.96,
+      const minWidth = {overlook:.6,shed:.78,buildings:.73,post:.66,loop:.93,grades:.92,bend:.96,
         mine:.79,shaft:.63,boarding:.81,bunk:.75,plan:.72}[key];
       span = preset.span * Math.max(minWidth,Math.min(1,width/height/1.79));
       // Keep the roof and railbed together in a very wide window.
-      span = Math.max(span,preset.span*width/height/(key==='grades'||mineViews.has(key)?2.1:2.8));
+      const maxAspect = key==='loop' ? 1.85 : key==='post' || key==='grades' || mineViews.has(key) ? 2.1 : 2.8;
+      span = Math.max(span,preset.span*width/height/maxAspect);
     }
     const distance=eye.distanceTo(centre);
     const fov=360/Math.PI*Math.atan((span*height/width)/(distance*2));
@@ -288,6 +294,12 @@
       valley.wind(windTime,distance,canvas.height / camera.fov);
       if (windy && !motion && !playing) weatherTimer=setTimeout(requestDraw,30);
     }
+    if (valley.postal) {
+      const {office,area}=valley.postal;
+      if (office.visible!==atPost()) renderer.shadowMap.needsUpdate=true;
+      office.visible=atPost();
+      area.visible=atPost() && current==='loop';
+    }
     valley.traces.forEach(trace => {trace.visible=tracesOn && mode==='model';});
     renderer.render(scene,camera);
     const showPins=!motion && (current==='overlook' || current==='mine' || current==='plan') && mode==='model' && !tracesOn;
@@ -297,7 +309,7 @@
     // for any previous pin, including the bunkhouse label below its roof on phones.
     const plan=current==='plan', smallMine=compact.matches && atMine();
     const occupied=[];
-    const buttons=all('[data-jump]');
+    const buttons=all('.pins [data-jump]');
     for (const btn of buttons) {
       const key=btn.dataset.jump;
       btn.hidden=mineViews.has(key)!==atMine() || (key==='ride' && !winter) || (key==='grades' && winter);
@@ -344,9 +356,15 @@
     $('#mine-toggle span').textContent=mine ? 'Town · 1880s' : 'Mine · 1897';
     $('#mine-toggle').title=mine ? 'Return to Alicante in the 1880s' : 'Explore the John Reed mine in 1897';
     stage.classList.toggle('mine',mine);
+    stage.classList.toggle('postal',atPost());
+    stage.toggleAttribute('data-loop',atPost() && current==='loop');
+    $('.post-study').hidden=!atPost();
+    $('.post-key').hidden=!atPost();
+    $('.post-key').textContent=current==='loop'?'Proposed area · approximate':'Possible post office';
+    pressed($('.stops [data-jump=post]'),atPost());
     stage.classList.toggle('plan',mine && current==='plan');
-    $('.exhibit-head .eyebrow').textContent=mine?'Surface buildings · June 1897':showWinter?'Snowbound · 5 a.m.':'Interactive reconstruction';
-    $('#town').textContent=mine?'The John Reed mine':showWinter?'Alicante, March 1884':'Alicante in the 1880s';
+    $('.exhibit-head .eyebrow').textContent=mine?'Surface buildings · June 1897':atPost()?'Alicante · An interpretation':showWinter?'Snowbound · 5 a.m.':'Interactive reconstruction';
+    $('#town').textContent=mine?'The John Reed mine':atPost()?'The post office':showWinter?'Alicante, March 1884':'Alicante in the 1880s';
     stage.classList.toggle('winter',winter);
     $('.conditions').hidden=mode!=='model';
     $('#winter').setAttribute('aria-checked',String(winter));
@@ -399,7 +417,7 @@
       playback(false);
     }
     current=name;
-    setTrace(name==='grades');
+    setTrace(name==='grades' || name==='loop');
     update(!returning);
     rememberView();
   }
@@ -454,6 +472,16 @@
     rememberView();
   }
   $('#mine-toggle').onclick=switchPeriod;
+  $('#visit-loop').onclick=e=>{
+    if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    if (mineViews.has(current)) switchPeriod();
+    mode='model';
+    savedModel=null;
+    changeView('loop');
+    $('.exhibit').scrollIntoView();
+    $('[data-view=loop]').focus({preventScroll:true});
+  };
   $('#visit-mine').onclick=e=>{
     if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
@@ -501,7 +529,7 @@
   };
   for (const b of all('[data-view],[data-jump]')) b.onclick = () => {
     changeView(b.dataset.view || b.dataset.jump);
-    if (b.dataset.jump) (current==='ride'?play:canvas).focus({preventScroll:true});
+    if (b.closest('.pins')) (current==='ride'?play:canvas).focus({preventScroll:true});
   };
   for (const b of all('[data-zoom]')) b.onclick = () => zoom(Number(b.dataset.zoom));
   $('#trace').onclick=()=>setTrace(!tracesOn);
@@ -532,7 +560,7 @@
   });
 
   measure();
-  setTrace(current==='grades');
+  setTrace(current==='grades' || current==='loop');
   $('.view-modes').hidden=false;
   try {
     active=setup();
