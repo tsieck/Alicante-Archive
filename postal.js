@@ -6,6 +6,8 @@
   const image = stage.querySelector('img');
   const zoomIn = reader.querySelector('#scan-in');
   const zoomOut = reader.querySelector('#scan-out');
+  const mark = reader.querySelector('#mark-order');
+  const highlight = reader.querySelector('.order-highlight');
   let sheet, reverse, width, height, scale, drag;
 
   function fit() {
@@ -36,36 +38,58 @@
     sheet = link;
     reverse = otherSide;
     const plate = link.querySelector('img');
-    width = Number(plate.getAttribute('width'));
-    height = Number(plate.getAttribute('height'));
+    // A bulletin preview is a small clipping. Only load the full page on demand.
+    [width, height] = link.dataset.page ? link.dataset.page.split(' ').map(Number)
+      : [Number(plate.getAttribute('width')), Number(plate.getAttribute('height'))];
+    reader.querySelector('#turn-sheet').hidden = !reverse;
+    // The highlight follows the bulletin as it scales. The source file stays unmarked.
+    mark.hidden = !link.dataset.window;
+    highlight.hidden = mark.hidden;
+    if (!mark.hidden) {
+      const [x, y, w, h] = link.dataset.window.split(' ').map(Number);
+      highlight.style.left = x / width * 100 + '%';
+      highlight.style.top = y / height * 100 + '%';
+      highlight.style.width = w / width * 100 + '%';
+      highlight.style.height = h / height * 100 + '%';
+      mark.setAttribute('aria-pressed', 'true');
+    }
     image.alt = plate.alt;
     image.src = link.href;
     reader.querySelector('#scan-title').textContent = link.dataset.title;
     reader.querySelector('#original-scan').href = link.href;
     if (!reader.open) reader.showModal();
-    show(fit(), width / 2, height / 2);
+    if (sheet.dataset.window) detail();
+    else show(fit(), width / 2, height / 2);
   }
 
-  for (const plate of document.querySelectorAll('a.scan')) {
+  for (const plate of document.querySelectorAll('a.scan, a.order-page')) {
     const captionLink = plate.closest('figure')?.querySelector('figcaption > a');
     for (const link of [plate, captionLink].filter(Boolean)) {
+      if (link.href !== plate.href) continue;
       link.setAttribute('aria-haspopup', 'dialog');
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        turn(plate, document.getElementById(plate.dataset.reverse));
+        turn(plate, plate.dataset.reverse && document.getElementById(plate.dataset.reverse));
       });
     }
   }
   reader.querySelector('#scan-close').addEventListener('click', () => reader.close());
   reader.querySelector('#turn-sheet').addEventListener('click', () => turn(reverse, sheet));
-  reader.querySelector('#fit-scan').addEventListener('click', () => show(fit(), width / 2, height / 2));
-  reader.querySelector('#scan-detail').addEventListener('click', () => {
-    const style = getComputedStyle(sheet);
-    const [x, y, w, h] = ['--x', '--y', '--w', '--h'].map(key => Number(style.getPropertyValue(key)));
-    // Keep the handwriting readable on narrow phones. Longer lines may pan.
-    show(Math.max(.45, Math.min(stage.clientWidth / w, stage.clientHeight / h)), x + w / 2, y + h / 2);
+  mark.addEventListener('click', () => {
+    highlight.hidden = !highlight.hidden;
+    mark.setAttribute('aria-pressed', String(!highlight.hidden));
   });
+  reader.querySelector('#fit-scan').addEventListener('click', () => show(fit(), width / 2, height / 2));
+  function detail() {
+    const style = getComputedStyle(sheet);
+    const [x, y, w, h] = sheet.dataset.window ? sheet.dataset.window.split(' ').map(Number)
+      : ['--x', '--y', '--w', '--h'].map(key => Number(style.getPropertyValue(key)));
+    // Keep the handwriting readable on narrow phones. Longer lines may pan.
+    const size = Math.min(stage.clientWidth / w, stage.clientHeight / h);
+    show(sheet.dataset.window ? Math.min(1.15, size * .9) : Math.max(.45, size), x + w / 2, y + h / 2);
+  }
+  reader.querySelector('#scan-detail').addEventListener('click', detail);
   zoomIn.addEventListener('click', () => zoom(1.5));
   zoomOut.addEventListener('click', () => zoom(1 / 1.5));
   window.addEventListener('resize', () => { if (reader.open) show(fit(), width / 2, height / 2); });

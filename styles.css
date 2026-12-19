@@ -149,6 +149,11 @@ summary::-webkit-details-marker { display:none; }
 .cut.picks { background-position:100% 0; }
 .cut.atlas { background-position:50% 100%; }
 .cut.mail { background-position:0 100%; }
+.mail-note { display:flex;align-items:center;justify-content:center;gap:clamp(1rem,3vw,3rem);padding-block:2rem;border-top:var(--rule); }
+.mail-note .cut { flex:none;width:clamp(4rem,9vw,7.5rem); }
+.mail-note h2 { font-size:clamp(1.6rem,2.35vw,2.35rem); }
+.mail-note p { max-width:70ch;margin-top:.5em;color:var(--muted); }
+@media(max-width:520px) { .mail-note .cut { display:none; } }
 .cut.lamp { background-position:100% 100%; }
 .pathways .cut { margin:0 auto 1.15rem;transition:transform .45s cubic-bezier(.15,.74,.31,1); }
 .pathways a:hover .cut { transform:translateY(-5px) rotate(-2deg); }

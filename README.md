@@ -35,6 +35,8 @@ The [Buffehr chapter](buffehr.html) follows postmaster Jacob Buffehr and mail me
 
 The [two postal applications and their maps](post-office.html#records) are local facsimiles of the [National Archives, RG 28, M1126, roll 76](https://catalog.archives.gov/id/68246447). The four JPEGs in `assets/postal/` retain the original scan dimensions. Catalog pages 942 and 943 (files 0946 and 0947) show Alicante in 1881. Pages 930 and 931 (files 0934 and 0935) show Climax in 1887. CSS coordinates in `postal.css` select details from those scans and feed the zoomable reader. The five-page PDF pairs a guide with the full sheets. The 1899 Wortman attachment is still unlocated.
 
+The [three closure notices](post-office.html#robinson) come from the [Post Office Department bulletins](sources.html#postal-closure), issues 5525 (p. 1), 9428 (p. 1) and 20494 (p. 10). Each small `order-YEAR.png` opens the corresponding `bulletin-YEAR.webp` in the reader. The full-page width and height in `data-page` and the highlighted rectangle in `data-window` (left, top, width, height) are in pixels of the WebP. The highlight is a removable overlay. The list shows the effective dates of the closures. Dates under the clippings refer to publication.
+
 Newsreader and Source Sans 3 are served locally with their SIL Open Font Licenses in [assets/fonts](assets/fonts).
 
 ## Interactive reconstruction

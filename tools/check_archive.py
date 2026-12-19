@@ -59,8 +59,14 @@ def check_reconstruction(documents):
     assert {"jacob", "george", "campbird", "minturn", "sheet-view"} <= chapter.ids, "Missing family records"
     assert "john-reed" in model.ids and "mine-toggle" in model.ids, "Missing 1897 evidence or switch"
     postal = documents[ROOT / "post-office.html"]
-    assert {"records", "move-records", "postal-reader", "climax", "wortman"} <= postal.ids
-    assert "postal-records" in documents[ROOT / "sources.html"].ids
+    assert {"records", "move-records", "postal-reader", "climax", "wortman", "robinson", "postmarks"} <= postal.ids
+    assert {"postal-records", "postal-closure", "postmark-sources"} <= documents[ROOT / "sources.html"].ids
+    for year in (1898, 1911, 1965):
+        for name, signature in ((f"order-{year}.png", b"\x89PNG"), (f"bulletin-{year}.webp", b"WEBP")):
+            file = ROOT / "assets" / "postal" / name
+            with file.open("rb") as image:
+                assert signature in image.read(12), file.name
+            assert any(u.path == file.relative_to(ROOT).as_posix() for u in postal.links), file.name
     assert "postal-study" in model.ids, "Missing map evidence in the town"
     for name in ("alicante-1881", "alicante-map-1881", "climax-1887", "climax-map-1887"):
         file = ROOT / "assets" / "postal" / f"{name}.jpg"
