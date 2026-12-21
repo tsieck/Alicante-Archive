@@ -131,6 +131,15 @@ def footer(page):
     </footer>'''
 
 
+ANALYTICS_SNIPPET = """    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "66a7ea23546346b5a11ef4484f772ff7"}'></script><!-- End Cloudflare Web Analytics -->"""
+
+
+def with_analytics(html):
+    if "<!-- Cloudflare Web Analytics -->" in html:
+        return html
+    return html.replace("  </body>", ANALYTICS_SNIPPET + "\n  </body>", 1)
+
+
 def refresh(path):
     page = path.stem
     text = path.read_text()
@@ -143,7 +152,7 @@ def refresh(path):
     text = re.sub(r'\n\n    <footer class="site-footer".*?</footer>', '', text, flags=re.S)
     text = text.replace('    </main>', '    </main>\n\n' + footer(page), 1)
     text = re.sub(r'<main(?! id=)', '<main id="main"', text, count=1)
-    path.write_text(text)
+    path.write_text(with_analytics(text))
 
 
 if __name__ == "__main__":

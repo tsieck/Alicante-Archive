@@ -4,7 +4,7 @@ import re
 from html import escape
 from pathlib import Path
 
-from site_shell import footer, head_links, header, write_sitemap
+from site_shell import footer, head_links, header, ANALYTICS_SNIPPET, write_sitemap
 
 ROOT = Path(__file__).resolve().parents[1]
 ARTICLES_JS = ROOT / "assets" / "articles.js"
@@ -288,6 +288,7 @@ def page(articles, position):
 {footer("articles")}
 
     <script src="../script.js"></script>
+{ANALYTICS_SNIPPET}
   </body>
 </html>
 """
