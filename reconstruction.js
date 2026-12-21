@@ -14,25 +14,29 @@
     loop:      { eye: [-6,142,15], centre: [-6,0,-21], span: 247 },
     grades:    { eye: [6,368,65], centre: [6,0,-4], span: 505 },
     bend:      { eye: [35,50,94], centre: [29,2.65,5], span: 114 },
-    mine:      { eye: [14,23,50], centre: [0,3.4,0], span: 67 },
-    shaft:     { eye: [8.4,9.4,25], centre: [-12,5.6,-1], span: 43 },
-    boarding:  { eye: [-3,6.2,11], centre: [5.6,3.2,-8.4], span: 28 },
-    bunk:      { eye: [1,4.8,20.4], centre: [15.6,1.85,7.9], span: 19.6 },
-    plan:      { eye: [0,61,4], centre: [0,0,0], span: 73 },
+    cabin:     { eye: [-9.6,6.2,16.9], centre: [-2.7,1.85,-1], span: 23.3 },
+    mine:      { eye: [164,58,129], centre: [102,13,56], span: 158 },
+    shaft:     { eye: [117,26,87], centre: [142,20.2,70], span: 50 },
+    boarding:  { eye: [-151,-9.8,-49], centre: [-144,-12.8,-70], span: 29 },
+    bunk:      { eye: [105.4,20.8,100.5], centre: [120,17.85,88], span: 20.5 },
+    plan:      { eye: [0,382,24], centre: [0,0,0], span: 610 },
     jackson:   { eye: [-13.3,46.1,137], centre: [-13.3,10.7,0] }
   };
   const pins = {shed:[-24,5,19], post:[0,7,0], buildings:[16,4,-5], grades:[-15,3.1,-61], ride:[17,3.1,11],
-    shaft:[-13,9,0], boarding:[7.8,6,-7], bunk:[16,4,8]};
+    shaft:[144,25,70], boarding:[-144,-9,-70], bunk:[120,20,88]};
   const compact = matchMedia('(max-width:620px)');
   const mineViews = new Set(all('.mine-stops [data-view]').map(b=>b.dataset.view));
-  const atMine = () => mode==='model' && mineViews.has(current);
+  const period = () => current==='cabin' ? 'cabin' : mineViews.has(current) ? 'mine' : 'town';
+  const surveyScene = () => mode==='model' && period()!=='town';
+  const atMine = () => mode==='model' && period()==='mine';
   const atPost = () => mode==='model' && (current==='post' || current==='loop');
-  let townState, mineState;
+  const savedPeriods = new Map();
   let mode='model', current='overlook', active=false, tracesOn=false;
   let renderer, scene, camera, orbit, valley, motion, raf;
   let width, height, photoWidth, savedModel;
   const worlds = new Map();
   const params=new URLSearchParams(location.search);
+  let evidence=params.get('evidence')==='1';
   let winter=params.get('season')==='winter', moving=!reduced.matches;
   let windTime=0, windTick, weatherTimer, onScreen=true;
   const play = $('#play'), scrub = $('.ride input');
@@ -73,11 +77,12 @@
   const selected = () => mode==='model' ? current : 'jackson';
   const descriptions={
     overlook:still.alt,
-    mine:'The shaft house stands to the left, with the two-story boarding house behind and a smaller bunkhouse to the right.',
+    cabin:'A possible log cabin beside a timbered tunnel entrance near the south boundary of the Alicante Lode.',
+    mine:'Looking downslope past the shaft house and bunkhouse toward a more distant boarding house on the mill site.',
     shaft:'A timber shaft house with a stack and a track leading from the large doors.',
     boarding:'Two rows of windows face the yard above a wooden porch.',
     bunk:'A narrow bunkhouse with a low roof, small windows and a stove pipe.',
-    plan:'Overhead study of three building footprints around an imagined mine yard.',
+    plan:'Overhead view of the boarding house to the northwest of the shaft house with a possible bunkhouse nearby.',
     shed:'A timber portal with angled braces stands over the narrow-gauge line.',
     buildings:'The tall false front has three upstairs windows and a central doorway. Smaller buildings stand to the right.',
     post:'A possible post office in the tall storefront. Its painted sign, second chimney and parcels are conjectural.',
@@ -89,7 +94,7 @@
   const requested=params.get('view') || (winter ? 'bend' : 'overlook');
   if (all('.view-modes button[data-mode]').some(b=>b.dataset.mode===requested)) mode=requested;
   if (all('[data-view]').some(b=>b.dataset.view===requested)) current=requested;
-  if (atMine() && winter) {
+  if (surveyScene() && winter) {
     winter=false;
     rememberView();
   }
@@ -101,6 +106,8 @@
     else url.searchParams.set('view',view);
     if (winter) url.searchParams.set('season','winter');
     else url.searchParams.delete('season');
+    if (evidence) url.searchParams.set('evidence','1');
+    else url.searchParams.delete('evidence');
     url.hash='';
     history.replaceState(null,'',url);
   }
@@ -135,8 +142,8 @@
   }
   // Lazy scenes share one camera. Jackson comparisons always use the earlier town.
   function loadWorld() {
-    const mine=atMine();
-    const key=mine ? 'mine' : winter ? 'winter' : 'town';
+    const mine=surveyScene();
+    const key=mine ? period() : winter ? 'winter' : 'town';
     if (!worlds.has(key)) {
       const T=THREE;
       const world=new T.Scene();
@@ -150,11 +157,15 @@
       sun.castShadow=true;
       sun.shadow.mapSize.setScalar(width<640 || winter || mine ? 2048 : 4096);
       Object.assign(sun.shadow.camera,{left:-121,right:121,top:111,bottom:-111,near:1,far:356});
-      if (mine) Object.assign(sun.shadow.camera,{left:-58,right:58,top:58,bottom:-58});
+      if (key==='cabin') Object.assign(sun.shadow.camera,{left:-44,right:44,top:44,bottom:-44});
+      if (key==='mine') {
+        sun.position.multiplyScalar(3);
+        Object.assign(sun.shadow.camera,{left:-212,right:212,top:203,bottom:-203,far:720});
+      }
       sun.shadow.normalBias=.035;
       sun.shadow.bias=-.00013;
       world.add(sun);
-      worlds.set(key,{scene:world,valley:window.buildValley(world,winter,mine)});
+      worlds.set(key,{scene:world,valley:window.buildValley(world,winter,mine,key==='cabin')});
       renderer.shadowMap.needsUpdate=true;
     }
     ({scene,valley}=worlds.get(key));
@@ -181,10 +192,10 @@
     if (key==='jackson') span=219.4*width/photoWidth;
     else {
       const minWidth = {overlook:.6,shed:.78,buildings:.73,post:.66,loop:.93,grades:.92,bend:.96,
-        mine:.79,shaft:.63,boarding:.81,bunk:.75,plan:.72}[key];
+        mine:.97,shaft:.69,boarding:.81,bunk:.75,plan:.75,cabin:.88}[key];
       span = preset.span * Math.max(minWidth,Math.min(1,width/height/1.79));
       // Keep the roof and railbed together in a very wide window.
-      const maxAspect = key==='loop' ? 1.85 : key==='post' || key==='grades' || mineViews.has(key) ? 2.1 : 2.8;
+      const maxAspect = key==='loop' ? 1.85 : key==='post' || key==='grades' || surveyScene() ? 2.1 : 2.8;
       span = Math.max(span,preset.span*width/height/maxAspect);
     }
     const distance=eye.distanceTo(centre);
@@ -259,6 +270,8 @@
       const progress = time ? Math.min(1,Math.max(0,(now-start)/time)) : 1;
       const t=progress*progress*(3-2*progress);
       camera.position.lerpVectors(eye,next.eye,t);
+      // Lift the camera clear of the slope when crossing to the other site.
+      if (atMine() && time) camera.position.y+=Math.min(65,eye.distanceTo(next.eye)*.18)*4*t*(1-t);
       orbit.target.lerpVectors(centre,next.centre,t);
       camera.fov=fov+(next.fov-fov)*t;
       orbit.minDistance=.1;
@@ -285,7 +298,7 @@
     const distance=selected()==='ride' ? 10 : camera.position.distanceTo(orbit.target);
     const fade=Math.min(1,97/distance);
     scene.fog.density=winter ? (selected()==='ride' ? .018 : .0061*fade)
-      : (selected()==='ride' ? .004 : .0030*fade);
+      : (selected()==='ride' ? .004 : atMine() ? .00155*fade : .0030*fade);
     clearTimeout(weatherTimer);
     if (winter) {
       const windy=moving && onScreen && !document.hidden && mode==='model';
@@ -302,12 +315,13 @@
     }
     valley.traces.forEach(trace => {trace.visible=tracesOn && mode==='model';});
     renderer.render(scene,camera);
-    const showPins=!motion && (current==='overlook' || current==='mine' || current==='plan') && mode==='model' && !tracesOn;
+    projectEvidence();
+    const showPins=!motion && !evidence && (current==='overlook' || current==='mine' || current==='plan') && mode==='model' && !tracesOn;
     $('.pins').hidden=!showPins;
     if (!showPins) return;
     // Lay out the projected labels together. Reserve room for the toolbar and
     // for any previous pin, including the bunkhouse label below its roof on phones.
-    const plan=current==='plan', smallMine=compact.matches && atMine();
+    const smallMine=compact.matches && atMine();
     const occupied=[];
     const buttons=all('.pins [data-jump]');
     for (const btn of buttons) {
@@ -316,14 +330,25 @@
     }
     const positions=buttons.filter(btn=>!btn.hidden).map(btn=>{
       const point=new THREE.Vector3(...pins[btn.dataset.jump]).project(camera);
-      const x=(point.x+1)*.5*width, y=(1-point.y)*.5*height;
-      const below=smallMine && !plan && btn.dataset.jump==='bunk';
-      const top=plan ? y-btn.offsetHeight/2 : below ? y : y-btn.offsetHeight-34;
-      const bottom=plan ? y+btn.offsetHeight/2 : below ? y+24+btn.offsetHeight : y;
+      let x=(point.x+1)*.5*width;
+      const y=(1-point.y)*.5*height;
+      const below=(btn.dataset.jump==='bunk' && (compact.matches || current==='plan')) ||
+        (btn.dataset.jump==='boarding' && y<btn.offsetHeight+39);
+      btn.classList.toggle('below',below);
+      const leader=Math.max(10,Math.min(24,height-y-btn.offsetHeight-9));
+      if (below) btn.style.setProperty('--pin-distance',leader+'px');
+      const top=below ? y : y-btn.offsetHeight-34;
+      const bottom=below ? y+leader+btn.offsetHeight : y;
+      if (atMine() && x>=0 && x<=width) {
+        const edge=bottom>height-62 ? 71 : 3;
+        const centered=Math.max(btn.offsetWidth/2+3,Math.min(width-btn.offsetWidth/2-edge,x));
+        btn.style.setProperty('--shift',(x-centered)+'px');
+        x=centered;
+      }
       const left=x-btn.offsetWidth/2, right=x+btn.offsetWidth/2;
       const hidden=point.z>1 || point.z< -1 || top<4 || bottom>height-7 || left<2 || right>width-2 ||
         (right>width-(smallMine?151:66) && top<(smallMine?60:159)) ||
-        (left<(atMine()?161:345) && top<(atMine()?60:109)) ||
+        (!atMine() && left<205 && top<109) ||
         (right>width-68 && bottom>height-62) ||
         occupied.some(p=>left<p.right+6 && right>p.left-6 && top<p.bottom+4 && bottom>p.top-4);
       if (!hidden) occupied.push({left,right,top,bottom});
@@ -331,10 +356,9 @@
     });
     for (const {btn,x,y,hidden} of positions) {
       btn.hidden=hidden;
-      if (!hidden) {
-        btn.style.left=x+'px';
-        btn.style.top=y+'px';
-      }
+      // Keep a current projection even when a label yields to a nearer pin.
+      btn.style.left=x+'px';
+      btn.style.top=y+'px';
     }
   }
   function setTrace(on) {
@@ -343,6 +367,111 @@
     $('.trace-key').hidden=!on;
     requestDraw();
   }
+  // The three numbered markers point to specific details, not to the
+  // evidentiary status of a whole building. Stills retain the reading key.
+  const notes = {
+    cabin: [
+      ['The survey labels a cabin.',[0,2,1]],
+      ['Distance to the tunnel mouth.',[-6.9,1.8,-3.85]],
+      ['Log walls and iron stovepipe.',[-1.24,5.38,-1.62]]],
+    mine: [
+      ['The shaft house measured 60 × 30 ft.',pins.shaft],
+      ['About 1,050 ft to the boarding house.',pins.boarding],
+      ['The bunkhouse location.',pins.bunk]],
+    shaft: [
+      ['The shaft house footprint.',[144,16.3,74.4]],
+      ['The angle of the long wall.',[151,21.6,76]],
+      ['The ore cars and short track.',[132,17.4,72.6]]],
+    boarding: [
+      ['Two stories, 48 × 20 ft.',[-144,-11.5,-67]],
+      ['The roof pitch.',[-140,-9.5,-69]],
+      ['The front porch.',[-148,-14,-67]]],
+    bunk: [
+      ['The 36 × 16 ft footprint.',[117.5,16.3,84]],
+      ['The height of the walls.',[119,19.4,93]],
+      ['Its location and doorway.',[117.35,17.4,88]]],
+    post: [
+      ['Three upper windows in Jackson’s view.',[0,4.8,.45]],
+      ['The height of the false front.',[2.8,7.3,.4]],
+      ['Mail through this doorway.',[0,1.4,.6]]],
+    loop: [
+      ['An office inside the loop.',[1,2,0]],
+      ['The river’s course.',[-28,0,-29]],
+      ['The exact doorway.']],
+    grades: [
+      ['Two nested railroad curves.',[144,18,-35]],
+      ['Spacing between grades.',[43,10,-82]],
+      ['The bridge timbers.',[82,1,-28]]],
+    shed: [
+      ['The timber snowshed.',[-17,4.5,17]],
+      ['The height of the opening.',[-13,2.3,17]],
+      ['The framing inside.']],
+    town: [
+      ['The false front and its windows.',[0,5,.5]],
+      ['Distances between buildings.',[9,2,-3.1]],
+      ['Wall colors and hidden rooms.',[16,3,-5]]],
+    storm: [
+      ['Seven locomotives and two coaches.',[16,3,11]],
+      ['Length of the train.',[50,3,3]],
+      ['The stopping point and snow cover.',[-8,1,16]]],
+    ride: [['The Rio Grande curve.'],['Track position and slope.'],['Speed and viewpoint.']]
+  };
+  const badges=all('.evidence-marks span');
+  let viewNotes=[];
+  function evidenceUI() {
+    const visible=evidence && mode==='model';
+    pressed($('#show-evidence'),evidence);
+    $('#evidence-key').hidden=!visible;
+    $('.evidence-marks').hidden=true;
+    if (!visible) return;
+    const key = winter && ['overlook','bend','ride'].includes(current) ? 'storm' :
+      current==='plan' ? 'mine' : current==='bend' ? 'grades' : current;
+    viewNotes=notes[key] || notes.town;
+    all('.evidence-key span').forEach((el,i)=>el.textContent=viewNotes[i][0]);
+  }
+  function projectEvidence() {
+    const layer=$('.evidence-marks');
+    layer.hidden=!evidence || !!motion || mode!=='model' || current==='ride';
+    if (layer.hidden) return;
+    const shown=[];
+    const baseline=$('.baseline');
+    baseline.hidden=true;
+    badges.forEach((el,i)=>{
+      const pos=viewNotes[i][1];
+      el.hidden=true;
+      if (!pos) return;
+      const point=new THREE.Vector3(...pos).project(camera);
+      const x=(point.x+1)*.5*width, y=(1-point.y)*.5*height;
+      if (Math.abs(point.z)>1 || x<16 || x>width-16 || y<16 || y>height-16) return;
+      // Keep the number legible where two features nearly coincide on a phone.
+      const offset = [0,34,-34,68,-68].find(d=>y+d>=16 && y+d<=height-16 &&
+        !shown.some(p=>Math.hypot(x-p.x,y+d-p.y)<32));
+      if (offset===undefined) return;
+      el.hidden=false;
+      el.style.left=x+'px';
+      el.style.top=(y+offset)+'px';
+      el.style.setProperty('--leader',Math.abs(offset)+'px');
+      el.classList.toggle('raised',offset<0);
+      shown.push({i,x,y:y+offset});
+    });
+    if (current==='plan' && shown[0]?.i===0 && shown[1]?.i===1) {
+      const [a,b]=shown;
+      const dx=a.x-b.x, dy=a.y-b.y;
+      const length=Math.hypot(dx,dy);
+      if (length<130) return;
+      baseline.hidden=false;
+      baseline.style.left=(a.x+b.x-length)/2+'px';
+      baseline.style.top=(a.y+b.y)/2+'px';
+      baseline.style.width=length+'px';
+      baseline.style.setProperty('--bearing',Math.atan2(dy,dx)+'rad');
+    }
+  }
+  $('#show-evidence').onclick=()=>{
+    evidence=!evidence;
+    evidenceUI();
+    requestDraw();
+    rememberView();
+  };
   function weatherUI() {
     const weatherButton=$('#weather-motion');
     const label=moving?'Pause weather':'Animate weather';
@@ -351,10 +480,10 @@
     weatherButton.title=label;
     weatherButton.querySelector('path').setAttribute('d',moving?'M8 5v14M16 5v14':'M6 5v14l12-7Z');
     const showWinter=winter && mode!=='photo';
-    const mine=atMine();
-    $('#winter').hidden=$('#trace').hidden=mine;
-    $('#mine-toggle span').textContent=mine ? 'Town · 1880s' : 'Mine · 1897';
-    $('#mine-toggle').title=mine ? 'Return to Alicante in the 1880s' : 'Explore the John Reed mine in 1897';
+    const mine=atMine(), cabin=surveyScene() && !mine;
+    $('#winter').hidden=$('#trace').hidden=surveyScene();
+    $('.periods').hidden=mode!=='model';
+    for (const b of all('[data-period]')) pressed(b,period()===b.dataset.period);
     stage.classList.toggle('mine',mine);
     stage.classList.toggle('postal',atPost());
     stage.toggleAttribute('data-loop',atPost() && current==='loop');
@@ -363,8 +492,8 @@
     $('.post-key').textContent=current==='loop'?'Proposed area · approximate':'Possible post office';
     pressed($('.stops [data-jump=post]'),atPost());
     stage.classList.toggle('plan',mine && current==='plan');
-    $('.exhibit-head .eyebrow').textContent=mine?'Surface buildings · June 1897':atPost()?'Alicante · An interpretation':showWinter?'Snowbound · 5 a.m.':'Interactive reconstruction';
-    $('#town').textContent=mine?'The John Reed mine':atPost()?'The post office':showWinter?'Alicante, March 1884':'Alicante in the 1880s';
+    $('.exhibit-head .eyebrow').textContent=cabin?'Alicante Lode · May 1880':mine?'Surface buildings · June 1897':atPost()?'Alicante · An interpretation':showWinter?'Snowbound · 5 a.m.':'Interactive reconstruction';
+    $('#town').textContent=cabin?'The cabin by the tunnel':mine?'The John Reed mine':atPost()?'The post office':showWinter?'Alicante, March 1884':'Alicante in the 1880s';
     stage.classList.toggle('winter',winter);
     $('.conditions').hidden=mode!=='model';
     $('#winter').setAttribute('aria-checked',String(winter));
@@ -375,6 +504,7 @@
     const noteKey=mode!=='model' ? mode : winter && current==='ride' ? 'train'
       : winter && ['overlook','bend'].includes(current) ? 'winter' : current;
     for (const note of all('[data-note]')) note.hidden=note.dataset.note!==noteKey;
+    evidenceUI();
   }
   function update(animate=false) {
     if (active) {
@@ -389,14 +519,14 @@
     if (!onRail) playback(false);
     $('.viewer-tools').hidden=!active || mode!=='model' || onRail;
     $('.ride').hidden=!onRail;
-    $('[data-view=ride]').hidden=!active || atMine();
+    $('[data-view=ride]').hidden=!active || surveyScene();
     $('.plate-mask').hidden=mode==='model';
     $('.curtain').hidden=mode!=='compare';
-    $('.stops').hidden=mode!=='model' || atMine();
+    $('.stops').hidden=mode!=='model' || surveyScene();
     $('.mine-stops').hidden=!atMine();
-    canvas.setAttribute('aria-label','3D model of '+(atMine()?'the John Reed mine':'Alicante')+
+    canvas.setAttribute('aria-label','3D model of '+(atMine()?'the John Reed mine':surveyScene()?'the Alicante Lode cabin':'Alicante')+
       '. Drag or use the arrow keys to orbit, plus and minus to zoom, Home to reset.');
-    $('#model-label').textContent=mineViews.has(current) ? (active?'3D mine':'Mine views') : (active?'3D model':'Model views');
+    $('#model-label').textContent=period()==='mine' ? (active?'3D mine':'Mine views') : (active?'3D model':'Model views');
     $('#expand').hidden=mode!=='model';
     canvas.hidden=!active || mode==='photo';
     canvas.tabIndex=mode==='model' && !onRail ? 0 : -1;
@@ -452,14 +582,13 @@
     return {eye:camera.position.clone(),centre:orbit.target.clone(),
       min:orbit.minDistance,max:orbit.maxDistance};
   }
-  function switchPeriod() {
-    const leaving=atMine();
+  function switchPeriod(destination) {
+    if (destination===period() && mode==='model') return;
     const state={current,winter,tracesOn,progress,pose:mode==='model' ? savePose() : savedModel};
-    if (mineViews.has(current)) mineState=state;
-    else townState=state;
-    const next=leaving ? townState : mineState;
+    savedPeriods.set(period(),state);
+    const next=savedPeriods.get(destination);
     mode='model';
-    current=next?.current || (leaving?'overlook':'mine');
+    current=next?.current || (destination==='town'?'overlook':destination);
     if (!active && current==='ride') current='overlook';
     savedModel=next?.pose;
     winter=!!next?.winter;
@@ -471,23 +600,23 @@
     update();
     rememberView();
   }
-  $('#mine-toggle').onclick=switchPeriod;
+  for (const b of all('[data-period]')) b.onclick=()=>switchPeriod(b.dataset.period);
   $('#visit-loop').onclick=e=>{
     if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    if (mineViews.has(current)) switchPeriod();
+    if (period()!=='town') switchPeriod('town');
     mode='model';
     savedModel=null;
     changeView('loop');
     $('.exhibit').scrollIntoView();
     $('[data-view=loop]').focus({preventScroll:true});
   };
-  $('#visit-mine').onclick=e=>{
+  for (const key of ['mine','cabin']) $('#visit-'+key).onclick=e=>{
     if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    if (!atMine()) switchPeriod();
+    switchPeriod(key);
     $('.exhibit').scrollIntoView();
-    $('#mine-toggle').focus({preventScroll:true});
+    $('[data-period='+key+']').focus({preventScroll:true});
   };
   $('#winter').onclick=() => {
     winter=!winter;
@@ -527,7 +656,7 @@
     update();
     rememberView();
   };
-  for (const b of all('[data-view],[data-jump]')) b.onclick = () => {
+  for (const b of all('[data-view]:not([data-period]),[data-jump]')) b.onclick = () => {
     changeView(b.dataset.view || b.dataset.jump);
     if (b.closest('.pins')) (current==='ride'?play:canvas).focus({preventScroll:true});
   };

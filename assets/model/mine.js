@@ -1,7 +1,11 @@
-/* John Reed, June 1897. Schwarz (Mine Report 288, p. 6) gives three
-   footprints and the boarding house story count. The millwork, rooflines,
-   boiler stack, loading gear, distances and orientations are interpretations.
-   The yard uses local metres, with +Z toward the south. */
+/* Local metres, +X east, +Z south. On survey 11682 A & B the line between
+   building symbols is about 2.13 times the 492 ft south boundary of the
+   mill site. Resolve that line into ~288 m west and ~140 m north. Heights,
+   architecture, building angles and the bunkhouse position are interpretive.
+   Schwarz (report 288 p. 6) supplies the footprints and story count. */
+window.reedSites = {
+  shaft: [144,16,70], boarding: [-144,-16,-70], bunk: [120,16,88]
+};
 window.buildReedMine = function ({v, block, timber, shingle, beam, batch, stone, range, pick}) {
   const ft = .3048;
   const iron=0x383c3a, black=0x292a25, oak=0x826044, pine=0x976f4c, sash=0xe4d3aa;
@@ -10,9 +14,9 @@ window.buildReedMine = function ({v, block, timber, shingle, beam, batch, stone,
 
   // Build each shell in local axes. For the boarding house the long wall
   // faces the yard, so its windows and porch run along the eaves.
-  function shell(x,z,width,length,h,paint,roof,angle) {
+  function shell([x,y0,z],width,length,h,paint,roof,angle) {
     const w=width*ft, d=length*ft, a=w/2, b=d/2;
-    const point=(i,y,j)=>v(x+i*Math.cos(angle)+j*Math.sin(angle),y,z-i*Math.sin(angle)+j*Math.cos(angle));
+    const point=(i,y,j)=>v(x+i*Math.cos(angle)+j*Math.sin(angle),y+y0,z-i*Math.sin(angle)+j*Math.cos(angle));
     function part(i,y,j,s,t,u,shade,make=block,roll=0,pitch=0) {
       const p=point(i,y,j);
       make(p.x,p.y,p.z,s,t,u,shade,angle,pitch,roll);
@@ -61,7 +65,8 @@ window.buildReedMine = function ({v, block, timber, shingle, beam, batch, stone,
   }
 
   // Shaft house. The hoist was inside, as was a 60 hp boiler.
-  const shaft=shell(-12,-2,30,60,5.15,0xa15739,0x615450,.075);
+  const sites=window.reedSites;
+  const shaft=shell(sites.shaft,30,60,5.15,0xa15739,0x615450,-1.37);
   const {part,brace,opening,a,b,peak}=shaft;
   for(const s of [-1,1]) {
     for(let j=-8;j<=8;j+=2) {
@@ -109,8 +114,8 @@ window.buildReedMine = function ({v, block, timber, shingle, beam, batch, stone,
     }
   }
 
-  const boarding=shell(5.6,-8.4,20,48,5.54,0xc69b68,0x735c49,-Math.PI/2);
-  const bunk=shell(15.6,7.9,16,36,2.78,0xa17b55,0x786050,.09);
+  const boarding=shell(sites.boarding,20,48,5.54,0xc69b68,0x735c49,-1.25);
+  const bunk=shell(sites.bunk,16,36,2.78,0xa17b55,0x786050,.09);
   for(const home of [boarding,bunk]) {
     const {a,b,part,opening,brace,peak}=home, two=home===boarding;
     for(const s of [-1,1]) {
@@ -136,12 +141,72 @@ window.buildReedMine = function ({v, block, timber, shingle, beam, batch, stone,
     }
   }
   // Stacks of pit timber and a few hand-built barrels give the yard scale.
-  for(const [x,z] of [[-4,-6],[-4,-2],[5,11],[-19,6]]) {
+  for(const [x,y,z] of [[141,16,62],[133,16,62],[-156,-16,-67],[132,16,81]]) {
     for(let i=0;i<6;i++) for(let j=0;j<5;j++)
-      timber(x+j*.24,.1+i*.19,z+range(-.15,.15),.222,.185,3.6,pick(plank));
+      timber(x+j*.24,y+.1+i*.19,z+range(-.15,.15),.222,.185,3.6,pick(plank));
   }
-  for(const [x,z] of [[-6.6,2],[-6,2.6],[13,11],[12,11],[10,-3],[11,-3.2],[-15,9]]) {
-    cylinder(x,.41,z,.66,.89,.66,oak);
-    for(const y of [.1,.65,.83]) cylinder(x,y,z,.69,.056,.69,iron);
+  for(const [x,y0,z] of [[138,16,78],[137.3,16,78.6],[115,16,92],[116,16,92],[-135,-16,-69],[-135,-16,-69.9]]) {
+    cylinder(x,y0+.41,z,.66,.89,.66,oak);
+    for(const y of [.1,.65,.83]) cylinder(x,y0+y,z,.69,.056,.69,iron);
   }
+};
+
+// Mineral Survey 948 places a cabin beside the working tunnel in 1880.
+// No dimensions or details of construction survive on the sheet.
+window.buildLodeCabin = function ({v, block, timber, shingle, beam, batch, stone, range, pick}) {
+  const log=batch(new THREE.CylinderGeometry(.5,.5,1,10));
+  const woods=[0x835332,0x7a5238,0x845d3b,0x90643f,0x694932];
+  const sill=0x523824, trim=0xaa7e4e, iron=0x403733;
+  block(0,0,0,5,.59,5.9,0x574738);
+  for(let i=0;i<14;i++) {
+    const y=.37+i*.192;
+    for (const s of [-1,1]) {
+      log(s*2.46,y-.09,0,.235,6.35+range(0,.16),.235,pick(woods),0,Math.PI/2);
+      log(0,y,s*2.9,.236,5.34+range(0,.22),.236,pick(woods),0,0,Math.PI/2);
+    }
+  }
+  for (const s of [-1,1]) {
+    for(let i=0;i<8;i++) {
+      log(0,3.03+i*.187,s*2.9,.226,5.02-i*.631,.226,pick(woods),0,0,Math.PI/2);
+    }
+    shingle(s*1.45,3.71,0,3.4,.16,6.9,0x645245,0,0,-s*.537);
+    for(const end of [-1,1])
+      beam(v(0,4.58,3.44*end),v(s*2.9,2.85,3.44*end),.14,.14,trim);
+  }
+  block(0,4.63,0,.17,.16,6.94,sill);
+  block(-.85,1.31,3.02,1.26,2.1,.18,trim);
+  timber(-.85,1.3,3.13,1.01,1.96,.08,sill);
+  for (const y of [.52,2.07]) block(-.85,y,3.18,.98,.12,.07,0x765032);
+  block(-1.24,1.3,3.23,.12,.11,.08,iron);
+  for(const [x,z] of [[1.17,3.05],[2.63,.9],[2.63,-1.15],[-2.63,-.35]]) {
+    const side=z!==3.05;
+    const pane=(a,b,w,h,c)=>block(x+(side?Math.sign(x)*a:0),1.7+b,z+(side?0:a),
+      side?.08:w,h,side?w:.08,c);
+    pane(0,0,1.12,1.18,trim);
+    pane(.05,0,.9,.95,0x202e31);
+    pane(.1,0,.06,.95,0xd5b990);
+    pane(.1,0,.9,.05,0xd5b990);
+    pane(.14,-.59,1.24,.08,trim);
+  }
+  for (let i=0;i<2;i++) timber(-.84,.18-.13*i,3.38+.43*i,1.62,.19,.44,trim);
+  log(-1.24,4.35,-1.62,.24,2.03,.24,iron);
+  log(-1.24,5.36,-1.62,.32,.14,.32,iron);
+  for(let i=0;i<48;i++) {
+    const row=Math.floor(i/7);
+    log(-2.84-.165*(i%7),.06+row*.147,-1.8+range(-.07,.08),.17,1.15,.17,pick(woods),0,Math.PI/2);
+  }
+  // Represent the tunnel mouth just upslope, with timber sets and spoil.
+  const x=-7, z=-4;
+  for(let i=0;i<240;i++) {
+    const u=range(-5,5), t=range(-3.8,2), r=Math.hypot(u,t);
+    if (Math.abs(u)<1.3 && t>-.6) continue;
+    const h=Math.max(0,3.68-.87*r)*range(.78,1);
+    stone(x+u,h*.42-.04,z+t,range(.7,2),h+.6,range(.75,1.8),pick([0x8e806f,0x726350,0x685b4e]),range(0,6));
+  }
+  block(x,1.23,z,2.58,2.76,.17,0x1c1917);
+  for(const s of [-1,1]) {
+    timber(x+s*1.22,1.18,z+.11,.32,2.85,.4,sill);
+    beam(v(x+s*1.21,1.6,z+.35),v(x+s*.46,2.54,z+.35),.23,.23,0x856343);
+  }
+  timber(x,2.62,z+.15,3.26,.36,.45,0x704c2c);
 };

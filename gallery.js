@@ -46,6 +46,7 @@ for (const button of filters) {
     filterBy(type);
     const url = new URL(location.href);
     url.hash = '';
+    url.searchParams.delete('open');
     if (type === 'all') url.searchParams.delete('type');
     else url.searchParams.set('type', type);
     if (location.href !== url.href && location.protocol !== 'file:') history.pushState(null, '', url);
@@ -177,6 +178,22 @@ if (viewer.showModal) {
       change(visible.indexOf(item));
       viewer.showModal();
     });
+  }
+  // A deep link from the map or claims chapter can open a specific sheet.
+  const incoming = new URL(location.href);
+  if (incoming.searchParams.get('open') === '1') {
+    const item = visible.find(el => el.id === location.hash.slice(1));
+    if (item) {
+      const trigger = item.querySelector('.viewer-link');
+      trigger.focus({preventScroll: true});
+      trigger.click();
+      viewer.addEventListener('close', () => {
+        if (location.href !== incoming.href || location.protocol === 'file:') return;
+        incoming.searchParams.delete('open');
+        history.replaceState(null, '', incoming);
+        item.scrollIntoView({block: 'center'});
+      }, {once: true});
+    }
   }
 }
 

@@ -39,6 +39,20 @@ The [three closure notices](post-office.html#robinson) come from the [Post Offic
 
 Newsreader and Source Sans 3 are served locally with their SIL Open Font Licenses in [assets/fonts](assets/fonts).
 
+## Mining district
+
+[Map](map.html) · [Five claims](claims.html) · [Alignment notes](sources.html#district-map) · [Recent discoveries](index.html#discoveries)
+
+The map uses local imagery and a fixed 3,800 × 2,980 metre frame. Its origin is 398120 E, 4358150 N (NAD83 / UTM zone 13N). East is positive x and south is positive y. The USDA orthophoto was exported at one metre per pixel, the Sentinel-2 crop at ten. The undated Section 13 sheet was aligned by least squares against 23 points on the federal mineral survey grid. The matrix on the paper and its railroad and river tracings must match. The two placer shapes are estimates. Their original plats and the sheet establish the shared line and dimensions. Keep the dashed outlines and approximate-location notice.
+
+For each claim, the same hash selects a record on the chapter and the district map. The gallery can open its viewer directly, for example [Survey 948](photos.html?open=1#survey-alicante). The full scans live in `assets/surveys/` and smaller detail views in `assets/atlas/`. No tile endpoint or key is required. Check the slider, map layers, selected claim, 3D links, regional routes and gallery in Chrome with the local server running.
+
+```sh
+playwright-cli open http://127.0.0.1:8746/map.html --browser=chrome
+playwright-cli run-code --filename=tools/check_district.js
+playwright-cli close
+```
+
 ## Gallery
 
 The catalog lives in [photos.html](photos.html). Each item has space-separated `data-topics`, a link to the full scan, an image description and a source credit. For multi-page items, add further sheets as links in `.sheets`. Use `data-region` for the optional entry highlight, given as left, top, width and height in percentages of the full first sheet. Scans from the linked PDFs live in `assets/records/`. Small previews in `assets/thumbs/` keep the full pages out of the initial download.
@@ -55,20 +69,22 @@ playwright-cli close
 
 [Explore the model](http://127.0.0.1:8746/reconstruction.html) · [Winter 1884](http://127.0.0.1:8746/reconstruction.html?season=winter) · [Follow the stranded train](http://127.0.0.1:8746/reconstruction.html?season=winter&view=ride) · [Compare with Jackson](http://127.0.0.1:8746/reconstruction.html?view=compare) · [Ride the curve](http://127.0.0.1:8746/reconstruction.html?view=ride) · [Read the survey](http://127.0.0.1:8746/reconstruction.html#survey)
 
-The model runs locally in WebGL 2. Drag or use the arrow keys to orbit, use the wheel, pinch or +/− to zoom, and use Home to reset. Escape exits the expanded view. The rail ride starts only when the visitor presses Play. The slider can be used independently. Browsers without WebGL 2 get seven still views per season, five mine views, a sliding comparison and the survey tracings.
+The model runs locally in WebGL 2. Drag or use the arrow keys to orbit, use the wheel, pinch or +/− to zoom, and use Home to reset. Escape exits the expanded view. The rail ride starts only when the visitor presses Play. The slider can be used independently. Browsers without WebGL 2 get seven still views per season, five mine views, a cabin scene, a sliding comparison and the survey tracings.
 
 [See the loop](http://127.0.0.1:8746/reconstruction.html?view=loop) and [See the storefront](http://127.0.0.1:8746/reconstruction.html?view=post) pair two town cameras with excerpts from the 1881 sketch and WHJ-757. The dotted oval covers the approximate group of buildings inside the loop on the south bank. The 1881 house is a symbol. `assets/model/post.js` adds the second chimney and imagined postal furnishings only in the two study views, leaving the photographic comparison free of identifications. Both views retain the later two-railroad setting of the model.
 
+Switch between the 1880 cabin, Jackson-era town and 1897 mine. The [cabin scene](reconstruction.html?view=cabin&evidence=1) interprets the square by the working tunnel on Survey 948. It belongs to the earlier mining claim. The Evidence switch identifies which features come from a record, which are estimates and which were imagined. Use [the plan view](reconstruction.html?view=plan&evidence=1) to compare building positions.
+
 The **Winter 1884** switch keeps the free camera in place. Selecting **All seven** frames the entire train. **Along the train** moves the camera beside the stationary engines and coaches instead of down the occupied track. The small play/pause button beside the season switch controls snowfall and steam independently. Weather starts paused when reduced motion is requested.
 
-The [John Reed Mine in 1897](http://127.0.0.1:8746/reconstruction.html?view=mine) is a separate scene. `assets/model/mine.js` uses the dimensions on [page 6 of Theodore E. Schwarz’s report](https://repository.mines.edu/server/api/core/bitstreams/39b21fb4-dd87-4225-9162-89f0bbed1cec/content#page=7) for the shaft house, two-story boarding house and bunkhouse. The layout and architectural details are interpretive. The excerpt in `assets/model/wortmans.webp` comes from [USGS Bulletin 846-C, plate 23](https://pubs.usgs.gov/bul/0846c/plate-23.pdf), a later map showing the rail curve west of the mine.
+The [John Reed Mine in 1897](http://127.0.0.1:8746/reconstruction.html?view=mine) is a separate scene. `assets/model/mine.js` uses the dimensions on [page 6 of Theodore E. Schwarz’s report](https://repository.mines.edu/server/api/core/bitstreams/39b21fb4-dd87-4225-9162-89f0bbed1cec/content#page=7) for the shaft house, two-story boarding house and bunkhouse. Survey 11682 A & B places the boarding house approximately 1,050 feet west-northwest of the shaft house. The model estimates this distance from the drawing. Bunkhouse placement and building details remain interpretive. The excerpt in `assets/model/wortmans.webp` comes from [USGS Bulletin 846-C, plate 23](https://pubs.usgs.gov/bul/0846c/plate-23.pdf), a later map showing the rail curve west of the mine.
 
 - The March 12 [Leadville Daily Herald](articles/beautiful-snow-1884.html) supplies the vehicle counts, route and arrival hour. `assets/model/train.js` places a conjectural train along the inner curve. `assets/model/storm.js` adds the close-up camera path, atmospheric effects and lantern lighting.
-- `assets/model/valley.js` builds both railways, the river, buildings and terrain in local model metres. The scene uses a fixed random seed. Neither a cadastral map nor a measured track plan was available. See [the evidence notes](reconstruction.html#evidence) for the interpretation and direct sources.
+- `assets/model/valley.js` builds both railways, the river, buildings and terrain in local model metres. The scene uses a fixed random seed. The town curves are still interpretive. The Section 13 sheet traces a single historic railroad and gives no complete track plan for the town. See [the evidence notes](reconstruction.html#evidence) for the interpretation and direct sources.
 - `reconstruction.js` defines the cameras, accessibility controls, comparison and playback. The comparison uses the existing book page centered on x 48.0%, y 41.6%. The two reference points for future revisions are the three upper windows and the portal at the right end of the shed.
 - [USGS Leadville sheet, October 1891, reprinted September 1901](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CO/125000/CO_Leadville_233581_1891_125000_geo.pdf) supplies the 1600 × 1000 survey extract. Render with `pdftoppm -singlefile -scale-to 14000 -x 6200 -y 3700 -W 1600 -H 1000 -png leadville.pdf detail` then `cwebp -q 93 -m 6 -sharp_yuv detail.png -o assets/model/leadville-1891.webp`. The two SVG paths in the page are hand tracings.
 - `assets/model/three.min.js` is an offline bundle of Three.js r180 and OrbitControls, distributed with the [MIT license](assets/model/three-LICENSE.txt). Run `sh tools/build_renderer.sh` with npm available to rebuild it. No build step is required to serve the site.
-- After changing the geometry or cameras, refresh the WebP stills from the rendered canvas at 1672 × 800 with the controls hidden. Use the seven static presets in each season (including both postal views) and the unobscured comparison camera for `jackson.webp`. Prefix the winter files with `winter-`. The five mine presets use `mine`, `shaft`, `boarding`, `bunk` and `plan`. Both Jackson stills are model renders. The historical image lives separately in `assets/collection/alicante.webp`.
+- After changing the geometry or cameras, refresh the WebP stills from the rendered canvas at 1672 × 800 with the controls hidden. Use the seven static presets in each season (including both postal views) and the unobscured comparison camera for `jackson.webp`. Prefix the winter files with `winter-`. Use `cabin.webp` for the 1880 view. The five mine presets use `mine`, `shaft`, `boarding`, `bunk` and `plan`. Both Jackson stills are model renders. The historical image lives separately in `assets/collection/alicante.webp`.
 
 To check the camera, winter tour, mine and mobile census reader in a browser with WebGL 2, run the following commands from the project root with the local server running and Playwright CLI installed.
 

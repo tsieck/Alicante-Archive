@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Alicante in the 1880s and the John Reed mine in 1897 · 3D · Alicante Archive</title>
-    <meta name="description" content="Explore Alicante in 3D with the 1881 post office sketch and Jackson’s photograph. See the 1884 snowstorm and the John Reed mine yard in 1897.">
+    <meta name="description" content="Explore the cabin on the 1880 survey, Alicante in the 1884 snowstorm and the John Reed mine in 1897. See which details survive in the records.">
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
     <meta name="theme-color" content="#f7f3e9">
@@ -13,20 +13,20 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://alicantearchive.com/reconstruction.html">
     <meta property="og:title" content="Alicante in the 1880s and the John Reed mine in 1897 · 3D · Alicante Archive">
-    <meta property="og:description" content="Explore Alicante in 3D with the 1881 post office sketch and Jackson’s photograph. See the 1884 snowstorm and the John Reed mine yard in 1897.">
+    <meta property="og:description" content="Explore the cabin on the 1880 survey, Alicante in the 1884 snowstorm and the John Reed mine in 1897. See which details survive in the records.">
     <meta property="og:image" content="https://alicantearchive.com/assets/model/winter-bend.webp">
     <meta property="og:image:alt" content="3D reconstruction of seven engines stalled at Alicante.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="reconstruction.css?v=postal1">
+    <link rel="stylesheet" href="reconstruction.css?v=lode1">
     <script defer src="script.js"></script>
     <script defer src="assets/model/three.min.js"></script>
-    <script defer src="assets/model/mine.js"></script>
+    <script defer src="assets/model/mine.js?v=lode1"></script>
     <script defer src="assets/model/post.js"></script>
-    <script defer src="assets/model/valley.js?v=postal1"></script>
+    <script defer src="assets/model/valley.js?v=lode1"></script>
     <script defer src="assets/model/train.js"></script>
     <script defer src="assets/model/storm.js"></script>
-    <script defer src="reconstruction.js?v=postal1"></script>
+    <script defer src="reconstruction.js?v=lode1"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -54,6 +54,7 @@
           <a href="highlights.html">Article highlights</a>
           <a href="post-office.html">Post office</a>
           <a href="buffehr.html">Buffehr family</a>
+          <a href="claims.html">Mining claims</a>
           <a href="indexes.html">People &amp; mines</a>
           <a href="glossary.html">Glossary</a>
           <a href="research.html">Research notes</a>
@@ -93,6 +94,15 @@
           </div>
         </div>
         <div class="stage" id="landscape" data-mode="model">
+          <div class="periods" role="group" aria-label="Choose a reconstruction" hidden>
+            <button data-period="cabin" data-view="cabin" aria-pressed="false"><span>1880</span> Cabin</button>
+            <button data-period="town" aria-pressed="true"><span>1880s</span> Town</button>
+            <button id="mine-toggle" data-period="mine" aria-pressed="false"><span>1897</span> Mine</button>
+            <button id="show-evidence" aria-pressed="false" aria-controls="evidence-key">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></svg>
+              Evidence
+            </button>
+          </div>
           <div class="frame">
             <img class="still" src="assets/model/overlook.webp" alt="Reconstruction of the timber snowshed at left, a row of false fronts on the right and a pair of railway grades on the far hillside.">
             <canvas tabindex="0" hidden aria-label="3D model of Alicante. Drag or use the arrow keys to orbit, plus and minus to zoom, Home to reset."></canvas>
@@ -104,6 +114,10 @@
               <span class="key new">Reconstruction</span>
               <div class="handle" aria-hidden="true"><span>‹&nbsp; ›</span></div>
               <input type="range" min="0" max="100" value="50" aria-label="Percentage of Jackson’s photograph over the reconstruction">
+            </div>
+            <div class="evidence-marks" hidden aria-hidden="true">
+              <div class="baseline" hidden><b>≈ 1,050 ft</b></div>
+              <span>1</span><span>2</span><span>3</span>
             </div>
             <div class="pins" hidden>
               <button data-jump="shaft">Shaft house<span>60 × 30 ft</span></button>
@@ -122,10 +136,6 @@
               </button>
               <button id="weather-motion" aria-label="Pause weather" title="Pause weather" hidden>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-              </button>
-              <button id="mine-toggle">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h19l-4-4m5 12H3l4 4"/></svg>
-                <span>Mine · 1897</span>
               </button>
             </div>
             <div class="viewer-tools" hidden>
@@ -151,6 +161,11 @@
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
             </button>
           </div>
+          <div class="evidence-key" id="evidence-key" aria-live="polite" hidden>
+            <div><b>Documented</b><span></span></div>
+            <div><b>Estimated</b><span></span></div>
+            <div><b>Imagined</b><span></span></div>
+          </div>
           <div class="post-study" role="group" aria-label="Explore two views of the proposed post office" hidden>
             <button data-view="loop" aria-pressed="false">
               <img src="assets/postal/loop.webp" width="900" height="578" alt="The 1881 diagram shows a house labeled Post Office inside the loop." loading="lazy">
@@ -171,7 +186,7 @@
             <button data-view="ride" aria-pressed="false" hidden><span>07</span><b>Ride the curve</b></button>
           </div>
           <div class="stops mine-stops" role="group" aria-label="Choose a mine viewpoint" hidden>
-            <button data-view="mine" aria-pressed="false"><span>01</span>Mine yard</button>
+            <button data-view="mine" aria-pressed="false"><span>01</span>Mine site</button>
             <button data-view="shaft" aria-pressed="false"><span>02</span>Shaft house</button>
             <button data-view="boarding" aria-pressed="false"><span>03</span>Boarding house</button>
             <button data-view="bunk" aria-pressed="false"><span>04</span>Bunkhouse</button>
@@ -181,9 +196,13 @@
         <p class="offline" role="status" hidden>Showing still views because the 3D renderer is unavailable. The photograph, comparison and survey remain interactive.</p>
         <noscript>Enable JavaScript to explore the model. The <a href="photos.html#collection">photograph</a> and the survey below are available without it.</noscript>
         <div class="reading" aria-live="polite" aria-atomic="true">
+          <div data-note="cabin" hidden>
+            <h2>A cabin by the tunnel</h2>
+            <p>At the south end of the Alicante Lode, the surveyor drew a little black square and wrote “Cabin” beside it. The sheet dates to May 1880, over a year before the post office opened. We don’t know who lived here. <a href="#alicante-cabin">See the survey detail</a></p>
+          </div>
           <div data-note="mine" hidden>
             <h2>Three buildings at Wortman Siding</h2>
-            <p>In June 1897, mining engineer Theodore E. Schwarz recorded the sizes of three buildings at the John Reed. Here they face a shared yard, one possible arrangement. Compare returns to Jackson’s earlier view of the town. <a href="#john-reed">Read the evidence</a></p>
+            <p>From the shaft house, look down the slope to the boarding house on the mill site. The two buildings stood roughly 1,050 feet apart, judging by the survey. Choose <strong>From above</strong> to see the distance. Compare returns to Jackson’s earlier town. <a href="#john-reed">Read the evidence</a></p>
           </div>
           <div data-note="shaft" hidden>
             <h2>The hoist and boiler</h2>
@@ -195,11 +214,11 @@
           </div>
           <div data-note="bunk" hidden>
             <h2>Sixteen feet across</h2>
-            <p>The bunkhouse measured just 36 by 16 feet. The report gives no bed count or list of men who slept here. Even the direction of the doorway is a guess. <a href="#john-reed">See the report</a></p>
+            <p>The bunkhouse measured just 36 by 16 feet. Schwarz gives no bed count or list of men who slept here. We’ve placed it near the shaft house, but its location remains unknown. <a href="#john-reed">See the report</a></p>
           </div>
           <div data-note="plan" hidden>
-            <h2>Reading the footprints</h2>
-            <p>The 60 × 30 ft shaft house covered more ground than the 48 × 20 ft boarding house and 36 × 16 ft bunkhouse combined. The footprints are to scale. The paths, gaps and angles between them are conjectural. <a href="#john-reed">Locate the mine</a></p>
+            <h2>Across the mill site</h2>
+            <p>North is up in the starting view. The boarding house stands west and a little north of the shaft house. A straight line between them measures about a fifth of a mile. The path between them is imagined. <a href="#john-reed">Check the distance on the survey</a></p>
           </div>
           <div data-note="winter" hidden>
             <h2>Seven engines, two coaches</h2>
@@ -251,6 +270,19 @@
           </div>
         </div>
       </section>
+      <section class="section-inner survey" id="alicante-cabin" aria-labelledby="cabin-title">
+        <div>
+          <p class="eyebrow">Alicante Lode · May 22, 1880</p>
+          <h2 id="cabin-title">A square of ink</h2>
+          <p>Start at the bottom of <a href="photos.html?open=1#survey-alicante">Mineral Survey 948</a>, between corners 1 and 2. From the cabin, the surveyor’s line follows the working tunnel toward an open cut and a discovery shaft.</p>
+          <p>The survey places the cabin near the tunnel mouth. Its size, logs, windows and iron stovepipe are our interpretation. Nothing on the sheet identifies it with the later post office.</p>
+          <a class="text-link arrow" id="visit-cabin" href="reconstruction.html?view=cabin">Visit the cabin in 3D</a>
+        </div>
+        <figure>
+          <a href="photos.html?open=1#survey-alicante"><img src="assets/model/survey-cabin.webp" width="1120" height="1040" loading="lazy" alt="A small square marked Cabin beside the working tunnel near the south boundary of the Alicante Lode."></a>
+          <figcaption>U.S. Surveyor General, Colorado · Survey 948, detail. <a href="map.html#alicante">Find the claim on the map</a></figcaption>
+        </figure>
+      </section>
       <section class="section-inner survey" id="postal-study" aria-labelledby="postal-title">
         <div>
           <p class="eyebrow">Alicante · May 27, 1881</p>
@@ -268,14 +300,14 @@
         <div>
           <p class="eyebrow">Wortman Siding · June 15, 1897</p>
           <h2 id="reed-title">The John Reed mine</h2>
-          <p>Schwarz placed the John Reed shaft 354 feet south of the boundary with the Alicante claim. Both mines lay within 1,000 feet of the Denver, Leadville &amp; Gunnison tracks at Wortman Siding.</p>
-          <p>His <a href="https://repository.mines.edu/server/api/core/bitstreams/39b21fb4-dd87-4225-9162-89f0bbed1cec/content#page=7">list of surface improvements</a> gives us the three buildings’ dimensions. Their positions, rooflines, colors, machinery, landscape and track layout are an interpretation. This later yard belongs to a different moment from the town in Jackson’s photograph.</p>
+          <p>In December 1896, Edwin E. Chase surveyed <a href="claims.html#john-reed">the John Reed claims</a>. His map places the boarding house along the north edge of the mill site. The distance to the shaft house spans a little more than twice the 492-foot boundary at lower left. That gives us roughly 1,050 feet between the two symbols.</p>
+          <p>In June 1897, Theodore E. Schwarz <a href="https://repository.mines.edu/server/api/core/bitstreams/39b21fb4-dd87-4225-9162-89f0bbed1cec/content#page=7">recorded the dimensions</a> of three buildings. The map leaves the bunkhouse unplaced. The slopes, railway, paths, building angles and architecture are interpretations.</p>
           <a class="source-slip" href="assets/model/surface.webp"><img src="assets/model/surface.webp" width="1490" height="565" loading="lazy" alt="Schwarz, page 6. A 60 by 30 foot shaft house, a two-story 48 by 20 foot boarding house and a 36 by 16 foot bunkhouse."></a>
           <a id="visit-mine" class="text-link arrow" href="reconstruction.html?view=mine">Explore the 1897 mine</a>
         </div>
         <figure>
-          <a href="https://pubs.usgs.gov/bul/0846c/plate-23.pdf"><img src="assets/model/wortmans.webp" width="1800" height="828" loading="lazy" alt="Geologic map showing the rail curve at Wortmans to the west of the John Reed Mine."></a>
-          <figcaption>Detail from a later USGS map of the Climax district, <a href="https://pubs.usgs.gov/bul/0846c/plate-23.pdf">Bulletin 846-C, plate 23</a>. The <a href="buffehr.html#campbird">Buffehr family’s mining story</a> concerns another property, the Campbird.</figcaption>
+          <a href="photos.html?open=1#survey-john-reed"><img src="assets/model/survey-reed.webp" width="1480" height="765" loading="lazy" alt="Boarding house at upper left and shaft house at lower right on Survey 11682 A and B. The southern mill site boundary reads 492 ft."></a>
+          <figcaption><a href="photos.html?open=1#survey-john-reed">Mineral Survey 11682 A &amp; B</a>, approved March 10, 1897. A <a href="https://pubs.usgs.gov/bul/0846c/plate-23.pdf">later USGS map</a> shows the railway curve west of the mine. The <a href="buffehr.html#campbird">Buffehr family’s mine</a> was the Campbird.</figcaption>
         </figure>
       </section>
       <section class="section-inner survey" id="survey" aria-labelledby="railways">
@@ -350,6 +382,7 @@
           <a href="highlights.html">Article highlights</a>
           <a href="post-office.html">Post office</a>
           <a href="buffehr.html">Buffehr family</a>
+          <a href="claims.html">Mining claims</a>
           <a href="indexes.html">People &amp; mines</a>
           <a href="glossary.html">Glossary</a>
           <a href="research.html">Research notes</a>

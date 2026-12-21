@@ -74,7 +74,7 @@ def check_reconstruction(documents):
         assert any(u.path == file.relative_to(ROOT).as_posix() for u in postal.links), file.name
     assert (ROOT / "assets/postal/postal-records.pdf").read_bytes().startswith(b"%PDF-")
     town = {"overlook", "buildings", "shed", "grades", "bend", "post", "loop"}
-    mine = {"mine", "shaft", "boarding", "bunk", "plan"}
+    mine = {"mine", "cabin", "shaft", "boarding", "bunk", "plan"}
     expected = town | mine | {"ride"}
     assert expected <= model.views, f"Missing viewpoints {expected - model.views}"
     assert expected <= model.notes, f"Missing viewpoint notes {expected - model.notes}"

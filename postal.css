@@ -72,6 +72,17 @@
 .annotation { --sheet:2344;--x:820;--y:1140;--w:968;--h:193;margin-block:1.25rem; }
 .tracks { --sheet:2328;--x:415;--y:2370;--w:1610;--h:790; }
 .township { --sheet:2392;--x:925;--y:1310;--w:805;--h:420; }
+.mecca { --sheet:2328;--x:689;--y:1261;--w:867;--h:173; }
+.section-thirteen { --sheet:2328;--x:748;--y:1630;--w:704;--h:620; }
+.envelope { --sheet:1000;--x:0;--y:0;--w:1000;--h:585; }
+.envelope img { mix-blend-mode:normal; }
+.letter figcaption { align-items:baseline;gap:.65rem 1rem; }
+.enlarge-mark { font-size:1.08rem;font-weight:600; }
+.letter figcaption span { flex-basis:100%; }
+.prose .unit-slip { margin:1.3rem 0 0; }
+.unit-slip .order-page,.closing-slip .order-page { aspect-ratio:auto;padding:5% 3%; }
+.postal-return { border-top:var(--rule);max-width:1170px;padding-block:calc(var(--space) * .65);text-align:center; }
+.postal-return p { max-width:65ch;margin:1rem auto 0; }
 .scan::after {
   content:"+";
   position:absolute;
@@ -83,7 +94,7 @@
   font:400 1.8rem/1 var(--sans);
 }
 .scan:is(:hover,:focus-visible)::after { background:var(--rust);color:white; }
-.annotation::after,.signature::after,.tracks::after { display:none; }
+.annotation::after,.signature::after,.tracks::after,.envelope::after,.mecca::after { display:none; }
 
 html:has(#postal-reader[open]) { overflow:hidden; }
 #postal-reader {

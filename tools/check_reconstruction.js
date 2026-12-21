@@ -61,7 +61,7 @@ async page => {
   await same(zoomed,'photograph and return');
   await click('#mine-toggle');
   await mineView('mine');
-  await click('#mine-toggle');
+  await click('[data-period=town]');
   await page.locator('#winter[aria-checked=true]').waitFor({state:'visible',timeout:2000});
   await same(zoomed,'return from 1897');
   await click('#reset');
@@ -109,8 +109,13 @@ async page => {
   }
   await click('#mine-toggle');
   await mineView('mine');
-  await click('#mine-toggle');
+  await click('[data-period=town]');
   await checkPost('loop',true);
+  await click('#show-evidence');
+  await page.locator('#evidence-key').waitFor({state:'visible'});
+  if (!(await page.locator('#evidence-key').innerText()).includes('inside the loop'))
+    throw Error('Missing postal evidence');
+  await click('#show-evidence');
   await canvas.dispatchEvent('webglcontextlost',{cancelable:true});
   for (const winter of [true,false]) {
     if (!winter) await click('#winter');
@@ -133,6 +138,18 @@ async page => {
   await same(rotated,'mine comparison and return','shaft');
   await canvas.press('Home');
   await same(yard,'mine reset','shaft');
+  await click('[data-period=cabin]');
+  await mineView('cabin');
+  await click('#show-evidence');
+  await page.locator('.evidence-marks span:visible').first().waitFor();
+  if (!await page.locator('#evidence-key').getByText(/survey labels a cabin/).isVisible())
+    throw Error('Lost cabin evidence');
+  if (url.protocol!=='file:' && new URL(page.url()).searchParams.get('evidence')!=='1')
+    throw Error('Evidence button did not generate a shareable link');
+  await click('[data-period=mine]');
+  await click('[data-view=plan]');
+  await page.locator('.baseline').waitFor({state:'visible'});
+  await click('#show-evidence');
   const stops = ['shaft','boarding','bunk','plan','mine'];
   for (const name of stops) {
     await click('[data-view='+name+']');
@@ -140,9 +157,9 @@ async page => {
     if (!await canvas.isVisible()) throw Error('Lost the 3D model at '+name);
   }
 
-  // Exercise the same five stops after the browser loses its WebGL context.
+  // Exercise all six surveyed stops after the browser loses its WebGL context.
   await canvas.dispatchEvent('webglcontextlost', {cancelable:true});
-  for (const name of stops) {
+  for (const name of [...stops,'cabin']) {
     await click('[data-view='+name+']');
     await mineView(name);
     const still = page.locator('.still');
@@ -151,6 +168,9 @@ async page => {
     if ((await still.getAttribute('src'))!=='assets/model/'+name+'.webp')
       throw Error('Wrong fallback for '+name);
   }
+  await click('#show-evidence');
+  if (!await page.locator('#evidence-key').isVisible() || await page.locator('.evidence-marks').isVisible())
+    throw Error('Still views should retain the key without projecting markers');
   // Read the census and take the chapter link back to a live mine on a small phone.
   await page.setViewportSize({width:320,height:700});
   await page.goto(new URL('buffehr.html#minturn',url).href);
@@ -172,7 +192,12 @@ async page => {
   }
   await click('[data-jump=boarding]');
   await mineView('boarding');
+  await page.goto(url.href.split('?')[0]+'?view=cabin&season=winter&evidence=1');
+  await mineView('cabin');
+  await page.locator('#evidence-key').waitFor({state:'visible'});
+  if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))
+    throw Error('Cabin evidence exceeds the phone width');
   await page.setViewportSize({width:1300,height:900});
   await page.goto(url.href);
-  return 'Camera, seasons, comparison, nine vehicles, post office and mine in 3D and stills, census controls and mobile mine pins passed.';
+  return 'Camera, seasons, comparison, nine vehicles, post office, cabin and mine in 3D and stills, evidence mode, census controls and mobile mine pins passed.';
 }

@@ -18,14 +18,15 @@
   // dimension of the image is centered rather than scrolled.
   function show(size, x, y) {
     const minimum = fit();
-    scale = Math.max(minimum, Math.min(size, 2));
+    const maximum = Math.max(2, minimum * 3);
+    scale = Math.max(minimum, Math.min(size, maximum));
     image.style.width = width * scale + 'px';
     image.style.height = height * scale + 'px';
     stage.scrollLeft = x * scale - stage.clientWidth / 2;
     stage.scrollTop = y * scale - stage.clientHeight / 2;
     stage.classList.toggle('pannable', scale > minimum);
     zoomOut.disabled = scale <= minimum;
-    zoomIn.disabled = scale >= 2;
+    zoomIn.disabled = scale >= maximum;
   }
 
   function zoom(factor) {
@@ -34,7 +35,7 @@
     show(scale * factor, x, y);
   }
 
-  function turn(link, otherSide) {
+  function turn(link, otherSide, focus = false) {
     sheet = link;
     reverse = otherSide;
     const plate = link.querySelector('img');
@@ -58,7 +59,7 @@
     reader.querySelector('#scan-title').textContent = link.dataset.title;
     reader.querySelector('#original-scan').href = link.href;
     if (!reader.open) reader.showModal();
-    if (sheet.dataset.window) detail();
+    if (sheet.dataset.window || focus) detail();
     else show(fit(), width / 2, height / 2);
   }
 
@@ -70,7 +71,8 @@
       link.addEventListener('click', event => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        turn(plate, plate.dataset.reverse && document.getElementById(plate.dataset.reverse));
+        turn(plate, plate.dataset.reverse && document.getElementById(plate.dataset.reverse),
+          link === captionLink && !!plate.dataset.focus);
       });
     }
   }
@@ -83,7 +85,8 @@
   reader.querySelector('#fit-scan').addEventListener('click', () => show(fit(), width / 2, height / 2));
   function detail() {
     const style = getComputedStyle(sheet);
-    const [x, y, w, h] = sheet.dataset.window ? sheet.dataset.window.split(' ').map(Number)
+    const area = sheet.dataset.window || sheet.dataset.focus;
+    const [x, y, w, h] = area ? area.split(' ').map(Number)
       : ['--x', '--y', '--w', '--h'].map(key => Number(style.getPropertyValue(key)));
     // Keep the handwriting readable on narrow phones. Longer lines may pan.
     const size = Math.min(stage.clientWidth / w, stage.clientHeight / h);

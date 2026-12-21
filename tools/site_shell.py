@@ -13,7 +13,7 @@ PRIMARY = (
 SECONDARY = (
     ("library", "Newspaper library"), ("highlights", "Article highlights"),
     ("post-office", "Post office"), ("buffehr", "Buffehr family"),
-    ("indexes", "People &amp; mines"),
+    ("claims", "Mining claims"), ("indexes", "People &amp; mines"),
     ("glossary", "Glossary"), ("research", "Research notes"),
     ("sources", "Sources"), ("print", "Print handout"),
 )
@@ -48,6 +48,8 @@ def head_links(page, title, description, path=None):
         image, alt = "model/winter-bend.webp", "3D reconstruction of seven engines stalled at Alicante."
     elif page == "post-office":
         image, alt = "postal/loop.webp", "Sketch of the proposed post office inside the Alicante railroad loop, May 1881."
+    elif page in ("claims", "map"):
+        image, alt = "surveys/section-13.webp", "The rail curve, the Arkansas River and the claims around Alicante on the Section 13 sheet."
     elif page == "photos":
         image, alt = "collection/alicante-small.webp", "William Henry Jackson’s view of the snowshed and buildings at Alicante, Colorado."
     elif page == "buffehr":

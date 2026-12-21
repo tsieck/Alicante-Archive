@@ -1,7 +1,7 @@
 /* A study after WHJ-757. Coordinates are local model metres, not survey coordinates.
    +X runs right across the photograph, +Z toward the photographer, Y up.
    Curves preserve the nesting and crossings, but distances are compressed. */
-window.buildValley = function buildValley(scene, winter=false, mine=false) {
+window.buildValley = function buildValley(scene, winter=false, mine=false, cabin=false) {
   const T = THREE;
   const v = (x, y, z) => new T.Vector3(x, y, z);
   const { sin, cos, hypot, abs, max, min, PI } = Math;
@@ -137,14 +137,14 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
     [109,16,61],[143,17,12],[145,18,-39],[114,19,-85],[65,20,-102],
     [-25,21,-101],[-110,22,-102],[-185,23,-120],[-350,25,-183]
   ]);
-  // The mine is a separate study looking north. One line curves west of
-  // the yard, as on USGS plate 23. The route and river spacing are illustrative.
-  const siding = mine && route([[-193,5,-360],[-89,2,-152],[-69,1,-75],[-66,.35,-5],
-    [-80,0,39],[-137,-1,59],[-340,-3,74]]);
+  // The mine looks north. One line curves west of the mill site (USGS
+  // plate 23). The railway and river are context, not surveyed positions.
+  const siding = mine && !cabin && route([[-410,-14,-476],[-305,-17,-290],
+    [-211,-18,-186],[-183,-19,-118],[-192,-20,-55],[-236,-21,-13],[-358,-24,12],[-475,-25,14]]);
   // Sample both roadbeds into a small spatial index for terrain cuts.
   const near = new Map();
   const key = (x,z) => Math.floor(x/12) * 512 + Math.floor(z/12);
-  for (const path of mine ? [siding] : [grande,park]) {
+  for (const path of cabin ? [] : mine ? [siding] : [grande,park]) {
     path.forEach((p,i) => {
       if (i%3) return;
       for (let j=-1; j<=1; j++) for(let k=-1; k<=1; k++) {
@@ -163,11 +163,15 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
     }
     return [Math.sqrt(d), elevation];
   }
-  const stream = mine ? x => 43 + 6*sin(x*.047) + 1.2*sin(x*.16) : x => -27 + sin(x*.049)*4 + sin(x*.128)*1.7 + sin(x*.22)*.54;
-  const water = x => -2.68 + .011*x;
-  const clearing = mine
-    ? (x,z) => ramp(0,12,max(abs(x+1)-23,abs(z)-15)+noise(x*.2,z*.2)*3)
+  const stream = mine ? x => 144 + .55*x + 9*sin(x*.047) + 1.6*sin(x*.16) : x => -27 + sin(x*.049)*4 + sin(x*.128)*1.7 + sin(x*.22)*.54;
+  const water = mine ? x => -28 + .006*x : x => -2.68 + .011*x;
+  const clearing = cabin
+    ? (x,z) => ramp(0,9,max(abs(x+3)-10,abs(z)-7)+noise(x*.2,z*.2)*2)
+    : mine ? (x,z) => ramp(0,16,min(max(abs(x+144)-16,abs(z+70)-11),
+      max(abs(x-132)-26,abs(z-78)-21))+noise(x*.2,z*.2)*3)
     : (x,z) => ramp(0, 13, max(-11-x,x-34,z-5,-16-z));
+  const trail = (x,z) => cabin ? abs(x+.8+sin(z*.48)) :
+    abs(z-64-6*sin(x*.074)+128*ramp(119,-143,x));
   function height(x,z,bed=roadbed(x,z)) {
     const [dist,level] = bed;
     const creek = abs(z-stream(x));
@@ -175,15 +179,24 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
     const slope = ramp(0, 66, ridge);
     const rough = noise(x*.035,z*.035)*3 + noise(x*.12,z*.12)*.82 + noise(x*.45,z*.45)*.24;
     const knolls = noise(x/75,z/81)*18 + noise(x/30,z/29)*7 + noise(x/8,z/10)*1.8;
-    let y = rough + ramp(-45,-116,z)*23 + ramp(23,110,z)*17 + ramp(84,164,x)*13;
+    let y;
+    if (mine) {
+      const ledge = cabin ? 0 : 32*ramp(-141,123,x)-16;
+      const ridgeDist = max(-z-(cabin?18:125),x-(cabin?28:183),z-stream(x)-44,-x-330);
+      const steepness = ramp(-10,78,ridgeDist);
+      y = ledge + rough + knolls * (.36 + steepness*1.8) +
+        max(0,ridgeDist)*(.62 + .24*noise(x/120,z/72)) -
+        (cabin?28:10)*ramp(-180,-250,x);
+      y = mix(ledge-.12+.045*rough, y, clearing(x,z)*(.48+.52*ramp(1,6,trail(x,z))));
+      // The 1880 tunnel enters the hillside behind the timber sets.
+      if (cabin) y += (4.1+rough)*ramp(-4,-7.6,z)*ramp(1,-6,x)*ramp(-25,-12,x)*ramp(-29,-17,z);
+      y = mix(water(x)+1.4,y,ramp(4,46,creek));
+      y = mix(level-.21,y,ramp(2.2,11.9,dist));
+      return mix(water(x)-.58,y,ramp(1.15,6.7,creek));
+    }
+    y = rough + ramp(-45,-116,z)*23 + ramp(23,110,z)*17 + ramp(84,164,x)*13;
     y += max(0,ridge)*(.52 + .23*noise(x/135,z/68)) + slope*knolls*2.3;
     y += max(-5, min(x, 0)*.024);
-    if (mine) {
-      y += ramp(23,108,x)*30 + ramp(-22,-88,z)*14;
-      // A worn approach joins the yard to the railway cut.
-      const path = Math.abs(z - 4 - Math.sin(x*.122)*1.7);
-      if (x > -66 && x < 0) y *= .16 + .84*ramp(1,4,path);
-    }
     y = mix(-.12 + .05*rough, y, clearing(x,z));
     y = mix(level-.21, y, ramp(2.2,10.8,dist));
     return mix(water(x)-.58,y,ramp(1.15,6.7 + max(0,x-120)*.6,creek));
@@ -195,7 +208,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
       for (let a=-560; a<=560; a+=abs(a)>limit+90?6:abs(a)>limit?2:1) values.push(a);
       return values;
     }
-    const xs = axis(162), zs = axis(125);
+    const xs = axis(mine && !cabin ? 201 : 162), zs = axis(125);
     zs.forEach((z,j) => xs.forEach((x,i) => {
       const bed = roadbed(x,z);
       const y = height(x,z,bed);
@@ -215,14 +228,10 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
         tint.lerp(color(0x947453),ramp(2.4,.35,trackside)*ramp(-14,-4,x)*ramp(27,17,x));
         tint.lerp(color(0x886645),ramp(2.2,.36,entrance)*ramp(15,11,z)*ramp(-1,1,z));
       } else {
-        // Wear fans out from the approach, around the shaft and up to each porch.
-        const wear = abs(z-4-sin(x*.122)*1.7) + noise(x*.65,z*.65)*.58;
-        const road = abs(z-5-7*ramp(-27,-12,x)*ramp(7,-12,x));
-        const fork = min(abs(x-5.7+sin(z*.47)*.42),abs(z-5-.28*x)+max(0,-x));
-        tint.lerp(color(0x847154),ramp(4,1,wear)*ramp(-16,-24,x)*ramp(-66,-57,x));
-        tint.lerp(color(0x95724d),ramp(3,.1,road)*ramp(12,-5,x)*ramp(-42,-24,x));
-        tint.lerp(color(0x9e815d),ramp(2.3,.1,fork)*ramp(13,8,z)*ramp(-9,-3,z)*ramp(17,11,x));
-        tint.lerp(color(0x82774a),ramp(0,.66,mottling)*ramp(13,22,hypot(x,z))*.8);
+        const wear = trail(x,z)+noise(x*.75,z*.45)*.65;
+        const fade = cabin ? ramp(1,4,z)*ramp(38,11,z) : ramp(-192,-146,x)*ramp(132,118,x);
+        tint.lerp(color(0x947350),ramp(3,.1,wear)*fade);
+        tint.lerp(color(0x82774a),ramp(0,.65,mottling)*clearing(x,z)*.8);
       }
       const occlusion = mine ? 1 : ramp(0,1.5,max(-4-x,x-4,z-.5,-10-z));
       tint.multiplyScalar((.68+occlusion*.32)*range(.87,1.11)*(1+noise(x/56,z/52)*.24));
@@ -366,7 +375,9 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
     }
   }
   let postal;
-  if (mine) {
+  if (cabin) {
+    window.buildLodeCabin({v, block, timber, shingle, beam, batch, stone, range, pick});
+  } else if (mine) {
     railway(siding,0x72dfed,false);
     window.buildReedMine({v, block, timber, shingle, beam, batch, stone, range, pick});
   } else {
@@ -533,8 +544,8 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
   const branch = growth('fir',10,8), distant = growth('fir',6,5), tuft = growth('grass',1,10);
   const greens = [0x304936,0x32473b,0x4d6141,0x30443b,0x556037,0x344c35];
   function fir(x,z,h) {
-    if (mine && (clearing(x,z)<.86 || (x<0 && abs(z-4)<6.5) ||
-        roadbed(x,z)[0]<4.5 || abs(z-stream(x))<4 || (z>0 && abs(x)<36 && z<65))) return;
+    if (mine && (clearing(x,z)<.86 || trail(x,z)<4 ||
+        roadbed(x,z)[0]<4.5 || abs(z-stream(x))<4 || (cabin && z>0 && abs(x)<18 && z<34))) return;
     const y=height(x,z);
     const width=h*range(.71,1.15);
     const tree=hypot(x,z)<100?branch:distant;
@@ -546,8 +557,8 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
     const x=range(-292,290),z=range(-298,238);
     const bed=roadbed(x,z);
     if (bed[0]<4.3 || abs(z-stream(x))<4 || clearing(x,z)<1 || height(x,z,bed)>97) continue;
-    if (z<42 && z>-50 && abs(x)<86) continue;
-    if (z>19 && z<120 && x>-54 && x<38) continue;
+    if (!mine && z<42 && z>-50 && abs(x)<86) continue;
+    if (!mine && z>19 && z<120 && x>-54 && x<38) continue;
     if (z<-106 && abs(x+49+(z+110)*.53)<18) continue;
     if (noise(x/41,z/31)+range(-.43,.55)<(abs(z)<85?.32:.04)) continue;
     fir(x,z,range(3,13)*(abs(z)<70?.82:1.08));
@@ -567,14 +578,17 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
   }
   for (const [x,z,h] of [[19,32,13],[-31,34,10],[-30,37,7],[24,32,10],[-33,41,9]]) fir(x,z,h);
   if (mine) {
-    for (const [x,z] of [[-26,-29],[-14,-36],[9,-31],[24,-32],[37,-11],[-39,-9]]) {
+    const groves = cabin ? [[-26,-29],[-14,-36],[9,-31],[24,-32],[37,-11],[-39,-9]] :
+      [[-157,-95],[-128,-100],[-113,-83],[-172,-80],[154,36],[106,40],[82,72],[184,70],[97,124],[33,-4]];
+    for (const [x,z] of groves) {
       for (let i=0;i<15;i++) fir(x+range(-8,8),z+range(-6,6),range(3,10));
     }
-    for (let i=0;i<980;i++) {
-      const x=range(-28,27), z=range(-20,20);
+    for (let i=0;i<1900;i++) {
+      const side=i%2;
+      const x=range(-36,36)+(cabin?0:side?132:-144), z=range(-28,28)+(cabin?0:side?78:-70);
       const size=range(.04,.16);
-      if (abs(z-5)<1 && x < -18) continue;
-      if (max(abs(x)-20,abs(z)-14)>0 && noise(x/4,z/4)>.07) {
+      if (trail(x,z)<1.5) continue;
+      if (clearing(x,z)>.08 && noise(x/4,z/4)>.07) {
         tuft(x,height(x,z)-.03,z,size*4,size*2,size*3,0x91844a,range(0,6));
       } else if (rand()<.42) {
         stone(x,height(x,z)-.02,z,size*1.36,size*.75,size,0x8f7755,range(0,6));
@@ -584,7 +598,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false) {
   for(let j=0;j<20500;j++) {
     const x=range(-153,157),z=range(-145,106);
     const d=roadbed(x,z)[0], streamDist=abs(z-stream(x));
-    if (mine && (clearing(x,z)<.13 || (x<0 && abs(z-4-sin(x*.122)*1.7)<2))) continue;
+    if (mine && (clearing(x,z)<.13 || trail(x,z)<2)) continue;
     if (d<1.43 || (clearing(x,z)<.05 && z<2)) continue;
     const y=height(x,z);
     const rubble=streamDist<4 || d<2.45 || y>20 || rand()<.21;
