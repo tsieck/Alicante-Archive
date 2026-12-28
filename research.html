@@ -3,180 +3,21 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Research Notes | Alicante Archive</title>
-    <meta name="description" content="Research caveats, open questions, and desired materials for Alicante, Colorado.">
-    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <meta name="theme-color" content="#f7f3e9">
-    <link rel="canonical" href="https://alicantearchive.com/research.html">
-    <meta property="og:site_name" content="Alicante Archive">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://alicantearchive.com/research.html">
-    <meta property="og:title" content="Research Notes | Alicante Archive">
-    <meta property="og:description" content="Research caveats, open questions, and desired materials for Alicante, Colorado.">
-    <meta property="og:image" content="https://alicantearchive.com/assets/camp.webp">
-    <meta property="og:image:alt" content="Illustration of a mining settlement in the Colorado Rockies.">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="stylesheet" href="styles.css">
+    <meta name="robots" content="noindex">
+    <title>Alicante Archive</title>
+    <script>
+      // Preserve bookmarks to the former page, using only known destinations.
+      const chapters = new Map([
+        ['#wedding', 'stories.html#snowbound'],
+        ['#wortman-map', 'wortman.html#missing-map'],
+        ['#post-office', 'post-office.html#office-site'],
+        ['#robinson', 'post-office.html#robinson']
+      ]);
+      location.replace(chapters.get(location.hash) || 'sources.html');
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=sources.html"></noscript>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="section-inner masthead">
-        <a class="brand" href="index.html">
-          <img src="assets/mark.svg" width="66" height="43" alt="">
-          Alicante Archive
-        </a>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary" aria-label="Menu" hidden>
-          <span></span><span></span>
-        </button>
-        <nav class="site-nav" id="primary" aria-label="Primary">
-          <a href="index.html">Home</a>
-          <a href="about.html">History</a>
-          <a href="timeline.html">Timeline</a>
-          <a href="stories.html">Stories</a>
-          <a href="map.html">Map</a>
-          <a href="photos.html">Gallery</a>
-          <a href="reconstruction.html">3D town</a>
-          <details class="more">
-            <summary>More</summary>
-            <div class="more-links">
-          <a href="library.html">Newspaper library</a>
-          <a href="highlights.html">Article highlights</a>
-          <a href="post-office.html">Post office</a>
-          <a href="buffehr.html">Buffehr family</a>
-          <a href="claims.html">Mining claims</a>
-          <a href="indexes.html">People &amp; mines</a>
-          <a href="glossary.html">Glossary</a>
-          <a href="research.html" aria-current="page">Research notes</a>
-          <a href="sources.html">Sources</a>
-          <a href="print.html">Print handout</a>
-            </div>
-          </details>
-        </nav>
-        <a class="search-link" href="library.html#catalog" aria-label="Search archive">
-          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
-          </svg>
-          <span>Search archive</span>
-        </a>
-      </div>
-    </header>
-
-    <main id="main">
-      <section class="page-hero">
-        <div class="section-inner">
-          <p class="eyebrow">Research desk</p>
-          <h1>Open questions</h1>
-          <p class="lead">The photograph gives us a view of the town. A station plan, a family letter, or the title page of a book could tell us more about what we’re looking at.</p>
-          <span class="cut lamp"></span>
-        </div>
-      </section>
-
-      <section class="section-inner research-grid">
-        <article class="research-panel">
-          <span class="fact-label">01 · The book</span>
-          <h2>Which book printed Jackson’s view?</h2>
-          <p>The photograph matches <a href="https://digital.denverlibrary.org/nodes/view/1046160">WHJ-757</a>. The photographed page calls the lower track the Rio Grande. The facing page, title page, and publication date could help trace that caption to its author.</p>
-        </article>
-        <article class="research-panel">
-          <span class="fact-label">02 · The station</span>
-          <h2>Where was Summit?</h2>
-          <p>The <a href="reconstruction.html#survey">railroad mileage tables</a> list Alicante separately from the pass. A station plan or a dated plat could tell us where the buildings stood in relation to Summit and the <a href="photos.html#map-copy">markers for Alicante and Wortman</a>.</p>
-        </article>
-        <article class="research-panel">
-          <span class="fact-label">03 · The Buffehr family</span>
-          <h2>Did father and son handle the mail?</h2>
-          <p>The <a href="sources.html#buffehr">postal records</a> name Jacob Buffehr as postmaster and George Buffehr as messenger. Was the messenger <a href="buffehr.html">Jacob’s son George</a>, aged sixteen in the 1885 census index? A letter about the work or a messenger contract naming a parent could settle it.</p>
-        </article>
-        <article class="research-panel">
-          <span class="fact-label">04 · The townsite</span>
-          <h2>What remains on the ground?</h2>
-          <p>Later accounts say the town disappeared. A field survey could document surviving grades or foundations. The <a href="map.html">district map</a> places the historical surveys over modern imagery. We still need field evidence to identify surviving structures.</p>
-        </article>
-        <article class="research-panel" id="wedding">
-          <span class="fact-label">05 · The wedding</span>
-          <h2>Did they make the wedding?</h2>
-          <p>The <a href="articles/tough-trip-1884.html"><cite>Carbonate Chronicle</cite></a> follows Mr. Harper and his intended bride as far as Leadville. Did the guests have to come back another day? Look for Harper in <a href="https://coloradostatearchives.zendesk.com/hc/en-us/articles/13441115783060-Requesting-Marriage-Records">Lake County’s marriage register</a> for March 1884. A wedding notice mentioning the journey from Kokomo could help confirm a match.</p>
-        </article>
-        <article class="research-panel" id="wortman-map">
-          <span class="fact-label">06 · The missing map</span>
-          <h2>Where is the map of Wortman?</h2>
-          <p>The <a href="post-office.html#wortman">1899 application for Wortman</a> mentions an attached map. The <a href="post-office.html#wortman-map">Wortman sketch</a> dates to 1916. The <a href="photos.html#survey-section-13">Section 13 sheet</a> carries no date. Neither has been identified as the enclosure. The missing 1899 sheet might explain why the dots for Alicante and Wortman nearly touch on an <a href="photos.html#map-copy">undated map of Fremont Pass</a>.</p>
-        </article>
-        <article class="research-panel" id="post-office">
-          <span class="fact-label">07 · Inside the loop</span>
-          <h2>Which building held the mail?</h2>
-          <p>The <a href="post-office.html#records">1881 sketch</a> puts the proposed office inside the railroad loop. Can we pick it out in <a href="photos.html#collection">Jackson’s photograph</a>? A labeled photograph or a railroad building plan could test the location shown in the <a href="reconstruction.html?view=post">3D town</a>.</p>
-        </article>
-        <article class="research-panel" id="robinson">
-          <span class="fact-label">08 · The Climax office</span>
-          <h2>Who received the Climax records?</h2>
-          <p>The <a href="post-office.html#robinson">April 1898 order</a> sent mail to Robinson, where <a href="indexes.html#ranney">Eugene A. Ranney</a> was postmaster. Did he also receive the books? The <a href="post-office.html#wortman-closure">1919 Wortman order</a> sent mail and books to different places. A designation or inventory could settle the question for Climax. Even a receipt for the mail key might name someone involved in the transfer. The <a href="sources.html#postal-closure">federal order journals</a> cover 1898. The separate series of closing files starts a year too late.</p>
-        </article>
-      </section>
-
-      <section class="band intro-band">
-        <div class="section-inner checklist-layout">
-          <div>
-            <p class="eyebrow dark">Collection checklist</p>
-            <h2>What to look for</h2>
-          </div>
-          <ul class="checklist">
-            <li>Additional captioned photographs of Alicante, Summit station, mine structures, and railroad features.</li>
-            <li>County deeds and field notes to compare with the <a href="claims.html">Alicante, John Reed, Tip Top, Triune and Upper Arkansas surveys</a>. A survey for the Oriole remains a lead.</li>
-            <li>Postmaster appointment registers for Alicante and Climax, and the <a href="#robinson">1898 designation of a custodian</a> for the books.</li>
-            <li>The sectional plat mentioned on page 3 of <a href="https://repository.mines.edu/server/api/core/bitstreams/39b21fb4-dd87-4225-9162-89f0bbed1cec/content#page=4">Schwarz’s 1897 report</a> and a plan locating the bunkhouse relative to the <a href="claims.html#john-reed">two buildings on the John Reed survey</a>.</li>
-            <li>Railroad employee timetables or maps showing Summit station, Bird's Eye, and the route toward Kokomo.</li>
-            <li>Additional Colorado Historic Newspapers entries after 1885 or under variant spellings.</li>
-            <li>Verification of the reported 1895 Business Atlas and Shippers' Guide mention of Alicante.</li>
-            <li>Family stories, letters, or scrapbooks that mention Alicante, Fremont Pass, Summit, or the Alicante Mine.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section-inner feature-row">
-        <a class="feature-link" href="library.html"><span>Newspapers</span><strong>Look up a name or claim</strong></a>
-        <a class="feature-link" href="sources.html"><span>Evidence</span><strong>Check sources and reading notes</strong></a>
-        <a class="feature-link" href="print.html"><span>Handout</span><strong>Print the short history</strong></a>
-        <a class="feature-link" href="glossary.html"><span>Glossary</span><strong>Look up the mining terms</strong></a>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="section-inner">
-        <div>
-          <a class="brand" href="index.html">
-          <img src="assets/mark.svg" width="66" height="43" alt="">
-          Alicante Archive
-        </a>
-          <p>Photographs, maps, and historical records of the mining camp of Alicante in Lake County, Colorado.</p>
-        </div>
-        <nav aria-label="Explore">
-          <a href="index.html">Home</a>
-          <a href="about.html">History</a>
-          <a href="timeline.html">Timeline</a>
-          <a href="stories.html">Stories</a>
-          <a href="map.html">Map</a>
-          <a href="photos.html">Gallery</a>
-          <a href="reconstruction.html">3D town</a>
-        </nav>
-        <nav aria-label="Research">
-          <a href="library.html">Newspaper library</a>
-          <a href="highlights.html">Article highlights</a>
-          <a href="post-office.html">Post office</a>
-          <a href="buffehr.html">Buffehr family</a>
-          <a href="claims.html">Mining claims</a>
-          <a href="indexes.html">People &amp; mines</a>
-          <a href="glossary.html">Glossary</a>
-          <a href="research.html" aria-current="page">Research notes</a>
-          <a href="sources.html">Sources</a>
-          <a href="print.html">Print handout</a>
-        </nav>
-      </div>
-    </footer>
-
-    <script src="script.js"></script>
-    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "66a7ea23546346b5a11ef4484f772ff7"}'></script><!-- End Cloudflare Web Analytics -->
+    <a href="sources.html">Continue to Alicante Archive sources</a>
   </body>
 </html>

@@ -39,9 +39,11 @@ The [three closure notices](post-office.html#robinson) come from the [Post Offic
 
 Newsreader and Source Sans 3 are served locally with their SIL Open Font Licenses in [assets/fonts](assets/fonts).
 
+[After Alicante](after-alicante.html) compares two railroad rosters and follows the mining district after 1888. [George C. Wortman](wortman.html) pairs the postal applications with eleven editions of the federal register, the 1901 collectors’ lists, the 1907 railroad patents and census records from 1910 and 1920. See the [source notes](sources.html#wortman-pay) for the uncertain identification of the 1898 lessee and later Denver records.
+
 ## Mining district
 
-[Map](map.html) · [Five claims](claims.html) · [Alignment notes](sources.html#district-map) · [Recent discoveries](index.html#discoveries)
+[Map](map.html) · [Six claims](claims.html) · [Alignment notes](sources.html#district-map) · [Recent discoveries](index.html#discoveries)
 
 The map uses local imagery and a fixed 3,800 × 2,980 metre frame. Its origin is 398120 E, 4358150 N (NAD83 / UTM zone 13N). East is positive x and south is positive y. The USDA orthophoto was exported at one metre per pixel, the Sentinel-2 crop at ten. The undated Section 13 sheet was aligned by least squares against 23 points on the federal mineral survey grid. The matrix on the paper and its railroad and river tracings must match. The two placer shapes are estimates. Their original plats and the sheet establish the shared line and dimensions. Keep the dashed outlines and approximate-location notice.
 
@@ -53,15 +55,18 @@ playwright-cli run-code --filename=tools/check_district.js
 playwright-cli close
 ```
 
+The Great Western shape follows BLM Survey 1937. Its image details come from Section 13. See [the directory comparison](claims.html#register) for the survey and mineral entry numbers. Keep the proposed 1881 reading in brackets until the type can be checked.
+
 ## Gallery
 
-The catalog lives in [photos.html](photos.html). Each item has space-separated `data-topics`, a link to the full scan, an image description and a source credit. For multi-page items, add further sheets as links in `.sheets`. Use `data-region` for the optional entry highlight, given as left, top, width and height in percentages of the full first sheet. Scans from the linked PDFs live in `assets/records/`. Small previews in `assets/thumbs/` keep the full pages out of the initial download.
+The catalog lives in [photos.html](photos.html). Each item has space-separated `data-topics`, a link to the full scan, an image description and a source credit. For multi-page items, add further sheets as links in `.sheets`. Use `data-region` for the optional entry highlight, given as left, top, width and height in percentages of the full first sheet. Use `data-turn="90"` for sideways pages such as Cain’s tables, with entry coordinates in the rotated reading order. The original file remains unchanged. Scans from the linked PDFs live in `assets/records/`. Small previews in `assets/thumbs/` keep the full pages out of the initial download.
 
 With the local server running, check the filters, originals, sheet navigation and highlights in a browser.
 
 ```sh
 playwright-cli open http://127.0.0.1:8746/photos.html --browser=chrome
 playwright-cli run-code --filename=tools/check_gallery.js
+playwright-cli run-code --filename=tools/check_chapters.js
 playwright-cli close
 ```
 
@@ -80,7 +85,7 @@ The **Winter 1884** switch keeps the free camera in place. Selecting **All seven
 The [John Reed Mine in 1897](http://127.0.0.1:8746/reconstruction.html?view=mine) is a separate scene. `assets/model/mine.js` uses the dimensions on [page 6 of Theodore E. Schwarz’s report](https://repository.mines.edu/server/api/core/bitstreams/39b21fb4-dd87-4225-9162-89f0bbed1cec/content#page=7) for the shaft house, two-story boarding house and bunkhouse. Survey 11682 A & B places the boarding house approximately 1,050 feet west-northwest of the shaft house. The model estimates this distance from the drawing. Bunkhouse placement and building details remain interpretive. The excerpt in `assets/model/wortmans.webp` comes from [USGS Bulletin 846-C, plate 23](https://pubs.usgs.gov/bul/0846c/plate-23.pdf), a later map showing the rail curve west of the mine.
 
 - The March 12 [Leadville Daily Herald](articles/beautiful-snow-1884.html) supplies the vehicle counts, route and arrival hour. `assets/model/train.js` places a conjectural train along the inner curve. `assets/model/storm.js` adds the close-up camera path, atmospheric effects and lantern lighting.
-- `assets/model/valley.js` builds both railways, the river, buildings and terrain in local model metres. The scene uses a fixed random seed. The town curves are still interpretive. The Section 13 sheet traces a single historic railroad and gives no complete track plan for the town. See [the evidence notes](reconstruction.html#evidence) for the interpretation and direct sources.
+- `assets/model/valley.js` builds both railways, the river, buildings and terrain in local model metres. The scene uses a fixed random seed. The [interactive profile](reconstruction.html#survey) and both Rio Grande track approaches share average grades calculated from the 1895 roster in `reconstruction.js`. The transition at Alicante and town curves are interpretive. The Section 13 sheet traces a single historic railroad and gives no complete track plan for the town. See [the evidence notes](reconstruction.html#evidence) for the interpretation and direct sources.
 - `reconstruction.js` defines the cameras, accessibility controls, comparison and playback. The comparison uses the existing book page centered on x 48.0%, y 41.6%. The two reference points for future revisions are the three upper windows and the portal at the right end of the shed.
 - [USGS Leadville sheet, October 1891, reprinted September 1901](https://prd-tnm.s3.amazonaws.com/StagedProducts/Maps/HistoricalTopo/PDF/CO/125000/CO_Leadville_233581_1891_125000_geo.pdf) supplies the 1600 × 1000 survey extract. Render with `pdftoppm -singlefile -scale-to 14000 -x 6200 -y 3700 -W 1600 -H 1000 -png leadville.pdf detail` then `cwebp -q 93 -m 6 -sharp_yuv detail.png -o assets/model/leadville-1891.webp`. The two SVG paths in the page are hand tracings.
 - `assets/model/three.min.js` is an offline bundle of Three.js r180 and OrbitControls, distributed with the [MIT license](assets/model/three-LICENSE.txt). Run `sh tools/build_renderer.sh` with npm available to rebuild it. No build step is required to serve the site.

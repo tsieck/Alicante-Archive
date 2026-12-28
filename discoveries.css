@@ -13,6 +13,11 @@
 .discoveries h3 a {text-decoration:none;color:var(--ink)}
 .discoveries h3 a:hover {color:var(--rust)}
 .discoveries article p {margin-top:.25rem;color:#554d42;max-width:61ch;font-size:1.04rem;line-height:1.45}
+.earlier-discoveries {margin-top:1.45rem;border-top:var(--rule)}
+.earlier-discoveries summary {display:flex;align-items:center;gap:.75rem;padding:1rem 0;color:var(--rust);font-weight:600;list-style:none}
+.earlier-discoveries summary::before {content:"+";font:400 1.5rem/1 var(--sans)}
+.earlier-discoveries[open] summary::before {content:"−"}
+.earlier-discoveries[open] summary {margin-bottom:.5rem}
 @media (max-width:950px) {
   .discoveries {display:block}
   .discoveries header {margin-bottom:1.6rem}

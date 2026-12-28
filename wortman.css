@@ -1,0 +1,210 @@
+.wortman-cover, .wortman-spread, .pay-pair {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:center;
+  gap:7%;
+}
+.wortman-cover, .wortman-spread, .pay-sheet { padding-block:var(--space); }
+.wortman-cover {
+  grid-template-columns:41% minmax(0,1fr);
+  gap:5%;
+  border-bottom:1px solid var(--ink);
+}
+.wortman-cover h1 {
+  margin:.32em 0 .24em -.04em;
+  font:520 clamp(3rem,7.45vw,7.1rem)/.94 var(--serif);
+  letter-spacing:-.055em;
+}
+.wortman-cover h1 em { display:block; font-weight:420; }
+.wortman-cover .standfirst {
+  max-width:30ch;
+  font:420 clamp(1.37rem,2.05vw,1.94rem)/1.28 var(--serif);
+  letter-spacing:-.02em;
+}
+.wortman-cover .text-link, .pay-sheet .text-link { margin-top:1.4rem; }
+.wortman-index {
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:.3rem 1rem;
+  padding-block:.75rem;
+  border-bottom:var(--rule);
+}
+.wortman-index a { padding:.4rem 0; font:600 1.02rem/1.3 var(--sans); text-decoration:none; }
+.wortman-index a:hover { text-decoration:underline; }
+.collector, .frisco { border-bottom:var(--rule); }
+.clippings { grid-area:1 / 1; }
+.clippings figure + figure, .census-details figure + figure { margin-top:1.9rem; }
+.record-credit { font:400 .96rem/1.4 var(--sans); color:var(--muted); margin-top:1rem; letter-spacing:0; }
+.clippings .record-credit { border-top:var(--rule); margin-top:1.5rem; padding-top:1rem; }
+.clippings .document, .car-drawing { mix-blend-mode:multiply; background:transparent; }
+
+/* Display the original envelope at three scales without separate image files. */
+.envelope fieldset { min-width:0; border:0; padding:0; }
+.envelope legend, .envelope input {
+  position:absolute;
+  inline-size:1px;
+  block-size:1px;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  overflow:hidden;
+}
+.envelope-view {
+  display:block;
+  overflow:hidden;
+  box-shadow:0 .5rem 1.35rem #4b301825;
+  background:#eadfc9;
+  cursor:zoom-in;
+}
+.envelope-view img { width:100%; transform-origin:0 0; }
+.envelope fieldset:has(#address:checked) img { transform:scale(1.6) translate(-1.9%,-2.8%); }
+.envelope fieldset:has(#postmark:checked) img { transform:scale(2.53) translate(-59.3%,-5.4%); }
+.envelope-details {
+  display:flex;
+  margin-top:.8rem;
+  gap:clamp(.75rem,2.2vw,2.5rem);
+  border-bottom:var(--rule);
+}
+.envelope label {
+  cursor:pointer;
+  padding-block:.7rem;
+  margin-bottom:-1px;
+  color:var(--muted);
+  font:600 clamp(.92rem,1.24vw,1.12rem)/1.22 var(--sans);
+  border-bottom:2px solid transparent;
+}
+.envelope input:checked + label, .envelope label:hover { color:var(--rust); border-color:currentColor; }
+.envelope input:focus-visible + label { outline:3px solid var(--rust); outline-offset:2px; }
+.envelope figcaption { margin-top:.6rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .envelope-view img { transition:transform .42s ease-in-out; }
+}
+
+.wortman-spread, .pay-sheet { max-width:1170px; }
+.wortman .prose h2, .pay-sheet h2 { margin:.45em 0 .55em; }
+.signatures figure + figure { margin-top:1.65rem; }
+.wortman .prose figure { margin-block:1.2em; }
+.district { align-items:start; }
+.district h3 { margin-top:1.25em; }
+.lease-report { padding:.9rem 0 .9rem 1.2rem; border-left:2px solid var(--rust); }
+.lease-report blockquote {
+  margin:0;
+  font:italic 435 clamp(1.46rem,1.9vw,1.85rem)/1.35 var(--serif);
+  letter-spacing:-.018em;
+}
+
+/* Scan windows use original pixel coordinates. The entire sheets open in the gallery. */
+.document {
+  position:relative;
+  display:block;
+  overflow:hidden;
+  aspect-ratio:var(--w) / var(--h);
+  background:var(--tint);
+  cursor:zoom-in;
+}
+.document img {
+  position:absolute;
+  max-width:none;
+  width:calc(100% * var(--page) / var(--w));
+  top:calc(-100% * var(--y) / var(--h));
+  left:calc(-100% * var(--x) / var(--w));
+}
+.document:hover { outline:1px solid var(--rust); outline-offset:3px; }
+.pay-pair { gap:3%; margin-block:2.3rem; }
+.pay-pair .document::after {
+  content:"";
+  position:absolute;
+  inset:39% .8% 42%;
+  background:#f0ba65;
+  opacity:.55;
+  mix-blend-mode:multiply;
+  transform:rotate(.25deg);
+}
+.pay-sheet .prose { max-width:51rem; margin-inline:auto; }
+.register-book {
+  border-block:var(--rule);
+  margin-top:1.65rem;
+  font:450 1.04rem/1.4 var(--sans);
+  font-variant-numeric:tabular-nums;
+}
+.register-book summary {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.85rem 0;
+  color:var(--rust);
+  font-weight:600;
+  list-style:none;
+}
+.register-book summary::after { content:"+"; font-size:1.45rem; line-height:1; }
+.register-book[open] summary::after { content:"−"; }
+.register-book summary:hover { color:var(--ink); }
+.register-book table { width:100%; text-align:left; border-collapse:collapse; }
+.register-book caption { text-align:left; color:var(--muted); padding-bottom:1rem; font-size:.95rem; }
+.register-book :is(td,th) { padding:.55rem .5rem .55rem 0; border-bottom:var(--rule); }
+.register-book tr:not(.gap-year) > :last-child { text-align:right; padding-right:0; }
+.register-book .gap-year { background:var(--paper); color:var(--muted); }
+.register-book .record-credit { padding-bottom:1.1rem; }
+.dispatch { border-block:var(--rule); padding:2rem 0; }
+.dispatch blockquote {
+  font:italic 410 clamp(2.2rem,3.6vw,3.65rem)/1.1 var(--serif);
+  letter-spacing:-.035em;
+  margin:0;
+  color:var(--rust);
+  text-wrap:balance;
+}
+.dispatch figcaption { max-width:38ch; margin-top:1.4rem; }
+.car-drawing { display:block; cursor:zoom-in; }
+.car-drawing:hover { outline:1px solid var(--rust); }
+.patent-list { margin:1.4rem 0 0; padding:0; list-style:none; border-bottom:var(--rule); }
+.patent-list a {
+  display:grid;
+  grid-template-columns:4.2em 1fr auto;
+  gap:.7rem;
+  padding:.65rem 0;
+  border-top:var(--rule);
+  font-size:1.02rem;
+  font-variant-numeric:tabular-nums;
+  text-decoration:none;
+}
+.patent-list time { color:var(--muted); }
+.patent-list a span:first-of-type { text-decoration:underline; text-underline-offset:.2em; }
+.household .census-details { grid-area:1 / 1; }
+.household .document img { filter:brightness(.74) contrast(1.9); }
+.household .occupation img { filter:brightness(.60) contrast(4); }
+/* For the vertical place names, measure x from the right edge of the rotated scan. */
+.document.side-note img {
+  left:calc(100% * var(--x) / var(--w));
+  transform:rotate(90deg);
+  transform-origin:0 0;
+}
+.wortman-next { display:flex; flex-wrap:wrap; gap:1.2rem 3rem; padding-block:3rem; }
+.wortman-next a:last-child { margin-left:auto; }
+@media(max-width:800px) {
+  .wortman-cover, .wortman-spread, .pay-pair {
+    max-width:38rem;
+    grid-template-columns:1fr;
+    gap:2.2rem;
+    margin-inline:auto;
+  }
+  .wortman-cover h1 { font-size:clamp(3rem,14.6vw,5.8rem); }
+  .wortman-cover .standfirst { max-width:37ch; }
+  .wortman-cover .text-link { margin-top:.8rem; }
+  .wortman-index { max-width:38rem; justify-content:start; column-gap:1.35rem; }
+  .clippings, .household .census-details { grid-area:auto; }
+  .register-book table { font-size:clamp(.86rem,3.8vw,1rem); }
+  .register-book :is(td,th) { padding-right:.35rem; }
+  .pay-pair { gap:1.35rem; margin-block:1.8rem; }
+  .pay-sheet { max-width:38rem; }
+  .wortman-next { display:grid; gap:1rem; justify-items:start; }
+  .wortman-next a:last-child { margin-left:0; }
+}
+@media(max-width:600px) {
+  .wortman-index { display:grid; grid-template-columns:1fr 1fr; gap:.1rem .75rem; }
+  .wortman-index a { padding-block:.55rem; }
+}
+@media(max-width:375px) {
+  .envelope-details { justify-content:space-between; gap:.25rem; }
+  .envelope label { font-size:.85rem; }
+  .patent-list a { font-size:.94rem; gap:.45rem; }
+}

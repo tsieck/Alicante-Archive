@@ -100,7 +100,7 @@ window.ALICANTE_READINGS = {
     "title": "OUTSIDE MINING NOTES."
   },
   "LDH18811204.2.2": {
-    "text": "Uncalled For Patents Now in the Office and List of Patents and Adverses Filed.\n\nThrough the courtesy of Judge Hanna the following information is published in the Herald, which will doubtless prove of interest to many who are interested in mining matters here.\n\n[…]\n\nThe following patent applications were made during the week ending Saturday, December 3, 1881:\n\n[…]\n\nApplication No. [unclear]. Great Western lode, lot No. 1037, Alicante district, Lake county, by Charles [unclear] et al.",
+    "text": "Uncalled For Patents Now in the Office and List of Patents and Adverses Filed.\n\nThrough the courtesy of Judge Hanna the following information is published in the Herald, which will doubtless prove of interest to many who are interested in mining matters here.\n\n[…]\n\nThe following patent applications were made during the week ending Saturday, December 3, 1881:\n\n[…]\n\nApplication No. [unclear]. Great Western lode, lot No. [1937?], Alicante district, Lake county, by Charles [unclear] et al.",
     "excerpt": true,
     "title": "LAND OFFICE"
   },

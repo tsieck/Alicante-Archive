@@ -73,7 +73,51 @@ body:has(.stage.expanded) { overflow:hidden; }
 .records h3,.evidence h3 { font-size:1.65rem;margin:1.55rem 0 .45rem; }
 .evidence h3:first-child { margin-top:0; }
 .records p { font-size:1.02rem; }
+.ascent {
+  display:grid;grid-template-columns:2fr 3fr;column-gap:6%;align-content:start;
+  border-top:var(--rule);padding-block:clamp(2.4rem,5vw,5rem);
+}
+.ascent h2 { margin:.65rem 0 1rem; }
+.ascent .text-link { margin-top:1rem; }
+.pass-note {
+  display:grid;grid-template-columns:min(47%,12rem) 1fr;gap:1.15rem;align-items:center;
+  margin-top:1.8rem;border-top:var(--rule);padding-top:1.8rem;
+}
+.pass-note figcaption { margin:0; }
+.pass-note strong { display:block;color:var(--ink);font:500 1.45rem/1.1 var(--serif);letter-spacing:-.025em;margin-bottom:.4rem; }
+/* The boxed Fremont Pass notice on page 142 of Wood's guide. */
+.pass-inset { display:block;position:relative;aspect-ratio:274/221;overflow:hidden; }
+.pass-inset img { position:absolute;max-width:none;width:326.64%;top:-254%;left:-33%; }
+.profile { grid-column:2;grid-row:1/span 2;align-self:center;min-width:0; }
+#grade-help { color:var(--muted);font-size:1rem; }
+.grade-plot {
+  position:relative;margin:3rem 1.3rem 0;height:clamp(13rem,17vw,16rem);
+  border-bottom:var(--rule);
+}
+.grade-plot svg { position:absolute;inset:0;width:100%;height:100%;overflow:visible; }
+.grade-plot polygon { fill:#c8b48b42;stroke:var(--line);stroke-width:1;vector-effect:non-scaling-stroke; }
+.grade-plot polyline,.grade-plot line { fill:none;stroke:var(--ink);stroke-width:2;vector-effect:non-scaling-stroke; }
+.grade-plot line { stroke:var(--rust);stroke-width:3; }
+.grade-plot button {
+  position:absolute;margin:-21px;display:grid;place-items:center;width:42px;height:42px;
+  font:600 1.08rem/1.1 var(--sans);white-space:nowrap;
+}
+.grade-plot button::before { content:"";width:10px;height:10px;border:2px solid currentColor;border-radius:50%;background:var(--paper); }
+.grade-plot button:hover,.grade-plot button[aria-pressed=true] { color:var(--rust); }
+.grade-plot button[aria-pressed=true]::before { background:currentColor;box-shadow:0 0 0 3px var(--paper),0 0 0 4px currentColor; }
+.grade-plot span { position:absolute;bottom:50%;padding-bottom:1.15rem; }
+.grade-plot small { display:block;margin-top:.2rem;font:500 .86rem/1.2 var(--mono); }
+.grade-plot button:first-of-type span { left:.9rem;text-align:left; }
+.grade-plot button:nth-of-type(2) span { right:.2rem;text-align:right; }
+.grade-plot button:last-of-type span { right:.9rem;text-align:right; }
+.grade-plot button:nth-of-type(3) span { bottom:50%;right:100%;padding-bottom:0;text-align:right; }
+.grade-detail { padding:1rem 0;border-bottom:var(--rule); }
+.grade-detail strong { font-weight:600; }
+.grade-detail p { font-size:1.02rem; }
 @media (max-width:960px) {
+  .ascent { grid-template-columns:1fr;row-gap:1.75rem; }
+  .profile { grid-column:auto;grid-row:auto; }
+  .pass-note { margin-top:0; }
   .exhibit-head { flex-direction:column;align-items:flex-start;gap:1.1rem;padding-bottom:1.1rem; }
   .survey,.evidence,.reading>div { grid-template-columns:1fr;gap:1.35rem; }
   .reading>div { gap:.6rem; }
@@ -83,6 +127,13 @@ body:has(.stage.expanded) { overflow:hidden; }
   .records h3:first-child { margin-top:.4rem; }
 }
 @media (max-width:620px) {
+  .pass-note { gap:.8rem; }
+  .pass-note strong { font-size:1.25rem; }
+  .grade-plot { height:14rem;margin-top:3rem; }
+  .grade-plot button { font-size:.97rem; }
+  .grade-plot small { font-size:.76rem; }
+  .grade-plot button:nth-of-type(2) span { top:50%;bottom:auto;right:auto;padding:2.35rem 0 0;text-align:center; }
+  .grade-detail { margin-top:3.05rem; }
   .frame { height:clamp(335px,49svh,515px); }
   .exhibit-head h1 { font-size:clamp(2rem,8.7vw,3.25rem); }
   .view-modes { width:100%; }
@@ -110,6 +161,9 @@ body:has(.stage.expanded) { overflow:hidden; }
 .ride button { position:static;background:var(--rust);width:5rem; }
 .ride input { min-width:1px;flex:1;accent-color:#f1c39a;cursor:pointer; }
 .ride span { min-width:7rem;text-align:center; }
+@media(min-width:621px) {
+  .stage:not(.winter) .ride span { min-width:13.5rem; }
+}
 .stage:has(.ride:not([hidden])) canvas { cursor:default;touch-action:pan-y; }
 @media(max-width:1100px) {
   .stops button { font-size:1rem; }

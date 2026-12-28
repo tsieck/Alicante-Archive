@@ -213,7 +213,7 @@
 .record-citation .record-issue { color: var(--ink); font-weight: 600; }
 .record-index:empty, .record-heading:empty { display: none; }
 .record-citation a, .reference-entry a { display: block; width: fit-content; margin-top: .65rem; color: var(--rust); font-weight: 600; }
-.record-citation a[target]::after, .reference-entry a::after { content: " ↗"; font-weight: 400; }
+.record-citation a[target]::after, .reference-entry a[target]::after { content: " ↗"; font-weight: 400; }
 .record-citation .record-feature::after { content: " →"; }
 
 .record-reading { max-width: 50rem; }

@@ -66,33 +66,39 @@ for (const pin of places) {
       name: 'Alicante', title: 'A cabin by the tunnel', year: 1880, number: '948', label: [1310, 884],
       text: 'Between corners 1 and 2, a black square marks a cabin. A working tunnel runs uphill toward the discovery shaft. The survey predates the post office by more than a year.',
       alt: 'A black square beside the word Cabin near the working tunnel.',
-      article: 'CCL18800828.2.39', scene: 'cabin', sceneName: 'Visit the cabin in 3D',
+      article: 'CCL18800828.2.39', register: 'cain-47', scene: 'cabin', sceneName: 'Visit the cabin in 3D',
       works: [['Cabin', 1277, 1209, 'cabin'], ['Discovery shaft', 1297, 1129]]
+    },
+    'great-western': {
+      name: 'Great Western', title: 'The number in red', year: null, number: '1937', label: [1014, 940],
+      text: 'Follow the strip southwest from the name Great Western. The number 1937 appears twice, in black and in red. It matches the 10.33-acre claim in William P. Cain’s 1906 directory.',
+      alt: 'The name Great Western written in black and red on the Section 13 sheet.',
+      sheet: 'section-13', article: 'LDH18811204.2.2', register: 'cain-57', works: []
     },
     'john-reed': {
       name: 'John Reed', title: 'Two buildings apart', year: 1897, number: '11682 A & B', label: [1295, 1510],
       text: 'The boarding house sits on the edge of the mill site. The shaft house stands roughly a fifth of a mile to the east, beside the incline. The survey covers nine lodes and the mill site.',
       alt: 'Two small rectangles locate the boarding house and the shaft house on the John Reed survey.',
-      scene: 'plan', sceneName: 'Compare the positions in 3D',
+      register: 'cain-85', scene: 'plan', sceneName: 'Compare the positions in 3D',
       works: [['Boarding house', 992, 1191, 'boarding'], ['Shaft house', 1297, 1326, 'shaft']]
     },
     'upper-arkansas': {
       name: 'Upper Arkansas', title: 'Across the road', year: 1882, number: '1939', label: [1790, 2145],
       text: 'The surveyor traced the Arkansas River across this placer. Up by the tunnel he drew two buildings on opposite sides of the road. The smaller label reads “Office.”',
       alt: 'The road, a tunnel and two small buildings marked on the Upper Arkansas survey.',
-      article: 'LDH18820212.2.4', works: [['Tunnel', 2005, 1621], ['Office', 2037, 1678]]
+      article: 'LDH18820212.2.4', register: 'cain-57', works: [['Tunnel', 2005, 1621], ['Office', 2037, 1678]]
     },
     triune: {
       name: 'Triune', title: 'A shared boundary', year: 1882, number: '1938', label: [2680, 1155],
       text: 'Follow the road down to the narrow southern corner. The entrance to a tunnel lies close to the line where the Triune and Upper Arkansas placers meet.',
       alt: 'A cut and a tunnel beside the road at the south end of Triune.',
-      article: 'LDH18820212.2.4', works: [['Tunnel', 2350, 1876], ['Cut', 2876, 1439]]
+      article: 'LDH18820212.2.4', register: 'cain-57', works: [['Tunnel', 2350, 1876], ['Cut', 2876, 1439]]
     },
     'tip-top': {
       name: 'Tip Top', title: 'Two tunnels, two shafts', year: 1882, number: '2531', label: [2910, 2010],
       text: 'Beyond the edge of the Section 13 sheet, a long strip runs almost due east. The Tip Top survey records two tunnels at its western end and two shafts farther along the lode.',
       alt: 'Surveyor’s symbols for two tunnels and two shafts on the Tip Top Lode.',
-      article: 'LDH18820818.2.18', works: [['Tunnel', 2810, 1815], ['Tunnel', 2890, 1825], ['Shaft', 2975, 1816], ['Discovery shaft', 3071, 1812]]
+      article: 'LDH18820818.2.18', register: 'cain-60', works: [['Tunnel', 2810, 1815], ['Tunnel', 2890, 1825], ['Shaft', 2975, 1816], ['Discovery shaft', 3071, 1812]]
     }
   };
   const keys = Object.keys(claims);
@@ -138,10 +144,11 @@ for (const pin of places) {
     detail = point;
     selector.value = key;
     const print = find('.file-print');
-    print.href = 'photos.html?open=1#survey-' + key;
-    print.querySelector('img').src = 'assets/atlas/' + key + '.webp';
+    print.href = 'photos.html?open=1#survey-' + (item.sheet || key);
+    print.classList.toggle('western-detail', key === 'great-western');
+    print.querySelector('img').src = item.sheet ? 'assets/surveys/' + item.sheet + '.webp' : 'assets/atlas/' + key + '.webp';
     print.querySelector('img').alt = item.alt;
-    find('.file-body .fact-label').textContent = item.year + ' · Survey ' + item.number;
+    find('.file-body .fact-label').textContent = (item.year || 'Section 13') + ' · Survey ' + item.number;
     find('.file-body h2').textContent = point ? point[0] + ' · ' + item.name : item.title;
     find('.file-note').textContent = item.text;
     const links = find('.file-links');
@@ -153,8 +160,9 @@ for (const pin of places) {
       a.className = 'arrow';
       links.append(a);
     }
-    link('Inspect the original survey', print.href);
+    link(item.sheet ? 'Inspect the Section 13 sheet' : 'Inspect the original survey', print.href);
     link('Read the claim history', 'claims.html#' + key);
+    link('See the 1906 directory entry', 'photos.html?open=1#' + item.register);
     if (item.scene) link(point?.[3] ? 'See this building in 3D' : item.sceneName, 'reconstruction.html?view=' + (point?.[3] || item.scene) + '&evidence=1');
     if (item.article) link('Read the newspaper notice', 'library.html#id=' + item.article);
     else link('Read the engineer’s report', 'reconstruction.html#john-reed');
@@ -195,9 +203,13 @@ for (const pin of places) {
     const shown = [];
     for (const {pin, x, y, key, point} of labels) {
       const px = left + x*k, py = top + y*k;
+      // The two lodes are close together. Lift the label off the line at
+      // overview scales and leave a leader pointing to the Great Western.
+      const lift = key === 'great-western' && !point && k < .4;
+      pin.classList.toggle('with-leader',lift);
       const show = point ? 'works' : 'tracts';
       const active = point ? detail === point : selected === key;
-      pin.hidden = px < 0 || py < 12 || px > width || py > height-12 ||
+      pin.hidden = px < 0 || py < (lift ? 62 : 12) || px > width || py > height-12 ||
         find('[data-show="' + show + '"]').getAttribute('aria-pressed') === 'false';
       if (point && !pin.hidden) {
         pin.hidden = shown.some(([a,b])=>Math.abs(px-a)<20 && Math.abs(py-b)<20);

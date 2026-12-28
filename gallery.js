@@ -73,9 +73,10 @@ const pages = viewer.querySelector('.pages');
 const selector = pages.querySelector('select');
 let current, region, scale, drag;
 let loading = false;
+let sheetWidth, sheetHeight;
 
 function minScale() {
-  return Math.min(frame.clientWidth / image.naturalWidth, frame.clientHeight / image.naturalHeight);
+  return Math.min(frame.clientWidth / sheetWidth, frame.clientHeight / sheetHeight);
 }
 
 // Image coordinates stay relative to the original sheet while zooming.
@@ -84,7 +85,7 @@ function sizeAt(size, x = .5, y = .5) {
   const min = minScale();
   const max = Math.max(2, min * 3);
   scale = Math.max(min, Math.min(size, max));
-  canvas.style.width = scale * image.naturalWidth + 'px';
+  canvas.style.width = scale * sheetWidth + 'px';
   frame.scrollLeft = canvas.offsetWidth * x - frame.clientWidth / 2;
   frame.scrollTop = canvas.offsetHeight * y - frame.clientHeight / 2;
   canvas.classList.toggle('enlarged', scale > min);
@@ -108,8 +109,8 @@ function setEntry(active) {
   marker.style.top = y * 100 + '%';
   marker.style.width = w * 100 + '%';
   marker.style.height = h * 100 + '%';
-  sizeAt(.92 * Math.min(frame.clientWidth / (image.naturalWidth * w),
-    frame.clientHeight / (image.naturalHeight * h)), x + w / 2, y + h / 2);
+  sizeAt(.92 * Math.min(frame.clientWidth / (sheetWidth * w),
+    frame.clientHeight / (sheetHeight * h)), x + w / 2, y + h / 2);
 }
 
 function resetView() {
@@ -119,15 +120,18 @@ function resetView() {
 
 function sheet(index) {
   const item = visible[current];
-  const link = item.querySelector('.viewer-link');
+  const link = item.querySelectorAll('.viewer-link,.sheets a')[index];
+  const credit = item.querySelector('.credit');
+  viewer.querySelector('.view-source').href = link.dataset.source || credit.href;
   selector.selectedIndex = index;
   pages.querySelector('.back').disabled = index === 0;
   pages.querySelector('.forward').disabled = index === selector.length - 1;
-  region = !index && link.dataset.region ? link.dataset.region.split(' ').map(n => Number(n) / 100) : null;
+  region = link.dataset.region ? link.dataset.region.split(' ').map(n => Number(n) / 100) : null;
   entry.hidden = !region;
   setEntry(false);
   loading = true;
   canvas.hidden = true;
+  canvas.classList.toggle('turned', link.dataset.turn === '90');
   statusText.hidden = false;
   statusText.textContent = 'Loading image…';
   for (const control of [fit, more, less, entry]) control.disabled = true;
@@ -139,6 +143,12 @@ function sheet(index) {
 }
 
 image.addEventListener('load', () => {
+  // Cain's tables run sideways. Keep entry coordinates in reading order.
+  const turned = canvas.classList.contains('turned');
+  sheetWidth = turned ? image.naturalHeight : image.naturalWidth;
+  sheetHeight = turned ? image.naturalWidth : image.naturalHeight;
+  canvas.style.aspectRatio = sheetWidth + ' / ' + sheetHeight;
+  image.style.width = turned ? (100 * sheetHeight / sheetWidth) + '%' : '';
   loading = false;
   statusText.hidden = true;
   canvas.hidden = false;
@@ -149,7 +159,7 @@ image.addEventListener('error', () => {
   statusText.textContent = 'This scan could not be loaded. The source link is below.';
 });
 
-function change(index) {
+function change(index, firstSheet = 0) {
   current = (index + visible.length) % visible.length;
   const item = visible[current];
   const link = item.querySelector('.viewer-link');
@@ -158,13 +168,12 @@ function change(index) {
   viewer.querySelector('#view-title').textContent = item.querySelector('h2,h3').textContent;
   viewer.querySelector('.view-description').textContent = item.querySelector('.description').textContent;
   const source = viewer.querySelector('.view-source');
-  source.href = credit.href;
   source.textContent = credit.textContent;
   source.parentElement.parentElement.scrollTop = 0;
   selector.replaceChildren(new Option(link.dataset.sheet || 'Full image', link.href));
   for (const page of item.querySelectorAll('.sheets a')) selector.add(new Option(page.textContent, page.href));
   pages.hidden = selector.length === 1;
-  sheet(0);
+  sheet(firstSheet < selector.length ? firstSheet : 0);
 }
 
 if (viewer.showModal) {
@@ -179,14 +188,16 @@ if (viewer.showModal) {
       viewer.showModal();
     });
   }
-  // A deep link from the map or claims chapter can open a specific sheet.
+  // Chapter links number sheets from one in the same order as the page selector.
   const incoming = new URL(location.href);
-  if (incoming.searchParams.get('open') === '1') {
+  const pageNumber = Number(incoming.searchParams.get('open'));
+  if (Number.isInteger(pageNumber) && pageNumber > 0) {
     const item = visible.find(el => el.id === location.hash.slice(1));
     if (item) {
       const trigger = item.querySelector('.viewer-link');
       trigger.focus({preventScroll: true});
-      trigger.click();
+      change(visible.indexOf(item), pageNumber - 1);
+      viewer.showModal();
       viewer.addEventListener('close', () => {
         if (location.href !== incoming.href || location.protocol === 'file:') return;
         incoming.searchParams.delete('open');

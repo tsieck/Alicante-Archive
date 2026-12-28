@@ -48,6 +48,10 @@ async page => {
   await click('[aria-label="Zoom in"]');
   const zoomed = await position();
   if (distance(zoomed,dragged)<1) throw Error('Zoom did not persist');
+  await click('.grade-plot button:last-of-type');
+  if (!(await page.locator('.grade-detail p').innerText()).includes('160 feet in 1.2 miles'))
+    throw Error('Missing elevation gain on the approach to Fremont Pass');
+  await same(zoomed,'reading the railroad profile');
   await click('#winter');
   await same(zoomed,'winter switch');
   await click('#expand');
@@ -171,6 +175,10 @@ async page => {
   await click('#show-evidence');
   if (!await page.locator('#evidence-key').isVisible() || await page.locator('.evidence-marks').isVisible())
     throw Error('Still views should retain the key without projecting markers');
+  await click('#visit-grades');
+  await page.locator('.still').evaluate(img=>img.decode());
+  if (!(await page.locator('.still').getAttribute('src')).endsWith('grades.webp'))
+    throw Error('The railroad profile did not open the fallback track view');
   // Read the census and take the chapter link back to a live mine on a small phone.
   await page.setViewportSize({width:320,height:700});
   await page.goto(new URL('buffehr.html#minturn',url).href);
@@ -197,7 +205,26 @@ async page => {
   await page.locator('#evidence-key').waitFor({state:'visible'});
   if (await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth))
     throw Error('Cabin evidence exceeds the phone width');
+  const profile = page.locator('.grade-plot button');
+  const results = ['17 feet lower','17 feet in 5.2 miles','987 feet in 6.6 miles','160 feet in 1.2 miles'];
+  for (const [i,phrase] of results.entries()) {
+    await profile.nth(i).click({timeout:3000});
+    if ((await profile.nth(i).getAttribute('aria-pressed'))!=='true' ||
+        !(await page.locator('.grade-detail p').innerText()).includes(phrase))
+      throw Error('Missing railroad measurement: '+phrase);
+  }
+  await page.keyboard.press('ArrowLeft');
+  if (!await profile.nth(2).evaluate(b=>b===document.activeElement && b.getAttribute('aria-pressed')==='true'))
+    throw Error('Profile selection failed by keyboard');
+  await click('#visit-grades');
+  await page.locator('[data-view=grades][aria-pressed=true]').waitFor({state:'visible',timeout:2000});
+  await click('[data-view=ride]');
+  for (const [key,grade] of [['Home','2.8%'],['End','2.5%']]) {
+    await page.locator('.ride input').press(key);
+    await page.waitForFunction(value=>document.querySelector('.ride span').textContent.includes(value),
+      grade,{timeout:2000});
+  }
   await page.setViewportSize({width:1300,height:900});
   await page.goto(url.href);
-  return 'Camera, seasons, comparison, nine vehicles, post office, cabin and mine in 3D and stills, evidence mode, census controls and mobile mine pins passed.';
+  return 'Camera, seasons, comparison, nine vehicles, 1895 grades and profile, post office, cabin and mine in 3D and stills, evidence mode, census controls and mobile mine pins passed.';
 }

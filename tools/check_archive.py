@@ -7,7 +7,7 @@ from urllib.parse import parse_qs, urlsplit
 from xml.etree import ElementTree
 
 from generate_highlights import HIGHLIGHTS, ROOT, load_articles, page
-from site_shell import BASE_URL, public_url
+from site_shell import BASE_URL, REDIRECTS, public_url
 
 
 class Document(HTMLParser):
@@ -100,6 +100,11 @@ def main():
         assert reading["text"].strip() and isinstance(reading["excerpt"], bool), key
 
     paths = [*ROOT.glob("*.html"), *ROOT.glob("articles/*.html")]
+    for redirect in REDIRECTS:
+        text = (ROOT / redirect).read_text(encoding="utf-8")
+        assert 'name="robots" content="noindex"' in text and 'location.replace(' in text
+        assert '<main' not in text, f"{redirect} should only forward old bookmarks"
+    paths = [path for path in paths if path.name not in REDIRECTS]
     documents = {path: Document(path) for path in paths}
     locations = [node.text for node in ElementTree.parse(ROOT / "sitemap.xml").iterfind(".//{*}loc")]
     assert sorted(locations) == sorted(public_url(path.relative_to(ROOT).as_posix())
@@ -115,6 +120,7 @@ def main():
             if url.scheme or url.netloc:
                 continue
             target = (path.parent / url.path).resolve() if url.path else path
+            assert target.name not in REDIRECTS, f"{path.name} uses the retired URL {url.path}"
             assert target.is_file(), f"{path.name} links to missing {url.path}"
             if url.fragment.startswith("id=") and target == ROOT / "library.html":
                 assert url.fragment[3:] in by_id, url.fragment

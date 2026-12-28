@@ -11,11 +11,12 @@ PRIMARY = (
     ("stories", "Stories"), ("map", "Map"), ("photos", "Gallery"), ("reconstruction", "3D town"),
 )
 SECONDARY = (
+    ("after-alicante", "After Alicante"), ("claims", "Mining claims"),
+    ("post-office", "Post office"), ("wortman", "George C. Wortman"),
+    ("buffehr", "Buffehr family"), ("indexes", "People &amp; mines"),
     ("library", "Newspaper library"), ("highlights", "Article highlights"),
-    ("post-office", "Post office"), ("buffehr", "Buffehr family"),
-    ("claims", "Mining claims"), ("indexes", "People &amp; mines"),
-    ("glossary", "Glossary"), ("research", "Research notes"),
-    ("sources", "Sources"), ("print", "Print handout"),
+    ("glossary", "Glossary"), ("sources", "Sources"),
+    ("print", "Print handout"),
 )
 
 
@@ -27,10 +28,14 @@ def public_url(path):
     return BASE_URL if path == "index.html" else BASE_URL + path
 
 
+# Retain old bookmarks without generating navigation or a sitemap entry for redirects.
+REDIRECTS = {"research.html"}
+
+
 def write_sitemap():
     pages = sorted([*ROOT.glob("*.html"), *ROOT.glob("articles/*.html")])
     entries = [f'  <url><loc>{public_url(path.relative_to(ROOT).as_posix())}</loc></url>'
-               for path in pages if path.name != "404.html"]
+               for path in pages if path.name != "404.html" and path.name not in REDIRECTS]
     (ROOT / "sitemap.xml").write_text("\n".join([
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
@@ -42,10 +47,14 @@ def head_links(page, title, description, path=None):
     """Reuse the HTML-escaped title and description from each page."""
     root = prefix(page)
     url = public_url(path or f"{page}.html")
-    kind = "article" if page in ("articles", "buffehr") else "website"
+    kind = "article" if page in ("articles", "buffehr", "after-alicante", "wortman") else "website"
     image, alt = "camp.webp", "Illustration of a mining settlement in the Colorado Rockies."
     if page == "reconstruction":
         image, alt = "model/winter-bend.webp", "3D reconstruction of seven engines stalled at Alicante."
+    elif page == "after-alicante":
+        image, alt = "collection/basin.webp", "An undated print of the valley, with trees and a road in the foreground."
+    elif page == "wortman":
+        image, alt = "postal/wortman-1906.jpg", "A letter postmarked Wortman, Colorado, November 27, 1906."
     elif page == "post-office":
         image, alt = "postal/loop.webp", "Sketch of the proposed post office inside the Alicante railroad loop, May 1881."
     elif page in ("claims", "map"):
@@ -159,5 +168,6 @@ def refresh(path):
 
 if __name__ == "__main__":
     for path in ROOT.glob("*.html"):
-        refresh(path)
+        if path.name not in REDIRECTS:
+            refresh(path)
     write_sitemap()

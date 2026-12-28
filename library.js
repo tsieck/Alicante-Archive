@@ -159,6 +159,14 @@
     }
     const terms = indexTerms[article.id];
     if (terms) node.querySelector('.record-index').textContent = 'Indexed under ' + terms;
+    if (article.id === 'LDH18811204.2.2') {
+      const note = node.querySelector('.record-index');
+      note.textContent = 'Our first reading gave 1037. The Section 13 map and Cain’s directory suggest 1937. The printed digit still needs checking.';
+      const evidence = document.createElement('a');
+      evidence.href = 'claims.html#great-western';
+      evidence.textContent = 'Compare the Great Western records';
+      note.append(evidence);
+    }
     node.querySelector('.record-original').href = article.url;
     const pdf = node.querySelector('.record-pdf');
     if (article.issuePdfUrl) {
@@ -215,7 +223,7 @@
     const tags = topics.map(topic => topicKeys[topic]);
     const searchText = [
       title, article.title, article.sourceLabel, article.dateIso, topics.join(' '),
-      tags.join(' '), terms, 'CHNC Colorado Historic Newspapers article',
+      tags.join(' '), terms, node.querySelector('.record-index').textContent, 'CHNC Colorado Historic Newspapers article',
       flags[article.id], article.summary, ...Object.values(versions),
     ].join('\n');
     return { node, article, versions, title, tags, searchText };

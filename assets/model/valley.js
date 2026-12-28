@@ -1,7 +1,7 @@
 /* A study after WHJ-757. Coordinates are local model metres, not survey coordinates.
    +X runs right across the photograph, +Z toward the photographer, Y up.
    Curves preserve the nesting and crossings, but distances are compressed. */
-window.buildValley = function buildValley(scene, winter=false, mine=false, cabin=false) {
+window.buildValley = function buildValley(scene, winter, mine, cabin, approachGrade, passGrade) {
   const T = THREE;
   const v = (x, y, z) => new T.Vector3(x, y, z);
   const { sin, cos, hypot, abs, max, min, PI } = Math;
@@ -126,12 +126,21 @@ window.buildValley = function buildValley(scene, winter=false, mine=false, cabin
     return path.getSpacedPoints(Math.round(path.getLength()/.64));
   }
   const grande = route([
-    [-350,-5,-55],[-170,-2.5,-38],[-122,-1.7,-32],[-98,-1.4,-23],
-    [-87,-1.2,-7],[-74,-.95,9],[-48,-.68,17],[-26,-.38,19],[-10,-.14,17],
-    [17,.23,11],[46,.62,4],[70,.97,-5],[83,1.28,-23],[80,1.56,-42],
-    [65,1.89,-56],[38,2.3,-61],[-14,3.1,-61],[-88,4.2,-60],
-    [-180,5.7,-75],[-350,8.6,-107]
-  ]);
+    [-350,-55],[-170,-38],[-122,-32],[-98,-23],[-87,-7],[-74,9],[-48,17],
+    [-26,19],[-10,17],[17,11],[46,4],[70,-5],[83,-23],[80,-42],[65,-56],
+    [38,-61],[-14,-61],[-88,-60],[-180,-75],[-350,-107]
+  ].map(([x,z])=>[x,0,z]));
+  // Apply the two 1895 average slopes along the shortened Rio Grande
+  // centreline. The zero point opposite the shops is an interpretation.
+  // Roadbed cuts, the shed, bridges, winter train and ride share this path.
+  const stationIndex = grande.findIndex(p=>p.x>=0 && p.z>0);
+  for (const direction of [-1,1]) {
+    const slope = direction<0 ? -approachGrade : passGrade;
+    for (let i=stationIndex+direction; i>=0 && i<grande.length; i+=direction) {
+      const p=grande[i], previous=grande[i-direction];
+      p.y=previous.y + Math.hypot(p.x-previous.x,p.z-previous.z)*slope;
+    }
+  }
   const park = route([
     [-350,8,105],[-170,12,103],[-80,13,95],[-14,14,94],[51,15,89],
     [109,16,61],[143,17,12],[145,18,-39],[114,19,-85],[65,20,-102],
@@ -164,7 +173,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false, cabin
     return [Math.sqrt(d), elevation];
   }
   const stream = mine ? x => 144 + .55*x + 9*sin(x*.047) + 1.6*sin(x*.16) : x => -27 + sin(x*.049)*4 + sin(x*.128)*1.7 + sin(x*.22)*.54;
-  const water = mine ? x => -28 + .006*x : x => -2.68 + .011*x;
+  const water = mine ? x => -28 + .006*x : x => -3.3 + .021*x;
   const clearing = cabin
     ? (x,z) => ramp(0,9,max(abs(x+3)-10,abs(z)-7)+noise(x*.2,z*.2)*2)
     : mine ? (x,z) => ramp(0,16,min(max(abs(x+144)-16,abs(z+70)-11),
@@ -196,7 +205,8 @@ window.buildValley = function buildValley(scene, winter=false, mine=false, cabin
     }
     y = rough + ramp(-45,-116,z)*23 + ramp(23,110,z)*17 + ramp(84,164,x)*13;
     y += max(0,ridge)*(.52 + .23*noise(x/135,z/68)) + slope*knolls*2.3;
-    y += max(-5, min(x, 0)*.024);
+    y += max(-10, min(x, 0)*.028) * (1-ramp(-45,-90,z));
+    y += ramp(-40,-68,z)*(1-ramp(-68,-103,z))*max(0,2-x*.024);
     y = mix(-.12 + .05*rough, y, clearing(x,z));
     y = mix(level-.21, y, ramp(2.2,10.8,dist));
     return mix(water(x)-.58,y,ramp(1.15,6.7 + max(0,x-120)*.6,creek));
@@ -621,6 +631,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false, cabin
   if (mine) return { traces, height };
   // Samples are equally spaced along the same curve used to lay the rails.
   const ride = grande.filter(p => p.x > -124 && (p.z > -50 || p.x > -42));
+  const stationOnRide = ride.indexOf(grande[stationIndex]);
   function railView(position) {
     const sample = t => {
       const i = Math.floor(t);
@@ -639,7 +650,7 @@ window.buildValley = function buildValley(scene, winter=false, mine=false, cabin
     const label = eye.z<-45 && eye.x>0 ? 'Return curve' :
       eye.z<-45 ? 'Far hillside' : eye.x<-86 ? 'First crossing' : eye.x<-13 ? 'Snowshed' :
       eye.x<36 ? 'Alicante' : eye.x<76 ? 'The bend' : 'Second crossing';
-    return {eye,centre,label};
+    return {eye,centre,label,grade:i<stationOnRide ? approachGrade : passGrade};
   }
   if (winter) {
     const train = window.buildSnowboundTrain(scene, grande);

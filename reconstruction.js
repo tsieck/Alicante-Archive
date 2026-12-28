@@ -22,7 +22,7 @@
     plan:      { eye: [0,382,24], centre: [0,0,0], span: 610 },
     jackson:   { eye: [-13.3,46.1,137], centre: [-13.3,10.7,0] }
   };
-  const pins = {shed:[-24,5,19], post:[0,7,0], buildings:[16,4,-5], grades:[-15,3.1,-61], ride:[17,3.1,11],
+  const pins = {shed:[-24,5,19], post:[0,7,0], buildings:[16,4,-5], grades:[-15,5.5,-61], ride:[17,3.1,11],
     shaft:[144,25,70], boarding:[-144,-9,-70], bunk:[120,20,88]};
   const compact = matchMedia('(max-width:620px)');
   const mineViews = new Set(all('.mine-stops [data-view]').map(b=>b.dataset.view));
@@ -67,8 +67,12 @@
       if (progress>=1) playback(false);
       else requestDraw();
     }
-    const {eye,centre,label}=valley.railView(progress);
-    if ($('.ride span').textContent!==label) $('.ride span').textContent=label;
+    const {eye,centre,label,grade}=valley.railView(progress);
+    const readout=grade==null ? label : label+' · Est. grade '+(grade*100).toFixed(1)+'%';
+    if ($('.ride span').textContent!==readout) {
+      $('.ride span').textContent=readout;
+      scrub.setAttribute('aria-valuetext',readout);
+    }
     camera.position.copy(eye);
     camera.lookAt(centre);
     camera.fov=Math.max(winter?40:45,Math.min(80,82*height/width));
@@ -112,6 +116,70 @@
     history.replaceState(null,'',url);
   }
 
+  // Blue River Branch, Official Roster No. 31, printed p. 14. Distances
+  // are branch miles from Leadville. Omit rows with no elevation.
+  const stations = [
+    {name:'Leadville', mile:0, feet:10200},
+    {name:'Bird’s Eye', mile:5.2, feet:10183},
+    {name:'Alicante', mile:11.8, feet:11170},
+    {name:'Fremont Pass', mile:13, feet:11330}
+  ];
+  const grades = stations.slice(1).map((stop,i) =>
+    (stop.feet-stations[i].feet) / ((stop.mile-stations[i].mile)*5280));
+  function profile() {
+    const plot = $('.grade-plot');
+    const points = stations.map(s => [s.mile*100,11500-s.feet]);
+    const line = points.join(' ');
+    $('.grade-plot polygon').setAttribute('points','0,1500 '+line+' 1300,1500');
+    $('.grade-plot polyline').setAttribute('points',line);
+    const highlight = $('.grade-plot line');
+    function show(index) {
+      buttons.forEach((b,i)=>pressed(b,i===index));
+      const stop = stations[index], from = stations[index-1];
+      highlight.style.display = from ? '' : 'none';
+      $('.grade-detail strong').textContent = stop.name+' · Mile '+stop.mile.toFixed(1)+' from Leadville';
+      let text = 'The Rio Grande measured the Blue River Branch from here. Bird’s Eye lay 17 feet lower.';
+      if (from) {
+        highlight.setAttribute('x1',points[index-1][0]);
+        highlight.setAttribute('y1',points[index-1][1]);
+        highlight.setAttribute('x2',points[index][0]);
+        highlight.setAttribute('y2',points[index][1]);
+        const gain = stop.feet-from.feet;
+        text = 'From '+from.name+' the line '+(gain>0?'rose ':'fell ')+Math.abs(gain)+' feet in '+
+          (stop.mile-from.mile).toFixed(1)+' miles, an average '+(gain>0?'climb':'descent')+' of about '+
+          (Math.abs(grades[index-1])*100).toFixed(gain<0 ? 2 : 1)+'%.';
+      }
+      $('.grade-detail p').textContent = text;
+    }
+    const buttons = stations.map((stop,index)=>{
+      const b = document.createElement('button');
+      b.type='button';
+      b.style.left=points[index][0]/13+'%';
+      b.style.top=points[index][1]/15+'%';
+      const label=document.createElement('span');
+      label.textContent=stop.name;
+      const value=document.createElement('small');
+      value.textContent=stop.feet.toLocaleString('en-US')+' ft';
+      label.append(value);
+      b.append(label);
+      b.setAttribute('aria-label',stop.name+', mile '+stop.mile+', '+value.textContent);
+      b.onclick=()=>show(index);
+      b.onkeydown=event=>{
+        const next={ArrowLeft:index-1,ArrowRight:index+1,Home:0,End:stations.length-1}[event.key];
+        if (next==null) return;
+        event.preventDefault();
+        if (buttons[next]) {
+          buttons[next].focus({preventScroll:true});
+          show(next);
+        }
+      };
+      plot.append(b);
+      return b;
+    });
+    show(2);
+    $('.grade-control').hidden=false;
+  }
+  profile();
   $('.routes').hidden = false;
   for (const b of all('[data-line]')) b.onclick = () => {
     const on = b.getAttribute('aria-pressed')!=='true';
@@ -165,7 +233,7 @@
       sun.shadow.normalBias=.035;
       sun.shadow.bias=-.00013;
       world.add(sun);
-      worlds.set(key,{scene:world,valley:window.buildValley(world,winter,mine,key==='cabin')});
+      worlds.set(key,{scene:world,valley:window.buildValley(world,winter,mine,key==='cabin',grades[1],grades[2])});
       renderer.shadowMap.needsUpdate=true;
     }
     ({scene,valley}=worlds.get(key));
@@ -401,7 +469,7 @@
     grades: [
       ['Two nested railroad curves.',[144,18,-35]],
       ['Spacing between grades.',[43,10,-82]],
-      ['The bridge timbers.',[82,1,-28]]],
+      ['The bridge timbers.',[82,2,-28]]],
     shed: [
       ['The timber snowshed.',[-17,4.5,17]],
       ['The height of the opening.',[-13,2.3,17]],
@@ -601,15 +669,15 @@
     rememberView();
   }
   for (const b of all('[data-period]')) b.onclick=()=>switchPeriod(b.dataset.period);
-  $('#visit-loop').onclick=e=>{
+  for (const view of ['loop','grades']) $('#visit-'+view).onclick=e=>{
     if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     if (period()!=='town') switchPeriod('town');
     mode='model';
     savedModel=null;
-    changeView('loop');
+    changeView(view);
     $('.exhibit').scrollIntoView();
-    $('[data-view=loop]').focus({preventScroll:true});
+    $('[data-view='+view+']').focus({preventScroll:true});
   };
   for (const key of ['mine','cabin']) $('#visit-'+key).onclick=e=>{
     if (e.ctrlKey || e.altKey || e.metaKey || e.shiftKey) return;

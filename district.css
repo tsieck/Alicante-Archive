@@ -38,6 +38,8 @@
 .atlas-pins button {position:absolute;top:0;left:0;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap}
 .map-name {z-index:1;padding:.28rem .55rem;background:#fff9e9f5;border:1px solid #4c4034;color:var(--ink);box-shadow:1px 2px 3px #39251e26;border-radius:2px;font:600 1rem/1.12 var(--sans)}
 .map-name:before {content:"";position:absolute;inset:-8px -3px}
+.map-name.with-leader {margin-top:-50px}
+.map-name.with-leader:after {content:"";position:absolute;pointer-events:none;left:50%;top:100%;height:calc(50px - 50%);border-left:2px solid #462c18;box-shadow:1px 0 #fff4d2}
 .map-name[aria-pressed=true],.map-name:hover {background:#92311e;color:var(--paper);border-color:#fef1cc}
 .landmark {width:24px;height:24px;display:grid;place-items:center}
 .landmark:before {content:"";height:8px;width:8px;background:#241910;box-shadow:0 0 0 1px #35281d;border:1.5px solid #fff3d4}
@@ -78,6 +80,9 @@
 .file-print {display:block;position:relative;overflow:hidden;background:#e1d9c4}
 .file-print img {width:100%;aspect-ratio:740/372;object-fit:cover;transition:transform .3s ease}
 .file-print:hover img {transform:scale(1.04)}
+/* The undated sheet is shared with the map. Turn the detail until the name reads horizontally. */
+.file-print.western-detail {aspect-ratio:740/372}
+.file-print.western-detail img {position:absolute;top:50%;left:50%;height:auto;aspect-ratio:auto;transform:translate(-50%,-50%) rotate(65deg) scale(7.8) translate(13.55%,32.55%);transition:none}
 .file-print span {position:absolute;bottom:.5rem;right:.5rem;display:grid;place-items:center;background:var(--paper);height:2rem;width:2rem;color:var(--ink)}
 .file-body .fact-label {display:block;margin:1.4rem 0 .54rem;font-size:.83rem}
 .file-body h2 {font-size:clamp(1.95rem,2.6vw,2.55rem)}
@@ -123,6 +128,8 @@
  .district-links {align-items:start;flex-direction:column;gap:.8rem;padding-block:1.3rem}
 }
 @media(max-width:390px) {
+ .north {top:4px;padding:0;gap:0}
+ .north svg {height:17px}
  .bases button {font-size:.78rem;padding:.55rem .35rem}
  .map-name {font-size:.78rem}
  .district-head h1 {font-size:2.54rem}

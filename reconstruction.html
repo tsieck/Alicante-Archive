@@ -18,15 +18,15 @@
     <meta property="og:image:alt" content="3D reconstruction of seven engines stalled at Alicante.">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="stylesheet" href="styles.css">
-    <link rel="stylesheet" href="reconstruction.css?v=lode1">
+    <link rel="stylesheet" href="reconstruction.css?v=grade1">
     <script defer src="script.js"></script>
     <script defer src="assets/model/three.min.js"></script>
     <script defer src="assets/model/mine.js?v=lode1"></script>
     <script defer src="assets/model/post.js"></script>
-    <script defer src="assets/model/valley.js?v=lode1"></script>
+    <script defer src="assets/model/valley.js?v=grade1"></script>
     <script defer src="assets/model/train.js"></script>
     <script defer src="assets/model/storm.js"></script>
-    <script defer src="reconstruction.js?v=lode1"></script>
+    <script defer src="reconstruction.js?v=grade1"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -50,14 +50,15 @@
           <details class="more">
             <summary>More</summary>
             <div class="more-links">
+          <a href="after-alicante.html">After Alicante</a>
+          <a href="claims.html">Mining claims</a>
+          <a href="post-office.html">Post office</a>
+          <a href="wortman.html">George C. Wortman</a>
+          <a href="buffehr.html">Buffehr family</a>
+          <a href="indexes.html">People &amp; mines</a>
           <a href="library.html">Newspaper library</a>
           <a href="highlights.html">Article highlights</a>
-          <a href="post-office.html">Post office</a>
-          <a href="buffehr.html">Buffehr family</a>
-          <a href="claims.html">Mining claims</a>
-          <a href="indexes.html">People &amp; mines</a>
           <a href="glossary.html">Glossary</a>
-          <a href="research.html">Research notes</a>
           <a href="sources.html">Sources</a>
           <a href="print.html">Print handout</a>
             </div>
@@ -230,7 +231,7 @@
           </div>
           <div data-note="overlook">
             <h2>From the South Park grade</h2>
-            <p>The row of buildings just beyond the snowshed is Alicante. The <a href="photos.html#collection">printed caption</a> places Jackson on the higher South Park grade. The <a href="#postal-study">1881 postal sketch</a> locates the town inside the railway loop.</p>
+            <p>The row of buildings just beyond the snowshed is Alicante. The <a href="photos.html#collection">printed caption</a> places Jackson on the higher South Park grade. The <a href="#postal-study">1881 postal sketch</a> locates the town inside the railway loop. From there the Rio Grande had <a href="#survey">another 160 feet to climb</a>.</p>
           </div>
           <div data-note="post" hidden>
             <h2>Which door took the mail?</h2>
@@ -250,7 +251,7 @@
           </div>
           <div data-note="grades" hidden>
             <h2>One bend inside another</h2>
-            <p>The inner Denver &amp; Rio Grande route crosses the East Fork of the Arkansas twice. The Denver, South Park &amp; Pacific takes a wider turn. The model compresses the distance between grades. <a href="#survey">Trace both on the survey</a></p>
+            <p>The inner Denver &amp; Rio Grande route crosses the East Fork of the Arkansas twice. The Denver, South Park &amp; Pacific takes a wider turn. <a href="#survey">Measure the Rio Grande’s climb</a> or <a href="#rail-map">trace both lines on the survey</a>.</p>
           </div>
           <div data-note="bend" hidden>
             <h2>Across the East Fork</h2>
@@ -258,7 +259,7 @@
           </div>
           <div data-note="ride" hidden>
             <h2>From the rails</h2>
-            <p>Press play or move the slider to follow the Rio Grande across the river, through the shed and past the buildings. Watch for the second crossing as the line swings back toward the pass. The speed and the view from track level are imagined. <a href="#survey">Find the bend on the survey</a></p>
+            <p>Press play or move the slider to follow the Rio Grande through the shed. Watch the grade change at Alicante. The numbers are averages from the <a href="#survey">1895 railroad roster</a>. We’ve imagined the speed, the view from track level and where the slope changed.</p>
           </div>
           <div data-note="compare" hidden>
             <h2>Line up the false front</h2>
@@ -310,7 +311,39 @@
           <figcaption><a href="photos.html?open=1#survey-john-reed">Mineral Survey 11682 A &amp; B</a>, approved March 10, 1897. A <a href="https://pubs.usgs.gov/bul/0846c/plate-23.pdf">later USGS map</a> shows the railway curve west of the mine. The <a href="buffehr.html#campbird">Buffehr family’s mine</a> was the Campbird.</figcaption>
         </figure>
       </section>
-      <section class="section-inner survey" id="survey" aria-labelledby="railways">
+      <section class="section-inner ascent" id="survey" aria-labelledby="profile-title">
+        <div>
+          <p class="eyebrow">Denver &amp; Rio Grande · 1895</p>
+          <h2 id="profile-title">The climb to Fremont Pass</h2>
+          <p>The Rio Grande listed Alicante at 11,170 feet above sea level. A train bound for the pass had another <strong>160 feet to climb in 1.2 miles</strong>, an average grade of about 2.5%.</p>
+          <a class="text-link arrow" id="visit-grades" href="reconstruction.html?view=grades">See the bend in the model</a>
+        </div>
+        <figure class="profile">
+          <div class="grade-control" hidden>
+            <p id="grade-help">Choose a stop on the Blue River Branch to see the change in elevation.</p>
+            <div class="grade-plot" role="group" aria-label="Blue River Branch, miles from Leadville" aria-describedby="grade-help">
+              <svg viewBox="0 0 1300 1500" preserveAspectRatio="none" aria-hidden="true">
+                <polygon></polygon>
+                <polyline></polyline>
+                <line></line>
+              </svg>
+            </div>
+            <div class="grade-detail" aria-live="polite" aria-atomic="true">
+              <strong></strong>
+              <p></p>
+            </div>
+          </div>
+          <noscript>Leadville, mile 0, 10,200 ft. Bird’s Eye, mile 5.2, 10,183 ft. Alicante, mile 11.8, 11,170 ft. Fremont Pass, mile 13.0, 11,330 ft.</noscript>
+          <figcaption><a href="photos.html?open=1#roster-1895">Official Roster No. 31, p. 14</a> · October 1, 1895. The elevation column is blank for English Gulch, Monte, Cravens and “Tel. Box” between Bird’s Eye and Alicante. The lines show average slopes, exaggerated vertically. <a href="sources.html#rail-1895">Railroad sources</a></figcaption>
+        </figure>
+        <figure class="pass-note">
+          <a class="pass-inset" href="photos.html?open=1#wood-1895">
+            <img src="assets/rail/wood-1895.jpg" loading="lazy" width="2083" height="3244" alt="Fremont Pass. One of the Highest Railroad Passes in the World. Elevation, 11,329 feet.">
+          </a>
+          <figcaption><strong>One foot apart</strong> Stanley Wood’s <a href="photos.html?open=1#wood-1895">1895 guide</a> puts the pass at 11,329 feet. Our grades use the railroad’s figure of 11,330.</figcaption>
+        </figure>
+      </section>
+      <section class="section-inner survey" id="rail-map" aria-labelledby="railways">
         <div>
           <p class="eyebrow">The railroad records</p>
           <h2 id="railways">Two ways up the pass</h2>
@@ -321,7 +354,7 @@
           </div>
           <div class="records">
             <h3>Denver &amp; Rio Grande</h3>
-            <p>The <a href="https://utahrails.net/pdf/D%26RGW-Official-Roster_1923.pdf#page=28">1923 Rio Grande Western roster</a> lists Alicante at mile 11.78 from Leadville and Fremont Pass at 13.00, a difference of <strong>1.22 miles</strong>. By then the Alicante entry reads “No Track.”</p>
+            <p>The <a href="https://utahrails.net/pdf/D%26RGW-Official-Roster_1923.pdf#page=28">1923 Rio Grande Western roster</a> lists Alicante at mile 11.78 from Leadville and Fremont Pass at 13.00, a difference of <strong>1.22 miles</strong>. By then the Alicante entry reads “No Track.” <a href="after-alicante.html#roster">Compare the two rosters</a>.</p>
             <h3>Denver, South Park &amp; Pacific</h3>
             <p>The <a href="https://www.govinfo.gov/content/pkg/GOVPUB-A13-PURL-gpo109897/pdf/GOVPUB-A13-PURL-gpo109897.pdf#page=227">High Line table</a> in the Forest Service’s <cite>Historic Avalanches</cite> puts Alicante at milepost 138.96 and Climax at 137.46, a difference of <strong>1.50 miles</strong>. The table lists Worthman’s in between.</p>
           </div>
@@ -351,10 +384,12 @@
           <p>The long braced wall, the taller false front, neighboring roofs and the open ground between them come from <a href="https://digital.denverlibrary.org/nodes/view/1046160">Jackson’s photograph</a>. The <a href="photos.html#collection">book caption</a> assigns the shed to the Rio Grande. The library leaves the railroad identification open.</p>
           <h3>On the maps</h3>
           <p>The <a href="https://pubs.usgs.gov/mono/0012/atlas.pdf#page=11">1883 USGS atlas, sheet VI</a> shows a single line bending across the river and back. The later survey shows both curves. The <a href="https://pubs.usgs.gov/sim/2004/2820/pdf/LeadvilleMapScreen.pdf#page=1">USGS railway history</a> dates the South Park’s arrival in Leadville to 1884. This model imagines the years when both lines were in place.</p>
+          <h3>How steep was the bend?</h3>
+          <p>The <a href="#survey">1895 roster</a> gives us an average climb of about 2.8% from Bird’s Eye to Alicante and 2.5% from Alicante to Fremont Pass. We applied those slopes to the Rio Grande track on either side of the town and shaped the ground around it. The model shortens the curves. Where the grade changed, the shape of the hillside and the slope of the separate South Park line are estimates.</p>
           <h3>The March 1884 storm</h3>
           <p>The <a href="articles/beautiful-snow-1884.html">Leadville Daily Herald</a> describes a train at a standstill. The <a href="library.html#id=CCL18840315-01.2.142">Carbonate Chronicle</a> follows passengers who left on foot. Jackson’s photograph gives us the setting. It does not show that storm. The train’s position, vehicle order, lights and snow cover are conjectural.</p>
           <h3>Interpreting the 1880s town</h3>
-          <p>One view cannot give us a floor plan. The <a href="https://coloradorailroadmuseum.org/wp-content/uploads/2020/07/data-sheet-15-smaller-photo-files-web-optimized.pdf#page=1">South Park’s three-foot gauge</a> gives us a starting scale. Building dimensions, colors, hidden walls, trees, grades and bridge details are estimates. The model shortens the curves and simplifies the rails beyond the shed. The later mileage tables measure travel along each line. Neither table locates a depot, a post office or a particular doorway.</p>
+          <p>One view cannot give us a floor plan. The <a href="https://coloradorailroadmuseum.org/wp-content/uploads/2020/07/data-sheet-15-smaller-photo-files-web-optimized.pdf#page=1">South Park’s three-foot gauge</a> gives us a starting scale. Building dimensions, colors, hidden walls, trees and bridge details are estimates. The mileage tables measure travel along each line. They cannot locate a depot, a post office or a particular doorway.</p>
         </div>
       </section>
     </main>
@@ -378,14 +413,15 @@
           <a href="reconstruction.html" aria-current="page">3D town</a>
         </nav>
         <nav aria-label="Research">
+          <a href="after-alicante.html">After Alicante</a>
+          <a href="claims.html">Mining claims</a>
+          <a href="post-office.html">Post office</a>
+          <a href="wortman.html">George C. Wortman</a>
+          <a href="buffehr.html">Buffehr family</a>
+          <a href="indexes.html">People &amp; mines</a>
           <a href="library.html">Newspaper library</a>
           <a href="highlights.html">Article highlights</a>
-          <a href="post-office.html">Post office</a>
-          <a href="buffehr.html">Buffehr family</a>
-          <a href="claims.html">Mining claims</a>
-          <a href="indexes.html">People &amp; mines</a>
           <a href="glossary.html">Glossary</a>
-          <a href="research.html">Research notes</a>
           <a href="sources.html">Sources</a>
           <a href="print.html">Print handout</a>
         </nav>
